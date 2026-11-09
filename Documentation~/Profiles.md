@@ -26,3 +26,5 @@ Profile metadata `optionalInstalledPackageIdentity` selects this conditional reg
 The Steamworks.NET source/target boundary is specified in [Steam source profile](SteamSourceProfile.md). Eleven additional actual-game Unity cohorts and the normal official Rider update are recorded in [additional Unity packages](AdditionalUnityPackages.md). Their component source/schema checks do not replace the pending combined native graph and affected runtime/job/render evidence.
 
 The maintained game's FishNet owner/receipt and explicit private adoption boundary are centralized in [Private FishNet owner](PrivateFishNetOwner.md). This documentation does not add a fake automated preparation profile or redistribute vendor code.
+
+The uGUI 2.6.2 profile repairs the reviewed C# diagnostics and preserves legacy data. Cold IL2CPP conversion at the verified Editor baseline still has three large-method warnings; see the [source-bound build limit](Validation/TmpIl2CppCold/README.md). Source admission is separate from build acceptance. The initializer prototype is not admitted.

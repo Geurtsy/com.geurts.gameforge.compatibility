@@ -1,0 +1,28 @@
+{
+  "Answers": "Two exact HashSet memberships and all1114112 Unicode codepoints for both real methods +threeoutofrange controls match; no UnityNative/IL2CPP acceptance claim.",
+  "Methods": [
+    {
+      "CandidateIlBytes": 63,
+      "Type": "TMPro.TMP_TextParsingUtilities",
+      "Method": ".cctor",
+      "OriginalIlBytes": 31701,
+      "SemanticIlSame": false
+    },
+    {
+      "CandidateIlBytes": 29750,
+      "Type": "TMPro.TextMeshPro",
+      "Method": "GenerateTextMesh",
+      "OriginalIlBytes": 29750,
+      "SemanticIlSame": true
+    },
+    {
+      "CandidateIlBytes": 29995,
+      "Type": "TMPro.TextMeshProUGUI",
+      "Method": "GenerateTextMesh",
+      "OriginalIlBytes": 29995,
+      "SemanticIlSame": true
+    }
+  ],
+  "Scope": "Standalone CLR real-compiled-type Unicode lookup equivalence; native C# recipes3/3 compileddefaultpolicy; no wholecoldIL2CPP/render claim",
+  "Passed": true
+}

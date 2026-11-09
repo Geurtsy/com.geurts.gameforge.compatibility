@@ -1,0 +1,10 @@
+{
+  "originalRawSha256": "ccaece7ada89e382b988078397851f2911b092575050641427b6e8faf102765c",
+  "candidateRawSha256": "ad40e134957c62d8270d88d4968641c4646260f07de3623a54b218bc04e9bd0c",
+  "literalCounts": {
+    "k_EmojiLookup": 1431,
+    "k_EmojiPresentationFormLookup": 1212
+  },
+  "literalSequencesExactlyEqual": true,
+  "scope": "PROTOTYPE ONLY: compact exactsame2HashSet lookupinitializers usingconstantarray constructor; renderer untouched; not3warningremedy."
+}
