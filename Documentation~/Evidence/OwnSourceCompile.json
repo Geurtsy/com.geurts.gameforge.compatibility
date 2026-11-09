@@ -1,5 +1,5 @@
 {
-  "scope": "Complete current five Core Editor C#sources; independent native Unity6000.6.3f1 references, warn4/error, noGod/vendor references orwarningfilters. Source identity includes conditional/target/Steam implementation; complete native/Prepare tests are separate.",
+  "scope": "Complete five Core Editor C# sources in the final native 31-assembly default-diagnostic qualification; exact source hashes below. No God or vendor compile reference added.",
   "exitCode": 0,
   "diagnostics": [],
   "sourceFiles": [
@@ -9,7 +9,7 @@
     },
     {
       "path": "Editor/CompatibilityPreflight.cs",
-      "sha256": "55752e9c830842720ff9c3f887bebd3ab417a22c7c04c55095def618fc075338"
+      "sha256": "8dbf498d4a3172272df440322e753389e5ea395ccd5f0998286b96fcff7114f8"
     },
     {
       "path": "Editor/CompatibilityTransforms.cs",
@@ -24,17 +24,6 @@
       "sha256": "9f52be679813bde16954b1cf12865a8271627ce1e7c5734b9174e5327e3e5385"
     }
   ],
-  "nativeRecipe": "C:\\gfe68\\Library\\Bee\\artifacts\\1900b0aEDbg.dag\\Geurts.GameForge.Compatibility.Editor.rsp",
-  "copiedResponse": "C:\\ggf-2dcam-checks\\CoreHookCompileFinal\\Core.rsp",
-  "command": [
-    "C:\\Program Files\\Unity\\Hub\\Editor\\6000.6.3f1\\Editor\\Data\\DotNetSdk\\dotnet.exe",
-    "C:\\Program Files\\Unity\\Hub\\Editor\\6000.6.3f1\\Editor\\Data\\DotNetSdk\\sdk\\8.0.318\\Roslyn\\bincore\\csc.dll",
-    "/noconfig",
-    "/nostdlib+",
-    "@C:\\ggf-2dcam-checks\\CoreHookCompileFinal\\Core.rsp"
-  ],
-  "nativeWarningArguments": [
-    "-warnaserror+",
-    "-warn:0"
-  ]
+  "evidence": "UguiUnicode011.json",
+  "qualificationSha256": "beee8142d3da2c4531dc58127bb48ec2b01e1763bc173cd51037e5689d0e811d"
 }

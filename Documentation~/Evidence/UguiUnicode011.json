@@ -1,0 +1,22 @@
+{
+  "unityVersion": "6000.6.3f1",
+  "nativePassed": 8,
+  "nativeFailed": 0,
+  "nativeSkipped": 0,
+  "nativeResultSha256": "230e991e5fce148acc04d72c8bb2d5ec1e94f1d61a1c2d4126d4810b2b4b2cb4",
+  "nativeScope": "Focused God presentation/lifecycle/error preservation, owner recipe/declaration parity and fresh Compatibility prerequisite admission; no graphic device or desktop input.",
+  "compilerAssemblies": 31,
+  "compilerDiagnostics": 0,
+  "diagnosticPolicyVersion": "native-default-diagnostics-v1",
+  "inputsUnchanged": true,
+  "diagnosticPolicyCopiesUnchanged": true,
+  "qualificationSha256": "beee8142d3da2c4531dc58127bb48ec2b01e1763bc173cd51037e5689d0e811d",
+  "graphicalChecks": "Two earlier GUI cases could not initialize a view without a graphic device. No rendered appearance or physical scrolling pass is claimed.",
+  "liveConsumerUpdated": false,
+  "packageId": "com.geurts.gameforge.compatibility",
+  "packageVersion": "0.1.1",
+  "hostPreparation": "Exact original SDK source prepared successfully through the corrected owner tool; 1395 original source members retained.",
+  "profileChanges": "One Unicode replacement token and the canonical ASCII-escaped manifest hash; exact admitted input/output source hashes unchanged.",
+  "sourceCandidate": "b6549cb",
+  "changedUi": "No control layout, interaction or styling changed; version constant only. Earlier visual acceptance remains historical."
+}
