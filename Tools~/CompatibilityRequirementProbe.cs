@@ -96,11 +96,18 @@ public static class CompatibilityRequirementProbe
         var duplicate = CompatibilityPreflight.Prepare(pair.profileId, pair.sourceRoot, pair.outputRoot); Require(!duplicate.Succeeded, "Existing output overwritten"); SameTree(pair.outputRoot, pair.goldenRoot);
     }
     /// <summary>Runs only in the marked disposable fixture and writes complete evidence before exiting.</summary>
-    public static void Run()
+    public static void Run() { RunChecks(true); }
+    /// <summary>Runs only new private preparation pairs after the same Core native requirements already passed.</summary>
+    public static void RunPrepareOnly() { RunChecks(false); }
+    /// <summary>Collects the selected native checks without repeating unrelated preparation cases.</summary>
+    private static void RunChecks(bool includeNativeRequirements)
     {
         Require(File.Exists("CompatibilityRequirementDisposable.marker"), "Unmarked project refused"); var evidence = Argument("-compatibilityRequirementEvidence"); var map = JsonUtility.FromJson<PreparationMap>(File.ReadAllText(Argument("-compatibilityPreparationMap")));
         var package = UnityEditor.PackageManager.PackageInfo.FindForAssembly(typeof(CompatibilityPreflight).Assembly); Report.editor = Application.unityVersion; Report.packageSource = package.packageId; Application.logMessageReceived += Capture;
-        Check("Actual Windows x64 native observations", CurrentNativeTarget); Check("Closed target rejection and legacy matrix", RequirementMatrix); Check("First-install independence and absent optional packages", MissingPrerequisites); Check("Canceled actions and fresh installed requirement check", CanceledActions);
+        if (includeNativeRequirements)
+        {
+            Check("Actual Windows x64 native observations", CurrentNativeTarget); Check("Closed target rejection and legacy matrix", RequirementMatrix); Check("First-install independence and absent optional packages", MissingPrerequisites); Check("Canceled actions and fresh installed requirement check", CanceledActions);
+        }
         foreach (var pair in map.items) { var selected = pair; Check("Raw native Prepare " + pair.profileId, () => Prepare(selected)); }
         Application.logMessageReceived -= Capture; Report.passed = Report.checks.All(result => result.passed) && Report.diagnostics.Count == 0; File.WriteAllText(evidence, JsonUtility.ToJson(Report, true)); EditorApplication.Exit(Report.passed ? 0 : 1);
     }

@@ -1,0 +1,155 @@
+{
+  "scope": "Two scoped headless native invocations, not a single23test execution; no appearance/whole-game/release acceptance",
+  "sourcePackageGitCommit": "db8c79417a1870ec7ae6c86e20418a2dceb175df",
+  "runCheckCounts": [
+    12,
+    11
+  ],
+  "uniqueChecks": 23,
+  "newOptionalSourceProfilesPrepared": 19,
+  "rawGoldenMembersMatched": 27850,
+  "originalSourcesUnchangedAndRepeatDestinationsRejected": true,
+  "sourceOnlyPreparationNativeRequirementsChecked": false,
+  "currentCompilerInputsStillUnchangedAfterNativeExit": true,
+  "runs": [
+    {
+      "result": {
+        "editor": "6000.6.3f1",
+        "packageSource": "com.geurts.gameforge.compatibility@https://github.com/Geurtsy/com.geurts.gameforge.compatibility.git#db8c79417a1870ec7ae6c86e20418a2dceb175df",
+        "nativeObservation": "WindowsEditor/X64/StandaloneWindows64",
+        "checks": [
+          {
+            "name": "Actual Windows x64 native observations",
+            "passed": true,
+            "detail": "Completed"
+          },
+          {
+            "name": "Closed target rejection and legacy matrix",
+            "passed": true,
+            "detail": "Completed"
+          },
+          {
+            "name": "First-install independence and absent optional packages",
+            "passed": true,
+            "detail": "Completed"
+          },
+          {
+            "name": "Canceled actions and fresh installed requirement check",
+            "passed": true,
+            "detail": "Completed"
+          },
+          {
+            "name": "Raw native Prepare 2d_aseprite_6_0_0_unity66",
+            "passed": true,
+            "detail": "Completed"
+          },
+          {
+            "name": "Raw native Prepare 2d_common_15_0_0_unity66",
+            "passed": true,
+            "detail": "Completed"
+          },
+          {
+            "name": "Raw native Prepare 2d_psdimporter_15_0_1_unity66",
+            "passed": true,
+            "detail": "Completed"
+          },
+          {
+            "name": "Raw native Prepare 2d_sprite_1_0_0_unity66",
+            "passed": true,
+            "detail": "Completed"
+          },
+          {
+            "name": "Raw native Prepare 2d_tilemap_1_0_0_unity66",
+            "passed": true,
+            "detail": "Completed"
+          },
+          {
+            "name": "Raw native Prepare 2d_tooling_4_0_1_unity66",
+            "passed": true,
+            "detail": "Completed"
+          },
+          {
+            "name": "Raw native Prepare cinemachine_6_6_0_unity66",
+            "passed": true,
+            "detail": "Completed"
+          },
+          {
+            "name": "Raw native Prepare steamworks_net_2025_164_1_unity66_windows_x64",
+            "passed": true,
+            "detail": "Completed"
+          }
+        ],
+        "diagnostics": [],
+        "passed": true
+      },
+      "privateRawResultSha256": "9c30ac521b4beb08dcd3a304fd8b0a60dc2b295a2a9ca506c2c08dc2b88ba1a3"
+    },
+    {
+      "result": {
+        "editor": "6000.6.3f1",
+        "packageSource": "com.geurts.gameforge.compatibility@https://github.com/Geurtsy/com.geurts.gameforge.compatibility.git#db8c79417a1870ec7ae6c86e20418a2dceb175df",
+        "nativeObservation": "",
+        "checks": [
+          {
+            "name": "Raw native Prepare unity_collab_proxy_2_13_6_unity66",
+            "passed": true,
+            "detail": "Completed"
+          },
+          {
+            "name": "Raw native Prepare unity_learn_iet_framework_6_0_7_unity66",
+            "passed": true,
+            "detail": "Completed"
+          },
+          {
+            "name": "Raw native Prepare unity_netcode_gameobjects_2_13_3_unity66",
+            "passed": true,
+            "detail": "Completed"
+          },
+          {
+            "name": "Raw native Prepare unity_services_core_1_18_0_unity66",
+            "passed": true,
+            "detail": "Completed"
+          },
+          {
+            "name": "Raw native Prepare unity_services_multiplayer_2_4_1_unity66",
+            "passed": true,
+            "detail": "Completed"
+          },
+          {
+            "name": "Raw native Prepare unity_splines_2_9_1_unity66",
+            "passed": true,
+            "detail": "Completed"
+          },
+          {
+            "name": "Raw native Prepare unity_timeline_6_6_0_unity66",
+            "passed": true,
+            "detail": "Completed"
+          },
+          {
+            "name": "Raw native Prepare unity_visualscripting_1_9_12_unity66",
+            "passed": true,
+            "detail": "Completed"
+          },
+          {
+            "name": "Raw native Prepare unity_render_pipelines_core_17_6_0_unity66",
+            "passed": true,
+            "detail": "Completed"
+          },
+          {
+            "name": "Raw native Prepare unity_render_pipelines_universal_17_6_0_unity66",
+            "passed": true,
+            "detail": "Completed"
+          },
+          {
+            "name": "Raw native Prepare unity_shadergraph_17_6_0_unity66",
+            "passed": true,
+            "detail": "Completed"
+          }
+        ],
+        "diagnostics": [],
+        "passed": true
+      },
+      "privateRawResultSha256": "2e462b219d9e4d0008806d78ee34e682c5cd2e87ffae797d4d8610284f35cbfd"
+    }
+  ]
+}

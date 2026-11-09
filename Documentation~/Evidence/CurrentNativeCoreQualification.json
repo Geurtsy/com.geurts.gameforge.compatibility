@@ -1,0 +1,50 @@
+{
+  "sourcePackageGitCommit": "db8c79417a1870ec7ae6c86e20418a2dceb175df",
+  "currentCoreEditorRawFilesMatch": [
+    {
+      "path": "Editor/CompatibilityContracts.cs",
+      "sha256": "228dd6647118c2f4e5a2b7ddaf8b605eab54630f45e7b7d9dfda5a69de46cc8a"
+    },
+    {
+      "path": "Editor/CompatibilityPreflight.cs",
+      "sha256": "55752e9c830842720ff9c3f887bebd3ab417a22c7c04c55095def618fc075338"
+    },
+    {
+      "path": "Editor/CompatibilityTransforms.cs",
+      "sha256": "63c863da3bc48f476a429c2ece96dfd78ff592fe0966f2177cbebf46981c0b14"
+    },
+    {
+      "path": "Editor/CompatibilityWindow.cs",
+      "sha256": "153a71821f96ffd31ea194b95c950246b3aa5c54a1baa3317221c2ce2be71ec2"
+    },
+    {
+      "path": "Editor/SteamCompatibilityTransforms.cs",
+      "sha256": "9f52be679813bde16954b1cf12865a8271627ce1e7c5734b9174e5327e3e5385"
+    }
+  ],
+  "nativeAssemblies": 2,
+  "inputCount": 316,
+  "diagnostics": 0,
+  "allInputsUnchanged": true,
+  "passed": true,
+  "nativeWarn0AssemblyCount": 1,
+  "nativeWarningArguments": [
+    {
+      "assembly": "Assembly-CSharp-Editor",
+      "arguments": [
+        "-warn:4",
+        "-warnaserror+"
+      ]
+    },
+    {
+      "assembly": "Geurts.GameForge.Compatibility.Editor",
+      "arguments": [
+        "-warn:4",
+        "-warnaserror+",
+        "-warn:0"
+      ]
+    }
+  ],
+  "privateFullQualificationRawSha256": "9ad802ff3e74b8bf4aa08efb0f2fb9342ca865ff7ac944190c02bf1715567ae5",
+  "scope": "All actual native Core-only source-bearing Csc responses; independent unsuppressed copied-response evidence. Exact5currentCore source bytes match. Does not certify whole game or appearance."
+}

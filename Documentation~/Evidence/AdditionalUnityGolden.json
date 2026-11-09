@@ -1,0 +1,140 @@
+{
+  "profiles": [
+    {
+      "package": "com.unity.collab-proxy",
+      "profileId": "unity_collab_proxy_2_13_6_unity66",
+      "ownerCommit": "1a8805e868df5e7cf7207fd0c4412444dcd6f9c0",
+      "files": 2912,
+      "exactProfileFiles": 7,
+      "allRawGoldenMembersMatch": true,
+      "sourceUnchanged": true,
+      "originalFingerprint": "162382c2f787ea5c67a72a959c9f644d0845cf5126cac2f1c718557ebd0deb8b",
+      "preparedFingerprint": "7d2263dbb6938b7282fb8222959f6ee4115d5dd7b2e210a468cdb3345433b62e",
+      "manifestPath": "C:\\uop1\\com.unity.collab-proxy.GeurtsCompatibilityPreparation.json"
+    },
+    {
+      "package": "com.unity.learn.iet-framework",
+      "profileId": "unity_learn_iet_framework_6_0_7_unity66",
+      "ownerCommit": "1a8805e868df5e7cf7207fd0c4412444dcd6f9c0",
+      "files": 686,
+      "exactProfileFiles": 18,
+      "allRawGoldenMembersMatch": true,
+      "sourceUnchanged": true,
+      "originalFingerprint": "b389f3ea41567e9e3020247dee3b13aa1795e33b8da5fabaea7aa8f1ddbdabd6",
+      "preparedFingerprint": "b12c5859389113d80f5167587e28086577c32835aee9aa4c0b9adc7ee91cacf5",
+      "manifestPath": "C:\\uop1\\com.unity.learn.iet-framework.GeurtsCompatibilityPreparation.json"
+    },
+    {
+      "package": "com.unity.netcode.gameobjects",
+      "profileId": "unity_netcode_gameobjects_2_13_3_unity66",
+      "ownerCommit": "1a8805e868df5e7cf7207fd0c4412444dcd6f9c0",
+      "files": 1318,
+      "exactProfileFiles": 5,
+      "allRawGoldenMembersMatch": true,
+      "sourceUnchanged": true,
+      "originalFingerprint": "5d39a37dbf2613b81b982bd4c88f31ee3b99a122fd07d74ea0c184dd12ddc243",
+      "preparedFingerprint": "50035c0aa03261dc763191db8653d70109228cc1df83ea01615eed4096f4c001",
+      "manifestPath": "C:\\uop1\\com.unity.netcode.gameobjects.GeurtsCompatibilityPreparation.json"
+    },
+    {
+      "package": "com.unity.services.core",
+      "profileId": "unity_services_core_1_18_0_unity66",
+      "ownerCommit": "1a8805e868df5e7cf7207fd0c4412444dcd6f9c0",
+      "files": 1025,
+      "exactProfileFiles": 2,
+      "allRawGoldenMembersMatch": true,
+      "sourceUnchanged": true,
+      "originalFingerprint": "b599e2e4ead581f64342ed6c75edf3737350aaa870c7650a975cf4b3f4ff23a2",
+      "preparedFingerprint": "e471ebc7e5e950aa7c57c8578c12afb4cbacb9eedac9b93d7cc1f1577affe2a8",
+      "manifestPath": "C:\\uop1\\com.unity.services.core.GeurtsCompatibilityPreparation.json"
+    },
+    {
+      "package": "com.unity.services.multiplayer",
+      "profileId": "unity_services_multiplayer_2_4_1_unity66",
+      "ownerCommit": "1a8805e868df5e7cf7207fd0c4412444dcd6f9c0",
+      "files": 1334,
+      "exactProfileFiles": 6,
+      "allRawGoldenMembersMatch": true,
+      "sourceUnchanged": true,
+      "originalFingerprint": "a8a5f5257822b91ca43624a2208d9ef35c5ab624cd80a34a29cb97bdb4c1d391",
+      "preparedFingerprint": "aa5256b396d5256c583b88bd687c605a595b47e4a2961815b03e4855df89aa70",
+      "manifestPath": "C:\\uop1\\com.unity.services.multiplayer.GeurtsCompatibilityPreparation.json"
+    },
+    {
+      "package": "com.unity.splines",
+      "profileId": "unity_splines_2_9_1_unity66",
+      "ownerCommit": "1a8805e868df5e7cf7207fd0c4412444dcd6f9c0",
+      "files": 712,
+      "exactProfileFiles": 2,
+      "allRawGoldenMembersMatch": true,
+      "sourceUnchanged": true,
+      "originalFingerprint": "77fde3f054ff5107b03d3a15de4b5f9758a04ba14155100f979926572c3d9b23",
+      "preparedFingerprint": "b2d38920deb724c63d1879c12662d852fa4216f473a18a8f008fd2a42f583b2c",
+      "manifestPath": "C:\\uop1\\com.unity.splines.GeurtsCompatibilityPreparation.json"
+    },
+    {
+      "package": "com.unity.timeline",
+      "profileId": "unity_timeline_6_6_0_unity66",
+      "ownerCommit": "1a8805e868df5e7cf7207fd0c4412444dcd6f9c0",
+      "files": 1643,
+      "exactProfileFiles": 5,
+      "allRawGoldenMembersMatch": true,
+      "sourceUnchanged": true,
+      "originalFingerprint": "c53a1b1cb8151958fbfd3d6d59672d3c7f230f2476576f9041b9ccc4d76758af",
+      "preparedFingerprint": "ffe6569107dc3339db9f8c74d65447d02d9336db44e6f69403e3f22d42712fbc",
+      "manifestPath": "C:\\uop1\\com.unity.timeline.GeurtsCompatibilityPreparation.json"
+    },
+    {
+      "package": "com.unity.visualscripting",
+      "profileId": "unity_visualscripting_1_9_12_unity66",
+      "ownerCommit": "1a8805e868df5e7cf7207fd0c4412444dcd6f9c0",
+      "files": 3864,
+      "exactProfileFiles": 6,
+      "allRawGoldenMembersMatch": true,
+      "sourceUnchanged": true,
+      "originalFingerprint": "2047a67351d32cde993aa73c441253f337eaee251ee3893774bd8b6d1b100106",
+      "preparedFingerprint": "a35a4cf5a65412194d683cc871d289fb69ac50c5b4a3f390782ec508cef1580a",
+      "manifestPath": "C:\\uop1\\com.unity.visualscripting.GeurtsCompatibilityPreparation.json"
+    },
+    {
+      "package": "com.unity.render-pipelines.core",
+      "profileId": "unity_render_pipelines_core_17_6_0_unity66",
+      "ownerCommit": "7ded5204ebb2f99e5bf779299389f5019affd02b",
+      "files": 3107,
+      "exactProfileFiles": 8,
+      "allRawGoldenMembersMatch": true,
+      "sourceUnchanged": true,
+      "originalFingerprint": "7ce66b27101be18cc6496642118723bfa5f195402cea84b30cf38f2ca5740006",
+      "preparedFingerprint": "b050bbbd4889d12e6da0240a2551e7a45fba7a4aae21ae95a84deb87f9bfb619",
+      "manifestPath": "C:\\uop1\\com.unity.render-pipelines.core.GeurtsCompatibilityPreparation.json"
+    },
+    {
+      "package": "com.unity.render-pipelines.universal",
+      "profileId": "unity_render_pipelines_universal_17_6_0_unity66",
+      "ownerCommit": "7ded5204ebb2f99e5bf779299389f5019affd02b",
+      "files": 3002,
+      "exactProfileFiles": 32,
+      "allRawGoldenMembersMatch": true,
+      "sourceUnchanged": true,
+      "originalFingerprint": "9ae73abb20111890fb66e673ec3041c7a3ec6471de54d3344bd2e480ff3a09e2",
+      "preparedFingerprint": "c1431bc132e5e099134925707561fb478f53a2b8239ad7cc269a343227dcd13e",
+      "manifestPath": "C:\\uop1\\com.unity.render-pipelines.universal.GeurtsCompatibilityPreparation.json"
+    },
+    {
+      "package": "com.unity.shadergraph",
+      "profileId": "unity_shadergraph_17_6_0_unity66",
+      "ownerCommit": "7ded5204ebb2f99e5bf779299389f5019affd02b",
+      "files": 4940,
+      "exactProfileFiles": 12,
+      "allRawGoldenMembersMatch": true,
+      "sourceUnchanged": true,
+      "originalFingerprint": "f786bcc5b2fd082a376e127eb3b453722dc1443a2ee7de9f537a246bae59700b",
+      "preparedFingerprint": "181b0a7920973431595c7c4f9039ee67ff4e04c5ca2a7f7b02eaee6ae449beee",
+      "manifestPath": "C:\\uop1\\com.unity.shadergraph.GeurtsCompatibilityPreparation.json"
+    }
+  ],
+  "passed": true,
+  "sourceMembers": 24543,
+  "exactFiles": 103,
+  "scope": "Exact source preparation and raw member preservation; native combined graph/job/render behavior remains separate"
+}

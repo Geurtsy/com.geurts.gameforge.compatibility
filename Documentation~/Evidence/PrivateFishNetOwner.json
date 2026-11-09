@@ -1,0 +1,49 @@
+{
+  "status": "Reviewed private maintained owner record; NOautomaticCorePrepareprofile",
+  "inputIdentity": "5.0.0-dreadvault.1",
+  "baselineCommit": "bfb7797154c3a0e9bcf904990951c375f9243e72",
+  "outputIdentity": "5.0.1-dreadvault.1",
+  "ownerCommit": "4b4df4232b2e969a30a28ec5cb1a775a990a1ade",
+  "owningPackageSubpath": "Assets/FishNet",
+  "privateReceiptPath": "SourceReceipts~/StrictCompilerRepairReceipt.json",
+  "privateReceiptRawSha256": "7995a22d6ec3427ca69f0db6624c46914b43286b7a8abc8006d1d745892fc485",
+  "sourceMembers": 2022,
+  "retainedLegalAndMetadataMembers": 1122,
+  "preservedOriginalHydratedLfsObjects": 2,
+  "originalDiagnostics": 65,
+  "laterFullGameCompilerRows": [
+    {
+      "assembly": "FishNet.Codegen.Cecil",
+      "exitCode": 0,
+      "diagnosticCount": 0
+    },
+    {
+      "assembly": "FishNet.Demos",
+      "exitCode": 0,
+      "diagnosticCount": 0
+    },
+    {
+      "assembly": "FishNet.Runtime",
+      "exitCode": 0,
+      "diagnosticCount": 0
+    },
+    {
+      "assembly": "FishySteamworks",
+      "exitCode": 0,
+      "diagnosticCount": 0
+    },
+    {
+      "assembly": "Geurts.GameForge.Multiplayer.FishNet",
+      "exitCode": 0,
+      "diagnosticCount": 0
+    },
+    {
+      "assembly": "Unity.FishNet.Codegen",
+      "exitCode": 0,
+      "diagnosticCount": 0
+    }
+  ],
+  "fullGameQualificationPassed": false,
+  "scope": "Component compiler rows passed inside a larger failed192assemblyrun; no whole-game/networking/native/player claim",
+  "license": "Custom FishNet and third-party terms retained; not a MIT relicensing or source redistribution grant"
+}
