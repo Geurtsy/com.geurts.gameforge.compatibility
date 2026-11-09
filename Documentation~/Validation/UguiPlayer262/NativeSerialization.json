@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "error": "",
+  "checks": [
+    "Actual registered prepared uGUI2.6.2 loaded",
+    "Legacy private serialized field name/type/array contract retained",
+    "Legacy inspection returns exact ordered references independently of active fallback table",
+    "Native JSON serializer roundtrip retains legacy references and active runtime fallback data"
+  ]
+}

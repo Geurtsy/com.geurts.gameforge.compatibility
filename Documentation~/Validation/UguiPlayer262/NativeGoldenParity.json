@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "nativeVsPythonRawMembersEqual": 1395,
+  "preparedSource": "ugui_2_6_0_unity66",
+  "catalogueCommit": "d104bfb018f3217f8cd5f3222033b79beb34b65f",
+  "nativePreparationCompleted": true,
+  "serializationCase": "Actual persistent font-asset references pass native serializer roundtrip; see NativeSerialization.json. First ephemeral-reference assumption failure retained outside package as fixture-only history."
+}

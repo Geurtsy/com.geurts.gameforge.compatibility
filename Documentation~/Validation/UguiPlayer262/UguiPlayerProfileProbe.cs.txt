@@ -1,0 +1,34 @@
+using System;
+using System.IO;
+using System.Linq;
+using UnityEditor;
+using UnityEngine;
+using TMPro;
+using Geurts.GameForge.Compatibility.Editor;
+public static class UguiPlayerProfileProbe
+{
+ [Serializable] private sealed class Result { public bool passed=false; public string error=null; public string[] checks=null; }
+ public static void RunSerialization()
+ {
+  var r=new Result();
+  try
+  {
+   if(!File.Exists("CompatibilityDisposableValidation.marker")) throw new Exception("Unmarked fixture");
+   var installed=UnityEditor.PackageManager.PackageInfo.FindForAssembly(typeof(TMP_FontAsset).Assembly);
+   if(installed.version!="2.6.2-geurts.1") throw new Exception("Wrong uGUI source: "+installed.version);
+   var font=ScriptableObject.CreateInstance<TMP_FontAsset>();var a=ScriptableObject.CreateInstance<TMP_FontAsset>();var b=ScriptableObject.CreateInstance<TMP_FontAsset>();
+   AssetDatabase.CreateFolder("Assets","LegacyFontProbe");AssetDatabase.CreateAsset(a,"Assets/LegacyFontProbe/a.asset");AssetDatabase.CreateAsset(b,"Assets/LegacyFontProbe/b.asset");AssetDatabase.CreateAsset(font,"Assets/LegacyFontProbe/font.asset");
+   font.fallbackFontAssetTable=new System.Collections.Generic.List<TMP_FontAsset>{b};
+   var so=new SerializedObject(font);var legacy=so.FindProperty("fallbackFontAssets");if(legacy==null || !legacy.isArray) throw new Exception("Legacy serialized schema lost");
+   legacy.arraySize=2;legacy.GetArrayElementAtIndex(0).objectReferenceValue=a;legacy.GetArrayElementAtIndex(1).objectReferenceValue=b;so.ApplyModifiedPropertiesWithoutUndo();
+   if(font.legacyFallbackFontAssetTable.Count!=2 || font.legacyFallbackFontAssetTable[0]!=a || font.legacyFallbackFontAssetTable[1]!=b || font.fallbackFontAssetTable.Count!=1 || font.fallbackFontAssetTable[0]!=b) throw new Exception("Legacy order or active fallback changed");
+   EditorUtility.SetDirty(font);AssetDatabase.SaveAssets();string json=EditorJsonUtility.ToJson(font);File.WriteAllText("C:/gdv116-evidence/UguiPlayerFix/font-native-serialized.json",json);var copy=ScriptableObject.CreateInstance<TMP_FontAsset>();EditorJsonUtility.FromJsonOverwrite(json,copy);
+   if(copy.legacyFallbackFontAssetTable.Count!=2 || copy.legacyFallbackFontAssetTable[0]!=a || copy.legacyFallbackFontAssetTable[1]!=b || copy.fallbackFontAssetTable.Count!=1 || copy.fallbackFontAssetTable[0]!=b) throw new Exception("Native serialization roundtrip changed references: legacy="+(copy.legacyFallbackFontAssetTable==null?"null":string.Join(",",copy.legacyFallbackFontAssetTable.Select(x=>x==null?"null":x.GetEntityId().ToString())))+" expected="+a.GetEntityId()+","+b.GetEntityId()+" active="+(copy.fallbackFontAssetTable==null?"null":string.Join(",",copy.fallbackFontAssetTable.Select(x=>x==null?"null":x.GetEntityId().ToString()))));
+   UnityEngine.Object.DestroyImmediate(copy);AssetDatabase.DeleteAsset("Assets/LegacyFontProbe");
+   r.checks=new[]{"Actual registered prepared uGUI2.6.2 loaded", "Legacy private serialized field name/type/array contract retained", "Legacy inspection returns exact ordered references independently of active fallback table", "Native JSON serializer roundtrip retains legacy references and active runtime fallback data"};r.passed=true;
+  }
+  catch(Exception e){r.error=e.ToString();}
+  File.WriteAllText("C:/gdv116-evidence/UguiPlayerFix/serialization-result.json",JsonUtility.ToJson(r,true));EditorApplication.Exit(r.passed?0:1);
+ }
+}
+
