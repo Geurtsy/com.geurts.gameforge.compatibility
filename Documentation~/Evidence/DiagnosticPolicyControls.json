@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "policy": "native-default-diagnostics-v1",
+  "qualifierSha256": "02c453fa02de1ecb71df2bde0ab262fb1b6a041c4f60e4ca7f688c8a8d16439d",
+  "scope": "Real compiler/analyzer diagnostic-policy controls and complete actual Core-only native response closure. No whole-game/UI/native runtime qualification.",
+  "negativeControls": {
+    "path": "C:\\dvqpolicy\\negative-controls.json",
+    "sha256": "86b94c94d0f6ae224ff04e25ab5de8b1c7129d1a917e27311a9d8deced0c71c9",
+    "result": "Actual ImmutablePackage.ruleset and explicit analyzerconfig None hide deliberate UAC1001 under warning4/error; removing policy exposes it."
+  },
+  "correctedControls": {
+    "path": "C:\\dvqpolicy-final\\corrected-controls.json",
+    "sha256": "3fbb9f963552cddd7ed64c334e9c14856dfaa34a05f1885f9a0dc87bb09b5f34",
+    "passed": true,
+    "cases": 5,
+    "compilerWarningDetected": "CS1030",
+    "unityAnalyzerWarningDetected": "UAC1001",
+    "nativeOriginalsUnchanged": true,
+    "actualGeneratorOptionsPreserved": [
+      "global",
+      "scoped without severity"
+    ],
+    "defaultInfoRemainsNonblocking": true
+  },
+  "privateControlGenerator": {
+    "sourceSha256": "71a41227bd6c6e644fdede9467ed9bf9eef404bf628bff7d0e0ca0795f9c00ed",
+    "assemblySha256": "4510c45be90c2f30419110ff3d9259498cabe7bc7371600b3935111a2955e870"
+  },
+  "completeCoreClosure": {
+    "path": "C:\\dvqpolicy-final\\CoreCompleteDefault\\qualification.json",
+    "sha256": "95615f4023999dea84d0c60e6de1b553b40940eb28a89ee30a1627e019490b66",
+    "passed": true,
+    "assemblies": 2,
+    "inputs": 316,
+    "inputsUnchanged": true,
+    "privatePolicyCopiesUnchanged": true,
+    "diagnostics": 0
+  },
+  "hostPolicyTests": {
+    "tests": 8,
+    "passed": 8,
+    "scope": "Warning options, ruleset includes, global reset/BOM/newlines/basename, scoped preservation/refusal, complete responses and assembly identity"
+  },
+  "editorAndProfilesUnchangedFrom": "1d992cf11823484e1700e0b170754bb37c51c53e",
+  "limitations": [
+    "Mixed scoped diagnostic/generator configs fail closed pending explicit scope-preserving support.",
+    "Earlier warning-flags-only evidence is limited to compiler and enabled-analyzer diagnostics.",
+    "Whole-game closure and physically stopped appearance/release gates remain unverified."
+  ],
+  "publicationReady": false
+}

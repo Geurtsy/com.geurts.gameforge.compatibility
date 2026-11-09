@@ -8,11 +8,16 @@ from pathlib import Path
 import re
 import subprocess
 import sys
+import xml.etree.ElementTree as element_tree
 import compatibility as core
 
 WARNING = re.compile(r'^[-/](?:nowarn|warn(?:aserror)?)(?:[:+\-]|$)',re.I)
 OUTPUT = re.compile(r'^[-/](out|refout|pdb|doc|errorlog|generatedfilesout):',re.I)
 INPUT = re.compile(r'^[-/](r|reference|analyzer|additionalfile|additionalfiles|analyzerconfig|embed|addmodule|sourcelink|ruleset):',re.I)
+DIAGNOSTIC_POLICY_VERSION = 'native-default-diagnostics-v1'
+POLICY_INPUT = re.compile(r'^[-/](ruleset|analyzerconfig):', re.I)
+SEVERITY_KEY = re.compile(r'^(?:dotnet_diagnostic\.[^.]+\.severity|dotnet_analyzer_diagnostic(?:\.category-[^.]+)?\.severity|dotnet_naming_rule\.[^.]+\.severity)$', re.I)
+STYLE_KEY = re.compile(r'^(?:dotnet|csharp|visual_basic)_style_', re.I)
 
 
 def argument_path(value):
@@ -38,21 +43,93 @@ def discover(project):
         if not sources:continue
         if not any(re.match(r'^[-/](out|target):',line,re.I) for line in lines):
             raise ValueError('Source-bearing response is not recognized as Csc: '+str(response))
-        if any(line.startswith('@') for line in lines):
+        if any(line.strip().startswith('@') for line in lines):
             raise ValueError('Nested response file requires explicit review: '+str(response))
-        records.append(dict(path=response,responseFiles=response_files,lines=lines,sources=sources))
+        records.append(dict(project=project,path=response,responseFiles=response_files,lines=lines,sources=sources))
     if not records:raise ValueError('No actual native C# responses found. Compile this selected disposable/authorized project normally first.')
     return records
 
 
+def policy_path(record, value):
+    """Resolve a declared policy input without changing its native location."""
+    path=Path(argument_path(value))
+    if not path.is_absolute():
+        if 'project' not in record:raise ValueError('Relative diagnostic policy requires the actual native project')
+        path=record['project']/path
+    return core.checked(path)
+
+
+def policy_inputs(record):
+    """Keep original policy inputs and literal ruleset includes hash-bound too."""
+    found=set()
+    def include(path):
+        if path in found:return
+        found.add(path)
+        for node in element_tree.fromstring(path.read_bytes()).findall('Include'):
+            name=node.get('Path')
+            if not name or '%' in name or '$' in name:raise ValueError('Unsupported ruleset include: '+str(path))
+            child=Path(name);include(core.checked(child if child.is_absolute() else path.parent/child))
+    for line in record['lines']:
+        line=line.strip();match=POLICY_INPUT.match(line)
+        if not match:continue
+        path=policy_path(record,line[match.end():])
+        if match[1].lower()=='ruleset':include(path)
+        else:found.add(path)
+    return sorted(found)
+
+
+def copied_analyzer_config(native, destination):
+    """Remove severity policy only; never relocate scoped generator options."""
+    raw=native.read_bytes();text=raw.decode('utf-8-sig');lines=text.splitlines(keepends=True)
+    changed=[];kept=[];global_config=native.name.lower()=='.globalconfig';scoped=False
+    for line in lines:
+        body=line.rstrip('\r\n');ending=line[len(body):]
+        if re.match(r'^\s*\[',body):scoped=True
+        match=re.match(r'^\s*([^#;\s=]+)\s*=\s*(.*?)\s*$',body)
+        if match:
+            key,value=match.groups()
+            if key.lower()=='is_global':global_config=value.lower()=='true'
+            if SEVERITY_KEY.fullmatch(key):changed.append(dict(before=line,after=''));continue
+            if STYLE_KEY.match(key):
+                suffix=re.search(r':(?:none|silent|suggestion|warning|error)\s*$',value,re.I)
+                if suffix:
+                    # Retain the style/generator preference; restore its diagnostic's default severity.
+                    position=body.rfind(value);replacement=body[:position]+value[:suffix.start()]+ending
+                    changed.append(dict(before=line,after=replacement));kept.append(replacement);continue
+        kept.append(line)
+    if not changed:return None,changed
+    if not global_config or scoped:
+        raise ValueError('Scoped analyzerconfig severity policy requires explicit scope-preserving support; native input preserved: '+str(native))
+    target=core.checked(destination/native.name)
+    target.parent.mkdir(parents=True,exist_ok=False)
+    result=''.join(kept).encode('utf-8')
+    if raw.startswith(b'\xef\xbb\xbf'):result=b'\xef\xbb\xbf'+result
+    target.write_bytes(result)
+    return target,changed
+
+
 def copied_lines(record, destination):
     result=[]; removed=[]
+    policies=[];record['diagnosticPolicy']=policies
     for line in record['lines']:
-        if WARNING.match(line):removed.append(line);continue
-        match=OUTPUT.match(line)
+        option=line.strip()
+        if WARNING.match(option):removed.append(line);continue
+        policy=POLICY_INPUT.match(option)
+        if policy:
+            native=policy_path(record,option[policy.end():]);raw=native.read_bytes()
+            proof=dict(kind=policy[1].lower(),nativeArgument=line,nativePath=str(native),nativeSha256=core.sha(raw))
+            if policy[1].lower()=='ruleset':
+                proof['action']='removed_ruleset_restore_defaults';policies.append(proof);continue
+            target,changes=copied_analyzer_config(native,destination/('policy-'+str(len(policies))))
+            proof.update(action='copied_global_config_restore_defaults' if target else 'retained_non_diagnostic_config',severityChanges=changes)
+            if target:
+                proof.update(copiedPath=str(target),copiedSha256=core.sha(target.read_bytes()))
+                line='-analyzerconfig:"'+str(target)+'"'
+            policies.append(proof);result.append(line);continue
+        match=OUTPUT.match(option)
         if match:
             kind=match[1].lower()
-            original=line[match.end():].strip()
+            original=option[match.end():].strip()
             quoted=re.fullmatch(r'"([^"]+)"(.*)',original)
             if quoted: original_path,suffix=quoted.group(1),quoted.group(2)
             else:
@@ -85,10 +162,11 @@ def qualify(project_root, unity_editor, destination, timeout_seconds=1200):
         record['inputPaths']=[add(path) for path in record['responseFiles']]
         for source in record['sources']:record['inputPaths'].append(add(source))
         for line in record['lines']:
-            match=INPUT.match(line)
-            if match:record['inputPaths'].append(add(argument_path(line[match.end():])))
+            option=line.strip();match=INPUT.match(option)
+            if match:record['inputPaths'].append(add(argument_path(option[match.end():])))
+        for path in policy_inputs(record):record['inputPaths'].append(add(path))
     output.mkdir(parents=True,exist_ok=False)
-    report=dict(formatVersion=1,startedUtc=datetime.now(timezone.utc).isoformat(),project=str(project),unityEditor=str(editor),compiler=str(compiler),scope='Every discovered source-bearing native Csc response, copied outside project/cache; actual native flags are recorded, never changed',nativeResponseCount=len(records),nativeInvocationDefaults=['/noconfig','/nostdlib+'],inputs=inputs,assemblies=results,passed=False,inputsUnchanged=False)
+    report=dict(formatVersion=1,diagnosticPolicyVersion=DIAGNOSTIC_POLICY_VERSION,startedUtc=datetime.now(timezone.utc).isoformat(),project=str(project),unityEditor=str(editor),compiler=str(compiler),scope='Every discovered source-bearing native Csc response, default compiler/analyzer diagnostic severity restored only in private copies; actual native flags/policy inputs remain unchanged',nativeResponseCount=len(records),nativeInvocationDefaults=['/noconfig','/nostdlib+'],inputs=inputs,assemblies=results,passed=False,inputsUnchanged=False,diagnosticPolicyCopiesUnchanged=False)
     try:
         for index,record in enumerate(records):
             folder=core.checked(output/(f'{index:04d}-'+record['path'].stem));folder.mkdir()
@@ -101,9 +179,10 @@ def qualify(project_root, unity_editor, destination, timeout_seconds=1200):
                 log='Compiler timeout: '+str(error);exit_code=-1
             (folder/'compiler.log').write_text(log,encoding='utf-8')
             diagnostics=re.findall(r'(?mi)^.*\b(?:warning|error)\s+[A-Z]+\d+\s*:',log)
-            results.append(dict(assembly=record['path'].stem,nativeResponse=str(record['path']),nativeResponseFiles=[str(path) for path in record['responseFiles']],copiedResponse=str(copied),nativeWarningArguments=removed,inputPaths=record['inputPaths'],exitCode=exit_code,diagnosticCount=len(diagnostics)))
+            results.append(dict(assembly=record['path'].stem,nativeResponse=str(record['path']),nativeResponseFiles=[str(path) for path in record['responseFiles']],copiedResponse=str(copied),nativeWarningArguments=removed,diagnosticPolicy=record['diagnosticPolicy'],inputPaths=record['inputPaths'],exitCode=exit_code,diagnosticCount=len(diagnostics)))
         report['inputsUnchanged']=all(Path(path).is_file() and core.sha(Path(path).read_bytes())==digest for path,digest in inputs.items())
-        report['passed']=report['inputsUnchanged'] and len(results)==len(records) and all(item['exitCode']==0 and item['diagnosticCount']==0 for item in results)
+        report['diagnosticPolicyCopiesUnchanged']=all(Path(policy['copiedPath']).is_file() and core.sha(Path(policy['copiedPath']).read_bytes())==policy['copiedSha256'] for record in results for policy in record['diagnosticPolicy'] if 'copiedPath' in policy)
+        report['passed']=report['inputsUnchanged'] and report['diagnosticPolicyCopiesUnchanged'] and len(results)==len(records) and all(item['exitCode']==0 and item['diagnosticCount']==0 for item in results)
     finally:
         report['finishedUtc']=datetime.now(timezone.utc).isoformat()
         (output/'qualification.json').write_text(json.dumps(report,indent=2),encoding='utf-8')

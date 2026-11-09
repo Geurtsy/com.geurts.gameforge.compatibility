@@ -50,4 +50,48 @@ class CompilerQualificationTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,'fresh private'):qualifier.qualify(project,project/'Unity.exe',project/'evidence')
             self.assertFalse((project/'evidence').exists())
 
+    def test_native_ruleset_and_includes_remain_inputs_but_cannot_filter_strict_copy(self):
+        # A native explicit None previously concealed real Unity warnings despite warn4/error.
+        with tempfile.TemporaryDirectory(prefix='ggfc-policy-') as folder:
+            project=Path(folder);child=project/'child.ruleset';native=project/'native.ruleset'
+            child.write_text('<RuleSet Name="child" ToolsVersion="16.0"><IncludeAll Action="None" /></RuleSet>')
+            native.write_text('<RuleSet Name="native" ToolsVersion="16.0"><Include Path="child.ruleset" Action="Default" /></RuleSet>')
+            original={p:p.read_bytes() for p in (native,child)}
+            record=dict(project=project,lines=['  -ruleset:"native.ruleset"','-analyzer:"same.dll"','"Same.cs"','  -nowarn:UAC1001','  -out:Native.dll'])
+            self.assertEqual(set(qualifier.policy_inputs(record)),{native,child})
+            lines,_=qualifier.copied_lines(record,project/'private')
+            self.assertFalse(any('ruleset:' in line for line in lines))
+            self.assertFalse(any('nowarn:' in line for line in lines))
+            self.assertIn('-out:"'+str(project/'private'/'Native.dll')+'"',lines)
+            self.assertIn('-analyzer:"same.dll"',lines);self.assertIn('"Same.cs"',lines)
+            self.assertEqual(record['diagnosticPolicy'][0]['action'],'removed_ruleset_restore_defaults')
+            self.assertEqual(original,{p:p.read_bytes() for p in original})
+
+    def test_global_severity_reset_preserves_generator_options_basename_bom_and_line_endings(self):
+        with tempfile.TemporaryDirectory(prefix='ggfc-policy-') as folder:
+            project=Path(folder);native=project/'.globalconfig';destination=project/'private'
+            raw=b'\xef\xbb\xbfis_global = true\r\nbuild_property.Keep = https://example.test/value:none\r\ndotnet_diagnostic.UAC1001.severity = none\r\ndotnet_analyzer_diagnostic.category-Serialization.severity = silent\r\ncsharp_style_var_for_built_in_types = true:suggestion\r\n'
+            native.write_bytes(raw)
+            record=dict(project=project,lines=['-analyzerconfig:"'+str(native)+'"','"Same.cs"'])
+            lines,_=qualifier.copied_lines(record,destination)
+            proof=record['diagnosticPolicy'][0];copied=Path(proof['copiedPath'])
+            expected=b'\xef\xbb\xbfis_global = true\r\nbuild_property.Keep = https://example.test/value:none\r\ncsharp_style_var_for_built_in_types = true\r\n'
+            self.assertEqual(copied.name,native.name)  # implicit .globalconfig priority remains 100
+            self.assertEqual(copied.read_bytes(),expected);self.assertEqual(native.read_bytes(),raw)
+            self.assertEqual(len(proof['severityChanges']),3)
+            self.assertIn('-analyzerconfig:"'+str(copied)+'"',lines)
+
+    def test_scoped_generator_configuration_stays_at_original_path_and_severity_mixture_fails_closed(self):
+        with tempfile.TemporaryDirectory(prefix='ggfc-policy-') as folder:
+            project=Path(folder);native=project/'options.editorconfig'
+            raw=b'root = true\n[*.cs]\nbuild_property.Keep = SameGeneratorValue\n';native.write_bytes(raw)
+            argument='-analyzerconfig:"'+str(native)+'"';record=dict(project=project,lines=[argument,'"Same.cs"'])
+            lines,_=qualifier.copied_lines(record,project/'private')
+            self.assertIn(argument,lines);self.assertFalse((project/'private').exists())
+            for extra in (b'dotnet_diagnostic.UAC1001.severity = none\n',b'csharp_style_var_for_built_in_types = true:silent\n'):
+                native.write_bytes(raw+extra)
+                with self.assertRaisesRegex(ValueError,'Scoped analyzerconfig'):
+                    qualifier.copied_lines(record,project/'private')
+                self.assertEqual(native.read_bytes(),raw+extra)
+
 if __name__=='__main__':unittest.main(verbosity=2)
