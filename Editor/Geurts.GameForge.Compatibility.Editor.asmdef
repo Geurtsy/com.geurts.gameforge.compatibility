@@ -1,0 +1,9 @@
+{
+  "name": "Geurts.GameForge.Compatibility.Editor",
+  "rootNamespace": "Geurts.GameForge.Compatibility.Editor",
+  "references": [],
+  "includePlatforms": ["Editor"],
+  "autoReferenced": true,
+  "overrideReferences": true,
+  "precompiledReferences": []
+}

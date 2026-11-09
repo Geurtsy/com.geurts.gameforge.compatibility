@@ -1,0 +1,68 @@
+// IMPORTANT: This script must comply with GeurtsGameForgeCommandments/GeurtsTechniques/GeurtsTechnicalTechnique.md and folder placement rules in GeurtsGameForgeCommandments/GeurtsTechniques/GeurtsFolderStructureTechnique.md.
+using System;
+using System.IO;
+using System.Text.RegularExpressions;
+
+namespace Geurts.GameForge.Compatibility.Editor
+{
+    /// <summary>Independent public-API transformation algorithms; original vendor lines are captured only from the user's admitted private source.</summary>
+    internal static class CompatibilityTransforms
+    {
+        /// <summary>Applies one bounded, expected-count transformation to normalized source text.</summary>
+        internal static string Apply(string text, CompatibilityOperation operation)
+        {
+            if (operation.expectedMatches < 1) throw new InvalidDataException("A positive expected match count is required.");
+            switch (operation.kind)
+            {
+                case "replace":
+                    if (string.IsNullOrEmpty(operation.before)) throw new InvalidDataException("A nonempty public-API token is required.");
+                    return Replace(text, Regex.Escape(operation.before), match => operation.after, operation.expectedMatches);
+                case "guard_api_line":
+                    return Replace(text, @"(?m)^([^\n]*" + Regex.Escape(operation.before) + @"[^\n]*)$", match =>
+                        "#if UNITY_6000_6_OR_NEWER\n" + match.Value.Replace(operation.before, operation.after) + "\n#else\n" + match.Value + "\n#endif", operation.expectedMatches);
+                case "prepend_unity66_branch":
+                    return Replace(text, @"(?m)^#if UNITY_6000_0_OR_NEWER\n([^\n]*" + Regex.Escape(operation.before) + @"[^\n]*)$", match =>
+                        "#if UNITY_6000_6_OR_NEWER\n" + match.Groups[1].Value.Replace(operation.before, operation.after) + "\n#elif UNITY_6000_0_OR_NEWER\n" + match.Groups[1].Value, operation.expectedMatches);
+                case "development_build_runtime":
+                    return Replace(text, @"(?m)^#if DEVELOPMENT_BUILD\n(?<development>[^\n]+)\n#elif UNITY_EDITOR\n(?<editor>[^\n]+)\n#endif$", match =>
+                        "#if UNITY_EDITOR\n" + match.Groups["editor"].Value + "\n#else\n" + Regex.Match(match.Groups["development"].Value, @"^[ \t]*").Value +
+                        "if (Debug.isDebugBuild) { " + match.Groups["development"].Value.Trim() + " }\n#endif", operation.expectedMatches);
+                case "loaded_assembly_path":
+                    return Replace(text, @"(?m)^(?<indent>[ \t]*)string (?<name>\w+) = (?<assembly>[\w.\[\]]+)\.Location;\n(?<nextIndent>[ \t]*)(?<next>\w+\.ReferencedAssemblies\.Add\(\k<name>\);)$", match =>
+                        "#if UNITY_6000_6_OR_NEWER\n" + match.Groups["indent"].Value + "string " + match.Groups["name"].Value + " = UnityEngine.AssemblyExtension.GetLoadedAssemblyPath(" + match.Groups["assembly"].Value + ");\n#else\n" +
+                        match.Value.Substring(0, match.Value.IndexOf('\n')) + "\n#endif\n" + match.Groups["nextIndent"].Value + "if (!string.IsNullOrEmpty(" + match.Groups["name"].Value + ")) " + match.Groups["next"].Value, operation.expectedMatches);
+                case "assembly_reference_block":
+                    return Replace(text, @"(?m)^(?<indent>[ \t]*)var (?<domain>\w+) = System\.AppDomain\.CurrentDomain;\n[ \t]*(?<left>[\w.]+) = \k<domain>\n(?:[^\n]*\n)*?[ \t]*\.ToArray\(\);", match =>
+                    {
+                        string indentation = match.Groups["indent"].Value;
+                        return "#if UNITY_6000_6_OR_NEWER\n" + indentation + match.Groups["left"].Value + " = UnityEngine.Assemblies.CurrentAssemblies.GetLoadedAssemblies()\n" +
+                            indentation + "    .Where(a => !(a is System.Reflection.Emit.AssemblyBuilder))\n" +
+                            indentation + "    .Select(a => UnityEngine.AssemblyExtension.GetLoadedAssemblyPath(a))\n" +
+                            indentation + "    .Where(path => !string.IsNullOrEmpty(path))\n" + indentation + "    .ToArray();\n#else\n" + match.Value + "\n#endif";
+                    }, operation.expectedMatches);
+                case "guard_legacy_fields":
+                    return Replace(text, @"(?m)^(?<indent>[ \t]*)private static [^\n;]+ " + Regex.Escape(operation.before) + @";\n(?:[^\n]*\n)*?[ \t]*private static [^\n;]+ " + Regex.Escape(operation.after) + @";", match =>
+                        match.Groups["indent"].Value + "#if !TEXTCORE_1_0_OR_NEWER\n" + match.Value + "\n" + match.Groups["indent"].Value + "#endif", operation.expectedMatches);
+                case "remove_unused_struct":
+                    return Replace(text, @"(?m)^[ \t]*private struct " + Regex.Escape(operation.before) + @"\n[ \t]*\{\n(?:[ \t]*public [^\n;]+;\n)+[ \t]*\}\n\n", match => "", operation.expectedMatches);
+                case "runtime_development_guard":
+                    return Replace(text, @"(?m)^#if DEVELOPMENT_BUILD \|\| UNITY_EDITOR\n(?<indent>[ \t]*)(?<statement>[^\n]+)\n#endif$", match => match.Groups["indent"].Value + "if (Application.isEditor || Debug.isDebugBuild)\n" + match.Groups["indent"].Value + "    " + match.Groups["statement"].Value, operation.expectedMatches);
+                case "field_note":
+                    return Replace(text, @"(?m)^(?<indent>[ \t]*)" + Regex.Escape(operation.before) + "$", match => match.Groups["indent"].Value + "// " + operation.after, operation.expectedMatches);
+                case "field_note_first":
+                    int occurrence = 0;
+                    return Replace(text, @"(?m)^(?<indent>[ \t]*)" + Regex.Escape(operation.before) + "$", match => occurrence++ == 0 ? match.Groups["indent"].Value + "// " + operation.after : match.Value, operation.expectedMatches);
+                default: throw new InvalidDataException("Unsupported compatibility transform: " + operation.kind);
+            }
+        }
+
+        /// <summary>Refuses missing/ambiguous source contexts before emitting a changed string.</summary>
+        private static string Replace(string text, string pattern, MatchEvaluator replacement, int expected)
+        {
+            var expression = new Regex(pattern, RegexOptions.CultureInvariant, TimeSpan.FromSeconds(2));
+            int found = expression.Matches(text).Count;
+            if (found != expected) throw new InvalidDataException("Transform expected " + expected + " matches, found " + found + ". Source was retained.");
+            return expression.Replace(text, replacement);
+        }
+    }
+}

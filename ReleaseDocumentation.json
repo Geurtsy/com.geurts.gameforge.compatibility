@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "1.0.0",
+  "packageId": "com.geurts.gameforge.compatibility",
+  "packageVersion": "0.1.0",
+  "previousVersion": "",
+  "currentDocuments": [
+    "README.md",
+    "Documentation~/API.md",
+    "Documentation~/Preparation.md",
+    "Documentation~/Profiles.md",
+    "Documentation~/Validation.md"
+  ],
+  "historicalDocuments": [],
+  "examples": [],
+  "integrationRecipes": []
+}

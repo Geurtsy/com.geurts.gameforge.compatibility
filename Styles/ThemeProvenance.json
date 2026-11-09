@@ -1,0 +1,8 @@
+{
+  "sourcePackage": "com.geurts.gameforge.god",
+  "sourceCommit": "5bab056bd33c873ccd3edce2814ae7870cdfb119",
+  "sourcePath": "Editor/ForgeEditorTheme.uss",
+  "snapshotPath": "Styles/CompatibilityBootstrap.uss",
+  "sha256": "2cffe532ca5c4b0f2a67075f4b8eab1795acc84c2cabe3c75bb64cd794d29510",
+  "contract": "Use actual God shared theme when installed; exact canonical snapshot supports prerequisite-independent bootstrap. No second palette. Explicit manual refresh only."
+}

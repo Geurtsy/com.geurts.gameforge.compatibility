@@ -1,0 +1,579 @@
+{
+  "formatVersion": 1,
+  "packageVersion": "0.1.0",
+  "normalization": "Strict UTF-8; optional BOM stripped only for normalized hashes; CRLF/LF/CR to LF, no trimming; retain source BOM and consistent newline convention in private outputs.",
+  "profiles": [
+    {
+      "identifier": "qc_2_6_7_unity66",
+      "name": "Quantum Console 2.6.7 / Unity 6.6 public API preparation",
+      "sourceVersion": "2.6.7",
+      "outputVersion": "2.6.7 private Unity 6.6 compatibility cohort",
+      "versionMarker": "Source/changelog.txt",
+      "versionMarkerContains": "V2.6.7",
+      "notice": "User-supplied licensed private source only. No paid vendor files are supplied, uploaded or redistributed by this package. Preserve vendor notices and the separately licensed compiler component. Scope: ten exact source files; compilation and other source members are not certified.",
+      "privateLicensedSource": true,
+      "files": [
+        {
+          "path": "Source/Extras/KeyBinderModule.cs",
+          "inputNormalizedHashes": [
+            "a16919be3970410c97ec8a0a5a6f1a05ef3a865e983f4943953a3ac44ba25708",
+            "d1518eb7bb45c83fee976e0044f01fff550c190536437718553dcf299db4dad4"
+          ],
+          "outputNormalizedHash": "d1518eb7bb45c83fee976e0044f01fff550c190536437718553dcf299db4dad4",
+          "operations": [
+            {
+              "kind": "prepend_unity66_branch",
+              "before": "FindFirstObjectByType<QuantumConsole>()",
+              "after": "FindAnyObjectByType<QuantumConsole>()",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Source/Scripts/InjectionLoader.cs",
+          "inputNormalizedHashes": [
+            "a33b9108fed354812efe31a6ae530c81b45ee009fa3a76064e8b7b51ea1556a9",
+            "6e32430463da84054561dac16958f3baa5cedc1b9cc922a10567988d68661a58"
+          ],
+          "outputNormalizedHash": "6e32430463da84054561dac16958f3baa5cedc1b9cc922a10567988d68661a58",
+          "operations": [
+            {
+              "kind": "guard_api_line",
+              "before": "AppDomain.CurrentDomain.GetAssemblies()",
+              "after": "UnityEngine.Assemblies.CurrentAssemblies.GetLoadedAssemblies()",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Source/Scripts/InvocationTargetFactory.cs",
+          "inputNormalizedHashes": [
+            "75e7a22dfeaecbd1457d2500b22833d35a4ec7ad44aa71464036d693d8f9f681",
+            "6cf8d2bc721b9ffc38348877079b174ececec75ad5dd201618fc8424092877bd"
+          ],
+          "outputNormalizedHash": "6cf8d2bc721b9ffc38348877079b174ececec75ad5dd201618fc8424092877bd",
+          "operations": [
+            {
+              "kind": "prepend_unity66_branch",
+              "before": "Object.FindFirstObjectByType(classType)",
+              "after": "Object.FindAnyObjectByType(classType)",
+              "expectedMatches": 1
+            },
+            {
+              "kind": "prepend_unity66_branch",
+              "before": "Object.FindObjectsByType(classType, FindObjectsSortMode.None)",
+              "after": "Object.FindObjectsByType(classType)",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Source/Scripts/QuantumConsole.cs",
+          "inputNormalizedHashes": [
+            "7bffb3987abc0fd3eb914d499a98f135514657b8fc95c8700df89cc435132227",
+            "08a8f837635e63a62999216adfc0e0710fb891eaa5f044325271ff07d6d6fc49"
+          ],
+          "outputNormalizedHash": "08a8f837635e63a62999216adfc0e0710fb891eaa5f044325271ff07d6d6fc49",
+          "operations": [
+            {
+              "kind": "development_build_runtime",
+              "before": "",
+              "after": "",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Source/Scripts/QuantumConsoleProcessor.cs",
+          "inputNormalizedHashes": [
+            "bef91766e3e1c2e972338fea014100ffe077342ee7348a1ec39d8323144ab934",
+            "127179bda3efc4a0afbcc8cbc07d51f66b6d617a0795a1f95d8e2907438fa4a8"
+          ],
+          "outputNormalizedHash": "127179bda3efc4a0afbcc8cbc07d51f66b6d617a0795a1f95d8e2907438fa4a8",
+          "operations": [
+            {
+              "kind": "guard_api_line",
+              "before": "AppDomain.CurrentDomain.GetAssemblies()",
+              "after": "UnityEngine.Assemblies.CurrentAssemblies.GetLoadedAssemblies().ToArray()",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Source/Scripts/Parsing/QuantumParser.cs",
+          "inputNormalizedHashes": [
+            "72de08cd4bb3a1d34ec4c4e22d271b01ceda59993d4ed7f0d786ef3d5feee954",
+            "dd856b6fede4cc09645974c1e8bc307934f20ae5f3dbe251049b79a131176c75"
+          ],
+          "outputNormalizedHash": "dd856b6fede4cc09645974c1e8bc307934f20ae5f3dbe251049b79a131176c75",
+          "operations": [
+            {
+              "kind": "guard_api_line",
+              "before": "AppDomain.CurrentDomain.GetAssemblies()",
+              "after": "UnityEngine.Assemblies.CurrentAssemblies.GetLoadedAssemblies().ToArray()",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Source/Scripts/Suggestions/Suggestors/ComponentSuggestor.cs",
+          "inputNormalizedHashes": [
+            "9bccf9e331042a4dcc89293ca61d01d7fdb3428130274eefa7ea2db22a8767da",
+            "e6e4aec807d0e4312cc57da49723c3f84e56cff16d8878692f46269322b4c0f3"
+          ],
+          "outputNormalizedHash": "e6e4aec807d0e4312cc57da49723c3f84e56cff16d8878692f46269322b4c0f3",
+          "operations": [
+            {
+              "kind": "prepend_unity66_branch",
+              "before": "Object.FindObjectsByType(context.TargetType, FindObjectsSortMode.None)",
+              "after": "Object.FindObjectsByType(context.TargetType)",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Source/Scripts/Suggestions/Suggestors/GameObjectSuggestor.cs",
+          "inputNormalizedHashes": [
+            "c054668e027000158e00a56dd8e213d1967f64caca2ca4601946e89f7857959b",
+            "cc5879ceb9621ee0e5651e82782cba363f1677084121ed902cb55d5370ebe0a9"
+          ],
+          "outputNormalizedHash": "cc5879ceb9621ee0e5651e82782cba363f1677084121ed902cb55d5370ebe0a9",
+          "operations": [
+            {
+              "kind": "prepend_unity66_branch",
+              "before": "Object.FindObjectsByType<GameObject>(FindObjectsSortMode.None)",
+              "after": "Object.FindObjectsByType<GameObject>()",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Source/Extras/exec/DynamicCodeCommands.cs",
+          "inputNormalizedHashes": [
+            "ae55c105f645ebaa9119d2fb3d0e64bdf836850d6dbe9a44cb81e83edd04892f"
+          ],
+          "outputNormalizedHash": "d620d0be3f9e85502367e874eff9e6a9c35da8b4a6c42461ad492ec3e3875bed",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "using System.IO;\n",
+              "after": "using System.IO;\nusing System.Linq;\n",
+              "expectedMatches": 1
+            },
+            {
+              "kind": "guard_api_line",
+              "before": "AppDomain.CurrentDomain.GetAssemblies()",
+              "after": "UnityEngine.Assemblies.CurrentAssemblies.GetLoadedAssemblies().ToArray()",
+              "expectedMatches": 1
+            },
+            {
+              "kind": "loaded_assembly_path",
+              "before": "",
+              "after": "",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Source/Extras/exec/CSharpCompiler/ScriptBundleLoader.cs",
+          "inputNormalizedHashes": [
+            "ee3801171aa7f611d4c244ad24221dab4621c84bfcead735d1a0a32bf26e82a3"
+          ],
+          "outputNormalizedHash": "30715b4dc5cc45bdd5928d84208bef1cde01908729b9c9edc2f621417aadd610",
+          "operations": [
+            {
+              "kind": "assembly_reference_block",
+              "before": "",
+              "after": "",
+              "expectedMatches": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identifier": "ugui_2_6_0_unity66",
+      "name": "uGUI 2.6.0 / Unity 6.6 inactive-field repair",
+      "sourceVersion": "2.6.0",
+      "outputVersion": "2.6.1-geurts.1",
+      "versionMarker": "package.json",
+      "versionMarkerContains": "\"name\": \"com.unity.ugui\"",
+      "notice": "Unity Companion License derivative. Retain the original LICENSE/copyright/notices; this is not an official Unity release. Scope: three Editor files and manifest version/encoding; full compilation is not certified.",
+      "privateLicensedSource": false,
+      "files": [
+        {
+          "path": "Editor/TMP/TMPro_ContextMenus.cs",
+          "inputNormalizedHashes": [
+            "4b7e319a2fbc5579ed80d27b7e8b4b4a19e402c961c3f5d1facd637a2710b140"
+          ],
+          "outputNormalizedHash": "3d52e8ec4dc7d84b2ac5cfc7377f41b5c8980bdc952e154924959d54f21197fa",
+          "operations": [
+            {
+              "kind": "guard_legacy_fields",
+              "before": "m_copiedTexture",
+              "after": "m_copiedAtlasProperties",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Editor/TMP/TMP_PackageUtilities.cs",
+          "inputNormalizedHashes": [
+            "50ea7e2b2075fd97704357177ad1d6f562db32ad1a68d0ac495526e438dcb288"
+          ],
+          "outputNormalizedHash": "2d823bc63d13b7cf6b122b7e973f6eec55347509d4aa20c1c75397bf9adfc946",
+          "operations": [
+            {
+              "kind": "field_note_first",
+              "before": "private static AssetConversionData m_ConversionData;",
+              "after": "The spacing conversion tool has no conversion-data input; resource remapping owns its separate data field.",
+              "expectedMatches": 2
+            }
+          ]
+        },
+        {
+          "path": "Editor/TMP/TMP_SubMeshUI_Editor.cs",
+          "inputNormalizedHashes": [
+            "4ffceeeaeae96e28bb66c782bcbbb18b299d697378aa922c9f91c1191e8080ad"
+          ],
+          "outputNormalizedHash": "b02b70d45ccbbb5c65d9da58a13b392b92685a0daa0d65a53397330440985c10",
+          "operations": [
+            {
+              "kind": "field_note",
+              "before": "private Material m_targetMaterial;",
+              "after": "No material instance is retained: the material-editor implementation below is inactive.",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "package.json",
+          "inputNormalizedHashes": [
+            "817628b5ad7fd255e49b12d168872ba0904fcee1cf6d5e58ed78b1c0e9acdf6e"
+          ],
+          "outputNormalizedHash": "316738900d3bfe27a9b74e72b3e8deaea1faf92d9d207ac2916211c64fcf2703",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "\"version\": \"2.6.0\"",
+              "after": "\"version\": \"2.6.1-geurts.1\"",
+              "expectedMatches": 1
+            },
+            {
+              "kind": "replace",
+              "before": "\u200b",
+              "after": "\\u200b",
+              "expectedMatches": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identifier": "input_1_20_1_unity66",
+      "name": "Input System 1.20.1 / strict Unity 6.6 source preparation",
+      "sourceVersion": "1.20.1",
+      "outputVersion": "1.20.2-geurts.1",
+      "versionMarker": "package.json",
+      "versionMarkerContains": "\"name\": \"com.unity.inputsystem\"",
+      "notice": "Unity Companion License derivative. Preserve original license/copyright/notices; not an official Unity release. Scope: exact declared source files and version metadata only; all compilation and native behavior remain separately required.",
+      "privateLicensedSource": false,
+      "files": [
+        {
+          "path": "InputSystem/Editor/Actions/Interactions/HoldInteractionEditor.cs",
+          "inputNormalizedHashes": [
+            "037fb2b740bd499d140037ae5d749ef1b171b6acca62b7bc3fd552a7cdbaa290"
+          ],
+          "outputNormalizedHash": "82465729aaafb6b103cff4f3cb9d836ebd6890dbad74c1e5e99d7a0e963db835",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "        private CustomOrDefaultSetting m_DurationSetting;\n        private CustomOrDefaultSetting m_PressPointSetting;\n",
+              "after": "        private CustomOrDefaultSetting m_DurationSetting = new CustomOrDefaultSetting();\n        private CustomOrDefaultSetting m_PressPointSetting = new CustomOrDefaultSetting();\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "InputSystem/Editor/Actions/Interactions/MultiTapInteractionEditor.cs",
+          "inputNormalizedHashes": [
+            "993fb060290851592d6d8680a3e478ecc7cb6e1de4f37207aaf94794d1ad0dee"
+          ],
+          "outputNormalizedHash": "240c455efa544bca59e8b1bd8a624c0e53853d32451da424313fde1144f31d91",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "        private CustomOrDefaultSetting m_PressPointSetting;\n        private CustomOrDefaultSetting m_TapTimeSetting;\n        private CustomOrDefaultSetting m_TapDelaySetting;\n",
+              "after": "        private CustomOrDefaultSetting m_PressPointSetting = new CustomOrDefaultSetting();\n        private CustomOrDefaultSetting m_TapTimeSetting = new CustomOrDefaultSetting();\n        private CustomOrDefaultSetting m_TapDelaySetting = new CustomOrDefaultSetting();\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "InputSystem/Editor/Actions/Interactions/PressInteractionEditor.cs",
+          "inputNormalizedHashes": [
+            "79f91b4caeb8fa601be891068e9de4f04603a857676bcf0372c73f1b068088a4"
+          ],
+          "outputNormalizedHash": "b235522af8fff9cbf61ec1e8b1875709edaf765b79ed1decc90db592424b8c2e",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "        private CustomOrDefaultSetting m_PressPointSetting;\n",
+              "after": "        private CustomOrDefaultSetting m_PressPointSetting = new CustomOrDefaultSetting();\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "InputSystem/Editor/Actions/Interactions/SlowTapInteractionEditor.cs",
+          "inputNormalizedHashes": [
+            "dcbbb3578b8c28e5680dc1f15a7fa544735f00f4b1e244025536e3ca4df7043a"
+          ],
+          "outputNormalizedHash": "ee8fc7bc1abbf6e08c69209b7a49695c06050fb0cb59571e00afefc9654afc09",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "        private CustomOrDefaultSetting m_DurationSetting;\n        private CustomOrDefaultSetting m_PressPointSetting;\n",
+              "after": "        private CustomOrDefaultSetting m_DurationSetting = new CustomOrDefaultSetting();\n        private CustomOrDefaultSetting m_PressPointSetting = new CustomOrDefaultSetting();\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "InputSystem/Editor/Actions/Interactions/TapInteractionEditor.cs",
+          "inputNormalizedHashes": [
+            "82f787a8a7c1d4c79d1d02e22f7a769cd48dadca293f105674867d30c96e6832"
+          ],
+          "outputNormalizedHash": "decd6793100d9adcbd782824d9b5669878fb6209b80b81ac0a8d1a6022d49f54",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "        private CustomOrDefaultSetting m_DurationSetting;\n        private CustomOrDefaultSetting m_PressPointSetting;\n",
+              "after": "        private CustomOrDefaultSetting m_DurationSetting = new CustomOrDefaultSetting();\n        private CustomOrDefaultSetting m_PressPointSetting = new CustomOrDefaultSetting();\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "InputSystem/Editor/AssetEditor/InputActionPropertiesView.cs",
+          "inputNormalizedHashes": [
+            "7905d03e595012bcca86d14388b3c12e159905288bfd593bba9bec015c4876d9"
+          ],
+          "outputNormalizedHash": "e3279770afe4ab975f83d79619d92538c85d91b8d958ae18ebddc23b8ce3a935",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "        private string m_ExpectedControlLayout;\n",
+              "after": "",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "InputSystem/Editor/Controls/Processors/AxisDeadzoneProcessorEditor.cs",
+          "inputNormalizedHashes": [
+            "e04f12aa2630fc197ec50e7161c6126785e746391e31bfbe0189ecf0fdeab4c5"
+          ],
+          "outputNormalizedHash": "cd3f1b2ba7a0755a0195ad318812e44b7ead1e0bd0a9e471dea6cfb0213e5f1c",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "        private CustomOrDefaultSetting m_MinSetting;\n        private CustomOrDefaultSetting m_MaxSetting;\n",
+              "after": "        private CustomOrDefaultSetting m_MinSetting = new CustomOrDefaultSetting();\n        private CustomOrDefaultSetting m_MaxSetting = new CustomOrDefaultSetting();\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "InputSystem/Editor/Controls/Processors/StickDeadzoneProcessorEditor.cs",
+          "inputNormalizedHashes": [
+            "fb1f835325e5061e1b091ca30de47589460689d89cfb513ba4b40bde32ee223a"
+          ],
+          "outputNormalizedHash": "871424033936d0426551cb9a756c5b882d9f0f78515d2e6c25ef81a98cc0af77",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "        private CustomOrDefaultSetting m_MinSetting;\n        private CustomOrDefaultSetting m_MaxSetting;\n",
+              "after": "        private CustomOrDefaultSetting m_MinSetting = new CustomOrDefaultSetting();\n        private CustomOrDefaultSetting m_MaxSetting = new CustomOrDefaultSetting();\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "InputSystem/Editor/Settings/InputSettingsProvider.cs",
+          "inputNormalizedHashes": [
+            "f7b75a802a5300b9ab3362fd95010a6a337c866c9209e0558af33f60d0a5a3e1"
+          ],
+          "outputNormalizedHash": "ac6f7fcb421a2fb46763b60bc00d04faecd9a39e5879f077b144ffbe07bf5cae",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "        [SerializeField] private bool m_SettingsIsNotAnAsset;\n",
+              "after": "",
+              "expectedMatches": 1
+            },
+            {
+              "kind": "replace",
+              "before": "        [NonSerialized] private GUIStyle m_NewAssetButtonStyle;\n",
+              "after": "",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "InputSystem/Runtime/Actions/InputActionState.cs",
+          "inputNormalizedHashes": [
+            "f75867163f293ffbaa4829154c55dc95a5ee4a72bd36623849c427d810d350a7"
+          ],
+          "outputNormalizedHash": "fa5d6931b742828b7646b32e067ac25b6411b60b0699e4178c2921c783a526de",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "        private bool m_OnAfterUpdateHooked;\n",
+              "after": "",
+              "expectedMatches": 1
+            },
+            {
+              "kind": "replace",
+              "before": "        private Action m_OnAfterUpdateDelegate;\n",
+              "after": "",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "InputSystem/Runtime/Plugins/DualShock/DualShockGamepadHID.cs",
+          "inputNormalizedHashes": [
+            "a24bbb699b579d238a9bb14e68e7959091957a94b72ba095d4a630eec59b9d65"
+          ],
+          "outputNormalizedHash": "23631612d6e642b95a1493fdd1b44174e65036bc1e2651181df4154304bff130",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "        private byte outputSequenceId;\n",
+              "after": "",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "InputSystem/Runtime/Plugins/HID/HID.cs",
+          "inputNormalizedHashes": [
+            "f8f7f8f135a85aaf9abf8cab12ef3b73e5df8337a849c844fb1da8c53889c656"
+          ],
+          "outputNormalizedHash": "aa7415fbaf63d67c84c6f401ffdbc358ba3a0b3ea85657b9a27e2fc288b1b04d",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "            private int m_InputReportSize;\n            private int m_OutputReportSize;\n            private int m_FeatureReportSize;\n",
+              "after": "",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "InputSystem/Runtime/Plugins/Users/InputUserSettings.cs",
+          "inputNormalizedHashes": [
+            "79af76ce63a9e5118837e1ff0b5284ef7d00811d167502a1da9f3670af9cd168"
+          ],
+          "outputNormalizedHash": "fca19bfea89d8cc6be96725b541fa3b5ca289cc4d9314d85d160dd915be7c9e7",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "        public string customBindings { get; set; }\n",
+              "after": "        public string customBindings { get => m_CustomBindings; set => m_CustomBindings = value; }\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "InputSystem/Runtime/Plugins/XR/XRSupport.cs",
+          "inputNormalizedHashes": [
+            "6b506da567d7ec763bdad405296c3069c98382662de6a827ae7ec8d677d2d781"
+          ],
+          "outputNormalizedHash": "62d4ba7860bd88fbdbf294b7816ec8679118134d57e2be6b272272715fd4d59c",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "        private uint characteristics;\n",
+              "after": "        public uint characteristics;\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Tests/TestFixture/InputTestFixture.cs",
+          "inputNormalizedHashes": [
+            "1d3496e92f6eaf53ed51b8499ffe4659ab9502f77691e562b33784a1fdac9765"
+          ],
+          "outputNormalizedHash": "ea9ff9c1d5a29d5cd3694f873fc61b6d513d2d8adb243556ba0c74680d6e0a3f",
+          "operations": [
+            {
+              "kind": "runtime_development_guard",
+              "before": "",
+              "after": "",
+              "expectedMatches": 2
+            }
+          ]
+        },
+        {
+          "path": "package.json",
+          "inputNormalizedHashes": [
+            "23612f373cb7f4e9f6bf1a28d6ed9cadd2bb78687e5d2c0fc788d86cf2c45252"
+          ],
+          "outputNormalizedHash": "cf8ebd891f9e7a4be18e27b10079a46e840eb5f784c90124c7630f2ea63991e1",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "\"version\": \"1.20.1\"",
+              "after": "\"version\": \"1.20.2-geurts.1\"",
+              "expectedMatches": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identifier": "testframework_1_8_0_unity66",
+      "name": "Unity Test Framework 1.8.0 / inactive struct repair",
+      "sourceVersion": "1.8.0",
+      "outputVersion": "1.8.1-geurts.1",
+      "versionMarker": "package.json",
+      "versionMarkerContains": "\"name\": \"com.unity.test-framework\"",
+      "notice": "Unity Companion License derivative. Preserve original license/copyright/notices; not an official Unity release. Scope: exact declared source files and version metadata only; all compilation and native behavior remain separately required.",
+      "privateLicensedSource": false,
+      "files": [
+        {
+          "path": "UnityEditor.TestRunner/GUI/Views/TestListGUIBase.cs",
+          "inputNormalizedHashes": [
+            "fdd0806f5480c408a32dcec7be3bcb14fa0fd8d1744dab0d4c184dd1984d7953"
+          ],
+          "outputNormalizedHash": "087c83040b9516a7c01412349fbeb3917df47b8a18b52905ea1356e94d9d155a",
+          "operations": [
+            {
+              "kind": "remove_unused_struct",
+              "before": "FilterConstructionStep",
+              "after": "",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "package.json",
+          "inputNormalizedHashes": [
+            "8c055b04c04e7dd29ddb791618eb1405e6c26bee0bd7d0af7b153bd69c2eeff5"
+          ],
+          "outputNormalizedHash": "bf486471fd4a58c09c828f2a3386bb3c2dcf239ef32d3e6c7d98e6d0b3f72b04",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "\"version\": \"1.8.0\"",
+              "after": "\"version\": \"1.8.1-geurts.1\"",
+              "expectedMatches": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

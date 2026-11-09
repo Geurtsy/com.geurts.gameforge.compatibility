@@ -1,0 +1,106 @@
+[
+  {
+    "profileId": "qc_2_6_7_unity66",
+    "admission": {
+      "profileId": "qc_2_6_7_unity66",
+      "admitted": true,
+      "alreadyCompatible": false,
+      "sourceFingerprint": "7faacd7980ca2888dda215b187d8f9952f3a502ead66706aa705e93abd61b34a",
+      "scope": "Exact declared source files only; compilation/native behavior/all dependencies NOT checked",
+      "files": 586
+    },
+    "preparation": {
+      "succeeded": true,
+      "outputRoot": "C:\\ggfc1\\qc-original-prepared",
+      "manifestPath": "C:\\ggfc1\\qc-original-prepared.GeurtsCompatibilityPreparation.json",
+      "scope": "Exact declared source files only; compilation/native behavior/all dependencies NOT checked"
+    },
+    "originalsUnchanged": true,
+    "output": {
+      "profileId": "qc_2_6_7_unity66",
+      "admitted": true,
+      "alreadyCompatible": true,
+      "sourceFingerprint": "2e5dccdc56745e0c332902ab9f10477796de3c1da977872ac3dcef761f1a5c6e",
+      "scope": "Exact declared source files only; compilation/native behavior/all dependencies NOT checked",
+      "files": 586
+    }
+  },
+  {
+    "profileId": "ugui_2_6_0_unity66",
+    "admission": {
+      "profileId": "ugui_2_6_0_unity66",
+      "admitted": true,
+      "alreadyCompatible": false,
+      "sourceFingerprint": "acc797688497aade0d7aea8bbd0535e7dabec02e2892d8a7a6147d3968ad3d20",
+      "scope": "Exact declared source files only; compilation/native behavior/all dependencies NOT checked",
+      "files": 1403
+    },
+    "preparation": {
+      "succeeded": true,
+      "outputRoot": "C:\\ggfc1\\ugui-prepared",
+      "manifestPath": "C:\\ggfc1\\ugui-prepared.GeurtsCompatibilityPreparation.json",
+      "scope": "Exact declared source files only; compilation/native behavior/all dependencies NOT checked"
+    },
+    "originalsUnchanged": true,
+    "output": {
+      "profileId": "ugui_2_6_0_unity66",
+      "admitted": true,
+      "alreadyCompatible": true,
+      "sourceFingerprint": "7510d5810eec2109d515e1e9e597614cc21448ecebfc4e1f71b063f43d519046",
+      "scope": "Exact declared source files only; compilation/native behavior/all dependencies NOT checked",
+      "files": 1403
+    }
+  },
+  {
+    "profileId": "input_1_20_1_unity66",
+    "admission": {
+      "profileId": "input_1_20_1_unity66",
+      "admitted": true,
+      "alreadyCompatible": false,
+      "sourceFingerprint": "444986b0708d2c90262988f8077cd611c78e8a5ce57fc103331905a7c71c1fd3",
+      "scope": "Exact declared source files only; compilation/native behavior/all dependencies NOT checked",
+      "files": 1689
+    },
+    "preparation": {
+      "succeeded": true,
+      "outputRoot": "C:\\ggfc1\\input-prepared",
+      "manifestPath": "C:\\ggfc1\\input-prepared.GeurtsCompatibilityPreparation.json",
+      "scope": "Exact declared source files only; compilation/native behavior/all dependencies NOT checked"
+    },
+    "originalsUnchanged": true,
+    "output": {
+      "profileId": "input_1_20_1_unity66",
+      "admitted": true,
+      "alreadyCompatible": true,
+      "sourceFingerprint": "346c1673e6e4cd554a9141155fcffc916cacc429d1e44e9bb73349a4bfa3e946",
+      "scope": "Exact declared source files only; compilation/native behavior/all dependencies NOT checked",
+      "files": 1689
+    }
+  },
+  {
+    "profileId": "testframework_1_8_0_unity66",
+    "admission": {
+      "profileId": "testframework_1_8_0_unity66",
+      "admitted": true,
+      "alreadyCompatible": false,
+      "sourceFingerprint": "41a473ff290d737a45c680e0c9b6debe406fcbad65c3741020e609df5cea0e0f",
+      "scope": "Exact declared source files only; compilation/native behavior/all dependencies NOT checked",
+      "files": 1176
+    },
+    "preparation": {
+      "succeeded": true,
+      "outputRoot": "C:\\ggfc1\\testframework-prepared",
+      "manifestPath": "C:\\ggfc1\\testframework-prepared.GeurtsCompatibilityPreparation.json",
+      "scope": "Exact declared source files only; compilation/native behavior/all dependencies NOT checked"
+    },
+    "originalsUnchanged": true,
+    "output": {
+      "profileId": "testframework_1_8_0_unity66",
+      "admitted": true,
+      "alreadyCompatible": true,
+      "sourceFingerprint": "fd32d968087f2247daec56f0d690b2877fc677fc10a5148e9c773f355d1e6ecf",
+      "scope": "Exact declared source files only; compilation/native behavior/all dependencies NOT checked",
+      "files": 1176
+    }
+  }
+]

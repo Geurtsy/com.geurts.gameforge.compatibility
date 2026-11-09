@@ -1,0 +1,63 @@
+{
+  "schemaVersion": "1.0.0",
+  "packageId": "com.geurts.gameforge.compatibility",
+  "packageVersion": "0.1.0",
+  "maturity": "local_candidate",
+  "prerequisites": [],
+  "features": [
+    {
+      "id": "source_admission",
+      "description": "Exact declared source/hash admission and dry-run transformation",
+      "implemented": true,
+      "maturity": "local_candidate",
+      "provider": "editor",
+      "operations": [],
+      "validation": [
+        "See Documentation~/Validation.md; source admission is not full compilation acceptance."
+      ]
+    },
+    {
+      "id": "private_source_preparation",
+      "description": "Explicit fresh private source snapshot; original/cache preserved",
+      "implemented": true,
+      "maturity": "local_candidate",
+      "provider": "editor",
+      "operations": [],
+      "validation": [
+        "See Documentation~/Validation.md; source admission is not full compilation acceptance."
+      ]
+    },
+    {
+      "id": "native_profile_actions",
+      "description": "Explicit coherent native API profile and compiler warning visibility",
+      "implemented": true,
+      "maturity": "local_candidate",
+      "provider": "editor",
+      "operations": [],
+      "validation": [
+        "See Documentation~/Validation.md; source admission is not full compilation acceptance."
+      ]
+    },
+    {
+      "id": "host_bootstrap",
+      "description": "Independent Python route before broken vendor code can compile",
+      "implemented": true,
+      "maturity": "local_candidate",
+      "provider": "host",
+      "operations": [],
+      "validation": [
+        "See Documentation~/Validation.md; source admission is not full compilation acceptance."
+      ]
+    }
+  ],
+  "operations": [],
+  "validation": {
+    "unityVersion": "6000.6.3f1",
+    "scope": "Declared exact source profiles and independent core only",
+    "unverified": [
+      "Full native UI acceptance",
+      "All game dependency/compiler/shader closure",
+      "Publication/catalogue/consumer installation"
+    ]
+  }
+}

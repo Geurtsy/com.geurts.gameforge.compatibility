@@ -1,0 +1,21 @@
+{
+  "scope": "Actual core source only; independent Unity native/.NET references. No God/Odin/QC references. warn4+warnaserror, no C# diagnostics. Full native dependency compile acceptance separately required.",
+  "sourceFiles": [
+    {
+      "path": "Editor/CompatibilityContracts.cs",
+      "sha256": "0347f0543957468ec0bbfb14188785a10d7196c6c8a7c1810a10f10f7eb57c45"
+    },
+    {
+      "path": "Editor/CompatibilityPreflight.cs",
+      "sha256": "3d41852c739e6186c81723ed6df1565161644ad8b3daa97a397488c02b5ab7f8"
+    },
+    {
+      "path": "Editor/CompatibilityTransforms.cs",
+      "sha256": "61d2afba71747240a93ec02e091b7484c80f60b1f6623818bc08eb2aefe0a7a4"
+    },
+    {
+      "path": "Editor/CompatibilityWindow.cs",
+      "sha256": "db0450c31a9a1429d880bfadf3409dec66ae6a33084799057fef14c979c74c6c"
+    }
+  ]
+}
