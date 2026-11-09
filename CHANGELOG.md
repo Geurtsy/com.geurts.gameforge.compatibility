@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.1 - 2026-11-10
+
+- Correct the reviewed uGUI manifest Unicode token used during explicit preparation.
+- Match native canonical-manifest admission to the existing ASCII-escaped string encoding, so Unity Git metadata does not reject the exact reviewed prepared uGUI source.
+- Preserve the admitted source/output hashes, package contents, native action guards and source-preservation boundaries.
+
 ## 0.1.0 - 2026-11-10
 
 Initial independent required Compatibility preflight core, exact source profiles, private preparation host route, explicit native API/warning settings actions, central consumer inspection and evidence boundaries. No automatic installation/update, cache patching, warning suppression or paid source distribution.

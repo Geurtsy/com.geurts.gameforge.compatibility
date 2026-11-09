@@ -1,0 +1,40 @@
+{
+  "scope": "Complete current five Core Editor C#sources; independent native Unity6000.6.3f1 references, warn4/error, noGod/vendor references orwarningfilters. Source identity includes conditional/target/Steam implementation; complete native/Prepare tests are separate.",
+  "exitCode": 0,
+  "diagnostics": [],
+  "sourceFiles": [
+    {
+      "path": "Editor/CompatibilityContracts.cs",
+      "sha256": "228dd6647118c2f4e5a2b7ddaf8b605eab54630f45e7b7d9dfda5a69de46cc8a"
+    },
+    {
+      "path": "Editor/CompatibilityPreflight.cs",
+      "sha256": "55752e9c830842720ff9c3f887bebd3ab417a22c7c04c55095def618fc075338"
+    },
+    {
+      "path": "Editor/CompatibilityTransforms.cs",
+      "sha256": "63c863da3bc48f476a429c2ece96dfd78ff592fe0966f2177cbebf46981c0b14"
+    },
+    {
+      "path": "Editor/CompatibilityWindow.cs",
+      "sha256": "153a71821f96ffd31ea194b95c950246b3aa5c54a1baa3317221c2ce2be71ec2"
+    },
+    {
+      "path": "Editor/SteamCompatibilityTransforms.cs",
+      "sha256": "9f52be679813bde16954b1cf12865a8271627ce1e7c5734b9174e5327e3e5385"
+    }
+  ],
+  "nativeRecipe": "C:\\gfe68\\Library\\Bee\\artifacts\\1900b0aEDbg.dag\\Geurts.GameForge.Compatibility.Editor.rsp",
+  "copiedResponse": "C:\\ggf-2dcam-checks\\CoreHookCompileFinal\\Core.rsp",
+  "command": [
+    "C:\\Program Files\\Unity\\Hub\\Editor\\6000.6.3f1\\Editor\\Data\\DotNetSdk\\dotnet.exe",
+    "C:\\Program Files\\Unity\\Hub\\Editor\\6000.6.3f1\\Editor\\Data\\DotNetSdk\\sdk\\8.0.318\\Roslyn\\bincore\\csc.dll",
+    "/noconfig",
+    "/nostdlib+",
+    "@C:\\ggf-2dcam-checks\\CoreHookCompileFinal\\Core.rsp"
+  ],
+  "nativeWarningArguments": [
+    "-warnaserror+",
+    "-warn:0"
+  ]
+}

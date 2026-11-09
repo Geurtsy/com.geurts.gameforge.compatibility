@@ -1,0 +1,177 @@
+{
+  "packageVersion": "0.1.0",
+  "unityVersion": "6000.6.3f1",
+  "hostSafetyTests": 11,
+  "compilerSafetyTests": 5,
+  "nativeCoreChecks": 7,
+  "nativePreparationChecks": 4,
+  "originalSourceMembers": 4854,
+  "exactProfileFiles": 184,
+  "actualRegistryInputAdmitted": true,
+  "nativeHostCopiedInventoriesEqual": true,
+  "independentCompilerQualification": {
+    "sourcePackageGitCommit": "db8c79417a1870ec7ae6c86e20418a2dceb175df",
+    "actualNativeAssemblies": 2,
+    "inputs": 316,
+    "diagnostics": 0,
+    "allInputsUnchanged": true,
+    "nativeWarn0Assemblies": 1,
+    "scope": "Current fiveEditorC#raw files match tested nativepackage; complete copied-response qualification is unsuppressed. Native flags are disclosed, never rewritten."
+  },
+  "publicationReady": true,
+  "unverified": [
+    "Visual acceptance: explicitly user-waived, not passed.",
+    "Additional Sprite numeric getter and per-profile native C#Prepare probes: not run; not mandatory release gates.",
+    "Other project/player/native Steam/network/newer Editor cohorts remain outside the stated qualification.",
+    "Remote source publication/catalogue and actual consumer installation are reported separately."
+  ],
+  "evidence": [
+    {
+      "path": "Documentation~/Evidence/HostGoldenResults.json",
+      "sha256": "d987e4ad7191c53f64a54215c15f487629f526dee2bd7c637f3e2ce57a4b316b"
+    },
+    {
+      "path": "Documentation~/Evidence/IndependentCompilerQualification.json",
+      "sha256": "9fa5b8b2770d0b2a1b2e4caf6e3dd24f4d035e665659da3e23beea93c9faf468"
+    },
+    {
+      "path": "Documentation~/Evidence/InputRegistryGolden.json",
+      "sha256": "e2e32befc30b39fbc364233f1bb64d6b0322e15a55c1f84dec747b944218c80f"
+    },
+    {
+      "path": "Documentation~/Evidence/NativeCoreResult.json",
+      "sha256": "03dabb6bb0e8856c8f1a0fa73f80fe56969960aa2b872b912bd98081fe069189"
+    },
+    {
+      "path": "Documentation~/Evidence/NativeHostParity.json",
+      "sha256": "c188a46ff108ccc46de275b679a51da809f5586b8ffc0aac2d38b77f922fab04"
+    },
+    {
+      "path": "Documentation~/Evidence/NativeInstalledManifest434.json",
+      "sha256": "120d3381cfe1c79c4ac81198c9bd2b6f0e3a0c60437807ed9a13767ca6bbd2a6"
+    },
+    {
+      "path": "Documentation~/Evidence/NativePrepareResult.json",
+      "sha256": "bfa8d429c902f5b52ba0fe9b5d63bcffe8904db7eda8d068c58164ea2a8f852d"
+    },
+    {
+      "path": "Documentation~/Evidence/OwnSourceCompile.json",
+      "sha256": "75f39f202df2e3081b823dc46b317c4dac19f91f91a0e3cfa167b802727744bf"
+    },
+    {
+      "path": "Documentation~/Evidence/OptionalUnityComponents.json",
+      "sha256": "533785525ba152fcdb0db06e28c77c9520a0fc8c74b570c6a58469d5fc607783"
+    },
+    {
+      "path": "Documentation~/Evidence/SteamHostGolden.json",
+      "sha256": "1d6aedcec7736cfea45f80ff8c9fb84ab9ae5d7a97283debe860c6d6fb1a204e"
+    },
+    {
+      "path": "Documentation~/Evidence/AdditionalUnityProfileProof.json",
+      "sha256": "3c012887a2d43b56ec5e56a2a602e6de6dbbac55cf5d59c568a7379036750948"
+    },
+    {
+      "path": "Documentation~/Evidence/PrivateFishNetOwner.json",
+      "sha256": "affe5f9c860a53b857c0090ba75363d9a41ceb5500fa7d39574d3ff025d88966"
+    },
+    {
+      "path": "Documentation~/Evidence/AdditionalUnityGolden.json",
+      "sha256": "a2e4760bea04c4d24c56da7be560259104dbd1ccbe5601be0ea130da9650da36"
+    },
+    {
+      "path": "Documentation~/Evidence/CurrentNativeCoreQualification.json",
+      "sha256": "986042a00196ef6000c402e0972ebebfdae62af9e12d46bf5a74d75cfe01a94f"
+    },
+    {
+      "path": "Documentation~/Evidence/CurrentNativeRequirements.json",
+      "sha256": "57cf4afdce2ce1e5285a1f3dd13a89aa97432327fcbc2f36c5daca9177d04e32"
+    },
+    {
+      "path": "Documentation~/Evidence/SteamForwarderAudit.json",
+      "sha256": "caa93815bcd19435525912ae3629524f38589b222d4528df343f7baf9f64303e"
+    },
+    {
+      "path": "Documentation~/Evidence/FirstPartyRepairReleases.json",
+      "sha256": "848733cebc04c266a674099d3955a39bc280178442afd641a3def760ee4dbae8"
+    },
+    {
+      "path": "Documentation~/Evidence/DiagnosticPolicyControls.json",
+      "sha256": "41712d28eb924fbc12ba58c563d22d1fd5bfb16d9a4c1c8a8f34e3627796d290"
+    },
+    {
+      "path": "Documentation~/Validation/SpriteNativeMetadataCandidate/HostGolden.json",
+      "sha256": "5b610260d6959b7501bc568936bdf2cc90108a90bd75fb6527f21ef9582c41f2"
+    },
+    {
+      "path": "Documentation~/Evidence/Release0.1.0.json",
+      "sha256": "5d8f7b39b9da5bbb328c4969e4a6b062cf205cbcc18b9c7da4a71f99979e5351"
+    }
+  ],
+  "nativeBaselineSourceCommit": "146f27ad68e0313323deb9f4163c2f16b7c804b2",
+  "nativeUpmMetadataRetest": "Passed actual native Core434176a: three registered Git package manifests admitted; changed fingerprint/name/unknown metadata and unregistered-root negatives rejected without cache writes.",
+  "nativeUpmMetadataSourceCommit": "434176aa23e6789cccc00a1ca0bdc8d26adc7ceb",
+  "steamTransformSafetyTests": 6,
+  "profileCount": 23,
+  "optionalProfiles": 19,
+  "priorNativeEvidenceScope": "Historical baseline only; changed conditional/target/Steam Core C# requires fresh current source-matched evidence. Earlier37graph is not current Core acceptance.",
+  "currentNativeRequirementsChecks": {
+    "runs": [
+      12,
+      11
+    ],
+    "uniqueChecks": 23,
+    "optionalSourceProfilesPrepared": 19,
+    "rawGoldenMembers": 27850,
+    "capturedDiagnostics": 0,
+    "exitCodes": [
+      0,
+      0
+    ],
+    "sourcePackageGitCommit": "db8c79417a1870ec7ae6c86e20418a2dceb175df",
+    "firstInstallNoGodOdinQuantumConsole": true,
+    "sourceAndNativeAdmissionSeparated": true
+  },
+  "newOptionalHostGolden": {
+    "profiles": 19,
+    "members": 27850,
+    "exactFiles": 145,
+    "sourceOriginalsUnchanged": true,
+    "scope": "Current host source preparation; native/whole-game acceptance separate"
+  },
+  "historicalIndependentCompilerQualification": {
+    "actualNativeAssemblies": 2,
+    "diagnostics": 0,
+    "allInputsUnchanged": true,
+    "nativeFlags": "Immutable Git package retains Unity warn0; actual native flags are disclosed. Copied full-response qualification uses warn4/warnaserror with no NoWarn."
+  },
+  "spriteNativeMetadataTestCandidate": {
+    "sourceOwnerCommit": "c31c0a2b38dd9b196648a0864760c408d09c106a",
+    "outputVersion": "1.0.2-geurts.1",
+    "hostGoldenMembers": 251,
+    "nativeEffectiveImporterApiVerified": false,
+    "nativeCSharpPrepareVerified": false,
+    "publicationReady": false
+  },
+  "visualAcceptance": {
+    "status": "user-waived",
+    "visualWaived": true,
+    "passed": false,
+    "userInstruction": "Ignore visual checks and push. Continue live queue.",
+    "desktopControlStopped": true,
+    "compilerWaived": false,
+    "functionalFailuresWaived": false
+  },
+  "releaseEligibility": "Documentation~/Evidence/Release0.1.0.json",
+  "spriteNativeMetadataAdmission": {
+    "supported": true,
+    "preparedVersion": "1.0.2-geurts.1",
+    "nativeAuthored": true,
+    "rawGoldenMembers": 251,
+    "identityGeometryAndPngPreserved": true,
+    "nativeImportIdempotent": true,
+    "nativeEffectiveImporterApiVerified": false,
+    "nativeCSharpPrepareVerified": false,
+    "additionalProbeRequiredByContract": false,
+    "rationale": "The owner contract requires Unity-authored serialization, identity/source preservation and proportionate functional/compiler checks; it does not prescribe the additional unrun getter or per-profile C# preparation probe. Required coverage is supplied by native-authored canonical metadata, exact identities/raw golden, repeat import and complete production gates. Unrun probes are neither passed nor waived."
+  }
+}

@@ -1,5 +1,11 @@
 # Validation status
 
+## Current 0.1.1 correction
+
+The uGUI manifest preparation token now matches the actual reviewed Unicode input. Native canonical admission uses the existing C# ASCII-escaped representation. Input/output source hashes remain unchanged. The actual SDK export prepares successfully with original files preserved. Fresh native prerequisite admission and compiler evidence are required for this update; older receipts below retain their original scope.
+
+## Historical 0.1.0 acceptance
+
 Current 0.1.0 release eligibility is recorded in [the source-bound release receipt](Evidence/Release0.1.0.json). Visual acceptance is explicitly user-waived, not passed, following “Ignore visual checks and push. Continue live queue.” Desktop control remains stopped. Compiler and functional gates were not waived. Remote publication and consumer installation are verified separately.
 
 The historical evidence below retains its original scope. Current coverage adds the complete production native/default-diagnostic 192-assembly closure (zero diagnostics, 13,041 inputs unchanged), DX11 Linear shader qualification (zero diagnostics), 67-frame boot/campaign smoke, and all 32,490 prepared source members unchanged through repeat import and runtime checks. Core C# and the corrected qualifier remain byte-identical to their recorded source identities. Sprite source admission uses exact native-authored canonical metadata, 251-member golden parity, preserved identity/geometry/PNGs and native import idempotence. Its additional numeric getter and Sprite-specific C#Prepare probes remain unrun; those extra probes are neither passed nor waived and are not prescribed owner release gates. No sentinel-equivalence claim is made.
