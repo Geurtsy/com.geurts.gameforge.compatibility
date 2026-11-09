@@ -1,12 +1,12 @@
 {
   "packageVersion": "0.1.0",
   "unityVersion": "6000.6.3f1",
-  "hostSafetyTests": 10,
+  "hostSafetyTests": 11,
   "compilerSafetyTests": 5,
   "nativeCoreChecks": 7,
   "nativePreparationChecks": 4,
   "originalSourceMembers": 4854,
-  "exactProfileFiles": 32,
+  "exactProfileFiles": 177,
   "actualRegistryInputAdmitted": true,
   "nativeHostCopiedInventoriesEqual": true,
   "independentCompilerQualification": {
@@ -52,10 +52,27 @@
     },
     {
       "path": "Documentation~/Evidence/OwnSourceCompile.json",
-      "sha256": "949b37259b4909c304d4db36ed7db09d14439d4031392be680e71ad81f23731c"
+      "sha256": "75f39f202df2e3081b823dc46b317c4dac19f91f91a0e3cfa167b802727744bf"
+    },
+    {
+      "path": "Documentation~/Evidence/OptionalUnityComponents.json",
+      "sha256": "533785525ba152fcdb0db06e28c77c9520a0fc8c74b570c6a58469d5fc607783"
+    },
+    {
+      "path": "Documentation~/Evidence/SteamHostGolden.json",
+      "sha256": "1d6aedcec7736cfea45f80ff8c9fb84ab9ae5d7a97283debe860c6d6fb1a204e"
+    },
+    {
+      "path": "Documentation~/Evidence/AdditionalUnityProfileProof.json",
+      "sha256": "3c012887a2d43b56ec5e56a2a602e6de6dbbac55cf5d59c568a7379036750948"
     }
   ],
   "nativeBaselineSourceCommit": "146f27ad68e0313323deb9f4163c2f16b7c804b2",
   "nativeUpmMetadataRetest": "Passed actual native Core434176a: three registered Git package manifests admitted; changed fingerprint/name/unknown metadata and unregistered-root negatives rejected without cache writes.",
-  "nativeUpmMetadataSourceCommit": "434176aa23e6789cccc00a1ca0bdc8d26adc7ceb"
+  "nativeUpmMetadataSourceCommit": "434176aa23e6789cccc00a1ca0bdc8d26adc7ceb",
+  "steamTransformSafetyTests": 6,
+  "profileCount": 23,
+  "optionalProfiles": 19,
+  "priorNativeEvidenceScope": "Historical baseline only; changed conditional/target/Steam Core C# requires fresh current source-matched evidence. Earlier37graph is not current Core acceptance.",
+  "currentNativeRequirementsChecks": "Pending focused actual native source/target/Prepare checks"
 }

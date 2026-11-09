@@ -19,3 +19,5 @@ jobs:
         run: python Tools~/test_compatibility.py
       - name: Test whole compiler qualification safety
         run: python Tools~/test_qualify_compilers.py
+      - name: Test Steam transform count and forwarding safety
+        run: python Tools~/test_steam_transforms.py

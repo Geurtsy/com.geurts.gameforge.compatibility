@@ -43,18 +43,33 @@ namespace Geurts.GameForge.Compatibility.Editor
                 var native = InspectStandaloneApiProfile();
                 if (!native.SupportedEditor || native.RequiresChange || native.SuppressCommonWarnings) admitted = false;
                 findings.Add("Native profile: " + native.CurrentProfile + "/" + native.CurrentEditorProfile + "; suppressCommonWarnings=" + native.SuppressCommonWarnings + ". " + native.Reason);
-                var packages = PackageInfo.GetAllRegisteredPackages();
+                var packages = PackageInfo.GetAllRegisteredPackages(); var profiles = Profiles();
                 foreach (var packageId in new[] { "com.unity.ugui", "com.unity.inputsystem", "com.unity.test-framework" })
                 {
                     var package = packages.FirstOrDefault(item => item.name == packageId);
                     bool optional = packageId == "com.unity.test-framework";
                     if (package == null) { if (!optional) { admitted = false; findings.Add("Required source is missing: " + packageId + ". Acquire through its authorized owner."); } continue; }
                     string marker = "\"name\": \"" + packageId + "\"";
-                    var profile = Profiles().FirstOrDefault(item => !item.privateLicensedSource && item.versionMarkerContains == marker);
+                    var profile = profiles.FirstOrDefault(item => !item.privateLicensedSource && item.versionMarkerContains == marker);
                     if (profile == null) { admitted = false; findings.Add("No reviewed compatibility profile for installed " + packageId + " " + package.version + ". Unknown sources are not admitted."); continue; }
-                    var source = Validate(profile.identifier, package.resolvedPath);
+                    var source = ValidateSource(profile, package.resolvedPath);
                     admitted &= source.Admitted && source.AlreadyCompatible;
                     findings.Add(packageId + ": " + string.Join(" ", source.Findings)); fingerprints.Add(packageId + ":" + source.SourceFingerprint);
+                }
+                // Optional profiles never acquire/install their package or become a missing-package prerequisite.
+                foreach (var group in profiles.Where(item => !string.IsNullOrEmpty(item.optionalInstalledPackageIdentity)).GroupBy(item => item.optionalInstalledPackageIdentity, StringComparer.Ordinal))
+                {
+                    var package = packages.FirstOrDefault(item => item.name == group.Key);
+                    if (package == null) continue;
+                    var candidates = group.Where(item => package.version == item.sourceVersion || package.version == item.outputVersion).ToArray();
+                    if (candidates.Length != 1) { admitted = false; findings.Add("Installed optional source has no unique reviewed version profile: " + package.name + " " + package.version + ". No source is changed."); continue; }
+                    var profile = candidates[0];
+                    var requirement = ObserveNativeRequirement(profile);
+                    admitted &= requirement.Satisfied; findings.Add(package.name + " native requirement: " + requirement.Reason);
+                    fingerprints.Add(package.name + ":native:" + requirement.EditorPlatform + ":" + requirement.Is64BitEditor + ":" + requirement.ProcessArchitecture + ":" + requirement.ActiveBuildTarget);
+                    var source = ValidateSource(profile, package.resolvedPath);
+                    admitted &= source.Admitted && source.AlreadyCompatible;
+                    findings.Add(package.name + ": " + string.Join(" ", source.Findings)); fingerprints.Add(package.name + ":" + source.SourceFingerprint);
                 }
                 var roots = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
                 foreach (var assembly in UnityEditor.Compilation.CompilationPipeline.GetAssemblies())
@@ -73,16 +88,23 @@ namespace Geurts.GameForge.Compatibility.Editor
             }
             catch (Exception error) { admitted = false; findings.Add(error.GetType().Name + ": " + error.Message); }
             findings.Add("Installed prerequisite admission is scoped to declared profiles. All actual project/compiler/shader inputs still require unsuppressed zero-warning qualification; no whole-project compatibility claim.");
-            return new CompatibilityValidationReport { ProfileId = "installed_prerequisites", Admitted = admitted, AlreadyCompatible = admitted, Findings = findings.ToArray(), SourceFingerprint = Hash(StrictEncoding.GetBytes(string.Join("\n", fingerprints))) };
+            return new CompatibilityValidationReport { ProfileId = "installed_prerequisites", Admitted = admitted, AlreadyCompatible = admitted, Findings = findings.ToArray(), SourceFingerprint = Hash(StrictEncoding.GetBytes(string.Join("\n", fingerprints))), NativeRequirementsChecked = true };
         }
 
         /// <summary>Checks exact admitted profile inputs and dry-run output hashes; it does not certify compilation or licensing.</summary>
         public static CompatibilityValidationReport Validate(string profileId, string sourceRoot)
         {
-            var report = new CompatibilityValidationReport { ProfileId = profileId };
+            try { return ValidateSource(Select(profileId), sourceRoot); }
+            catch (Exception error) { return new CompatibilityValidationReport { ProfileId = profileId, Findings = new[] { error.GetType().Name + ": " + error.Message } }; }
+        }
+
+        /// <summary>Reuses one operation's resolved profile snapshot without repeatedly parsing the full catalogue on the Editor thread.</summary>
+        private static CompatibilityValidationReport ValidateSource(CompatibilityProfile profile, string sourceRoot)
+        {
+            var report = new CompatibilityValidationReport { ProfileId = profile.identifier };
             try
             {
-                var profile = Select(profileId); string root = CheckedPath(sourceRoot);
+                report.RequiredNativeTarget = profile.requiredNativeTarget; report.NativeRequirementsChecked = false; string root = CheckedPath(sourceRoot);
                 if (!Directory.Exists(root)) throw new DirectoryNotFoundException("Select an existing source root: " + root);
                 CheckVersionMarker(profile, root);
                 bool complete = true; var paths = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
@@ -100,7 +122,7 @@ namespace Geurts.GameForge.Compatibility.Editor
                 }
                 var inventory = Inventory(root);
                 report.Admitted = true; report.AlreadyCompatible = complete; report.SourceFingerprint = InventoryFingerprint(inventory);
-                report.Findings = new[] { "Source admission only: " + profile.files.Length + " exact profile files plus version marker; other members are inventoried/preserved, not certified.", profile.notice, "Unity compilation, native behavior and all dependency warnings remain Not checked." };
+                report.Findings = new[] { "Source admission only: " + profile.files.Length + " exact profile files plus version marker; other members are inventoried/preserved, not certified.", profile.notice, "Source-only admission. Required native target: " + (string.IsNullOrEmpty(profile.requiredNativeTarget) ? "none declared by this profile" : profile.requiredNativeTarget) + "; native requirements are NOT checked by Validate/Prepare.", "Unity compilation, native behavior and all dependency warnings remain Not checked." };
             }
             catch (Exception error) { report.Findings = new[] { error.GetType().Name + ": " + error.Message }; }
             return report;
@@ -112,7 +134,7 @@ namespace Geurts.GameForge.Compatibility.Editor
             var result = new CompatibilityPreparationResult();
             try
             {
-                var profile = Select(profileId); string root = CheckedPath(sourceRoot); string destination = CheckedPath(freshPrivateDestination); result.OutputRoot = destination;
+                var profile = Select(profileId); result.RequiredNativeTarget = profile.requiredNativeTarget; result.NativeRequirementsChecked = false; string root = CheckedPath(sourceRoot); string destination = CheckedPath(freshPrivateDestination); result.OutputRoot = destination;
                 RejectInstalled(root); RejectInstalled(destination);
                 string ownPackage = PackageInfo.FindForAssembly(typeof(CompatibilityPreflight).Assembly).resolvedPath;
                 if (destination.Equals(ownPackage, StringComparison.OrdinalIgnoreCase) || destination.StartsWith(ownPackage.TrimEnd(Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase)) throw new InvalidOperationException("Prepared vendor source must remain outside the Compatibility package/repository.");
@@ -120,7 +142,7 @@ namespace Geurts.GameForge.Compatibility.Editor
                 if (Directory.Exists(destination) || File.Exists(destination)) throw new IOException("Fresh destination required; existing bytes were preserved: " + destination);
                 string manifestPath = CheckedPath(destination + ".GeurtsCompatibilityPreparation.json");
                 if (File.Exists(manifestPath) || Directory.Exists(manifestPath)) throw new IOException("Existing preparation proof was preserved: " + manifestPath);
-                var admission = Validate(profileId, root);
+                var admission = ValidateSource(profile, root);
                 if (!admission.Admitted) throw new InvalidDataException(string.Join("\n", admission.Findings));
                 var inventory = Inventory(root); var transformed = new Dictionary<string, byte[]>(StringComparer.OrdinalIgnoreCase);
                 foreach (var member in inventory) SourcePath(destination, member.path);
@@ -152,16 +174,53 @@ namespace Geurts.GameForge.Compatibility.Editor
                 }
                 if (InventoryFingerprint(Inventory(root)) != admission.SourceFingerprint) throw new IOException("Source membership/bytes changed during preparation; inspect the partial private output.");
                 var manifest = new CompatibilityPreparationManifest { profileId = profileId, sourceRoot = root, outputRoot = destination,
-                    sourceFingerprint = admission.SourceFingerprint, preparedUtc = DateTime.UtcNow.ToString("O"), privateLicensedSource = profile.privateLicensedSource, files = inventory.ToArray() };
+                    sourceFingerprint = admission.SourceFingerprint, preparedUtc = DateTime.UtcNow.ToString("O"), privateLicensedSource = profile.privateLicensedSource, nativeRequirementsChecked = false, requiredNativeTarget = profile.requiredNativeTarget ?? "", files = inventory.ToArray() };
                 byte[] proof = StrictEncoding.GetBytes(JsonUtility.ToJson(manifest, true));
                 using (var stream = new FileStream(manifestPath, FileMode.CreateNew, FileAccess.Write, FileShare.None)) stream.Write(proof, 0, proof.Length);
-                var verified = Validate(profileId, destination);
+                var verified = ValidateSource(profile, destination);
                 if (!verified.Admitted || !verified.AlreadyCompatible) throw new InvalidDataException("Prepared output admission failed: " + string.Join("\n", verified.Findings));
                 result.Succeeded = true; result.ManifestPath = manifestPath;
-                result.Findings = new[] { "Prepared private source only. Original and installed/cache files were not changed.", "Import/select this source through its explicit licensed/vendor/UPM owner flow, then run full zero-warning compilation and required checks.", profile.notice };
+                result.Findings = new[] { "Prepared private source only. Original and installed/cache files were not changed.", "Required native target: " + (string.IsNullOrEmpty(profile.requiredNativeTarget) ? "none declared by this profile" : profile.requiredNativeTarget) + "; native requirements were NOT checked by source preparation.", "Import/select this source through its explicit licensed/vendor/UPM owner flow, then run full zero-warning compilation and required checks.", profile.notice };
             }
             catch (Exception error) { result.Findings = new[] { error.GetType().Name + ": " + error.Message, "A fresh private output may be partial. No original source was overwritten; inspect it before an explicit retry to another fresh path." }; }
             return result;
+        }
+
+        /// <summary>Reads actual Editor architecture/platform and active target afresh; no setting is changed.</summary>
+        public static CompatibilityNativeRequirementReport InspectNativeRequirements(string profileId)
+        {
+            return ObserveNativeRequirement(Select(profileId));
+        }
+
+        /// <summary>Refreshes actual native observations while reusing only this operation's already-resolved profile metadata.</summary>
+        private static CompatibilityNativeRequirementReport ObserveNativeRequirement(CompatibilityProfile profile)
+        {
+            return EvaluateNativeRequirement(profile.requiredNativeTarget, Application.platform, IntPtr.Size == 8, System.Runtime.InteropServices.RuntimeInformation.ProcessArchitecture.ToString(), EditorUserBuildSettings.activeBuildTarget);
+        }
+
+        /// <summary>Evaluates a closed reviewed requirement against observations; unknown requirements fail closed.</summary>
+        private static CompatibilityNativeRequirementReport EvaluateNativeRequirement(string requirement, RuntimePlatform editorPlatform, bool is64BitEditor, string processArchitecture, BuildTarget buildTarget)
+        {
+            bool empty = string.IsNullOrEmpty(requirement);
+            bool supported = requirement == "windows_x64";
+            bool satisfied = empty || supported && editorPlatform == RuntimePlatform.WindowsEditor && is64BitEditor && processArchitecture == "X64" && buildTarget == BuildTarget.StandaloneWindows64;
+            return new CompatibilityNativeRequirementReport { Satisfied = satisfied, Requirement = requirement ?? "", EditorPlatform = editorPlatform.ToString(), Is64BitEditor = is64BitEditor, ProcessArchitecture = processArchitecture, ActiveBuildTarget = buildTarget.ToString(),
+                Reason = empty ? "No profile-specific native target requirement; source and full compiler/native acceptance remain separate."
+                    : !supported ? "Unknown required native target '" + requirement + "'; native admission is blocked."
+                    : satisfied ? "Verified current Windows x64 Editor process and StandaloneWindows64 target. This does not certify source, compiler, native Steam activation or game behavior."
+                    : "Requires a Windows x64 Editor process and actual active StandaloneWindows64 target. Observed " + editorPlatform + ",64bit=" + is64BitEditor + ",architecture=" + processArchitecture + ",target=" + buildTarget + ". No target or setting was changed." };
+        }
+
+        /// <summary>Rechecks actually installed optional package requirements immediately before explicit native profile Apply.</summary>
+        private static void EnsureInstalledNativeRequirements()
+        {
+            var packages = PackageInfo.GetAllRegisteredPackages();
+            foreach (var profile in Profiles().Where(item => !string.IsNullOrEmpty(item.optionalInstalledPackageIdentity) && !string.IsNullOrEmpty(item.requiredNativeTarget)))
+            {
+                if (!packages.Any(item => item.name == profile.optionalInstalledPackageIdentity)) continue;
+                var requirement = ObserveNativeRequirement(profile);
+                if (!requirement.Satisfied) throw new InvalidOperationException(profile.optionalInstalledPackageIdentity + ": " + requirement.Reason);
+            }
         }
 
         /// <summary>Reports the verified exact-Editor standalone/editor reference profile and visible-warning setting without changes.</summary>
@@ -185,6 +244,7 @@ namespace Geurts.GameForge.Compatibility.Editor
             if (!userConfirmed) { report.Reason = "Canceled: no settings changed."; return report; }
             if (!report.SupportedEditor) throw new InvalidOperationException(report.Reason);
             if (EditorApplication.isPlayingOrWillChangePlaymode || EditorApplication.isCompiling || EditorApplication.isUpdating) throw new InvalidOperationException("Wait until Unity is idle in Edit Mode before applying a profile.");
+            EnsureInstalledNativeRequirements();
             PlayerSettings.SetApiCompatibilityLevel(NamedBuildTarget.Standalone, ApiCompatibilityLevel.NET_Unity_4_8);
             PlayerSettings.SetEditorAssembliesCompatibilityLevel(EditorAssembliesCompatibilityLevel.NET_Unity_4_8);
             return InspectStandaloneApiProfile();

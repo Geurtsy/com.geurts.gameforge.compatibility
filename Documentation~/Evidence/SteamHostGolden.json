@@ -1,0 +1,20 @@
+{
+  "profile": "steamworks_net_2025_164_1_unity66_windows_x64",
+  "sourceOwnerCommit": "236dc2e20b1f89fc31f298e4156044f7aae357d4",
+  "sourceMembers": 284,
+  "exactProfileFiles": 6,
+  "originalsUnchanged": true,
+  "unmodifiedMembersRawMatch": 278,
+  "all284PreservationPolicyRawGolden": true,
+  "generatorRawDifferencesOnlySourceNewlinePolicy": [
+    "Runtime/ISteamMatchmakingResponses.cs",
+    "Runtime/autogen/NativeMethods.cs"
+  ],
+  "generatorBodiesNormalizedExact": true,
+  "nativeRequirementsChecked": false,
+  "requiredNativeTarget": "windows_x64",
+  "privatePreparationProof": "C:\\ggf-steamworks-core-prepared.GeurtsCompatibilityPreparation.json",
+  "ABIProofScope": "Independent owner SDK signatures/layout/callback ABI tests; no live Steam services; Windowsx64 native admission only",
+  "sourcePacketRawSha256": "4f45d787dcf79b384e6d735d697b5232d70fb091000526d2a3160d482bbaffc7",
+  "pureCSharpPortGoldenLogSha256": "88e9d2b7ff4a384bef9167b1bf5a4cefaff4ec42db01cb8fe716249add2566f4"
+}

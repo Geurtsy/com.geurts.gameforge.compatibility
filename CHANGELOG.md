@@ -1,5 +1,7 @@
 # Changelog
 
-## 0.1.0 - Local candidate
+## 0.1.0 - Unreleased candidate
 
 Initial independent required Compatibility preflight core, exact source profiles, private preparation host route, explicit native API/warning settings actions, central consumer inspection and evidence boundaries. No automatic installation/update, cache patching, warning suppression or paid source distribution.
+
+Added conditional actual-game Unity profiles, exact Steam source-generation algorithms, explicit source-only/native-target result separation, fresh Windows x64 admission/Apply checks and focused safety probes. Optional dependencies stay optional. Original source/BOM/newlines, licenses and binaries remain preserved; no whole-game or appearance acceptance is implied.

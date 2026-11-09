@@ -17,3 +17,9 @@ See Validation.json for source revision, evidence SHA values and separate limits
 Core434176a native UPM correction passed all three real registered Git-package manifest cases and changed fingerprint/name/new-key/unregistered-root negatives without modifying installed/cache files. Host operation declarations now use provider none, because independently invoked host tools are not God automation providers. Compiler qualification also inventories each sibling rsp2, preserves its pathmap/inputs/options, redirects outputs from both response layers and applies final warning4/error arguments last. Native invocation uses noconfig/nostdlib, preventing implicit compiler-response configuration.
 
 Copied qualification preserves each original output basename, including the DLL assembly identity, reference DLL, PDB and documentation outputs. Unique private directories change output location only, retaining InternalsVisibleTo and source-generator assembly semantics. A dedicated regression and fresh actual two-assembly qualification pass cover this boundary.
+
+## New conditional profile and native-target candidate
+
+The new optional-profile/native-target hook changes Core C# identity beyond the earlier 434/619 source. Historical core-only and 37-assembly evidence remains bound to those exact prior inputs. Fresh focused compilation/native admission and source-only preparation checks are required for the changed implementation; no old result is rebound.
+
+Seven additional Unity2D/Cinemachine source profiles cover 36 exact files. Component proof is nine compiler recipes with zero diagnostics and unchanged inputs, eight headless native behavior checks with zero captured diagnostics, and 3,023-member raw golden preparation parity. Initial optional HDRP assembly-reference observations remain a separate fresh-graph limitation. These profiles are conditional, not mandatory packages. See [scope and pins](OptionalUnityPackages.md).

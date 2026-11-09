@@ -1,0 +1,118 @@
+{
+  "profiles": [
+    {
+      "package": "com.unity.collab-proxy",
+      "baselineCommit": "fa6e39f5b80c584acf5dbaf38bec2d47e8bdf537",
+      "ownerCommit": "1a8805e868df5e7cf7207fd0c4412444dcd6f9c0",
+      "originalVersion": "2.13.6",
+      "maintainedVersion": "2.13.7-geurts.1",
+      "profileId": "unity_collab_proxy_2_13_6_unity66",
+      "exactFiles": 7,
+      "allReviewedTransformBodiesAndHashesMatch": true
+    },
+    {
+      "package": "com.unity.learn.iet-framework",
+      "baselineCommit": "fa6e39f5b80c584acf5dbaf38bec2d47e8bdf537",
+      "ownerCommit": "1a8805e868df5e7cf7207fd0c4412444dcd6f9c0",
+      "originalVersion": "6.0.7",
+      "maintainedVersion": "6.0.8-geurts.1",
+      "profileId": "unity_learn_iet_framework_6_0_7_unity66",
+      "exactFiles": 18,
+      "allReviewedTransformBodiesAndHashesMatch": true
+    },
+    {
+      "package": "com.unity.netcode.gameobjects",
+      "baselineCommit": "fa6e39f5b80c584acf5dbaf38bec2d47e8bdf537",
+      "ownerCommit": "1a8805e868df5e7cf7207fd0c4412444dcd6f9c0",
+      "originalVersion": "2.13.3",
+      "maintainedVersion": "2.13.4-geurts.1",
+      "profileId": "unity_netcode_gameobjects_2_13_3_unity66",
+      "exactFiles": 5,
+      "allReviewedTransformBodiesAndHashesMatch": true
+    },
+    {
+      "package": "com.unity.services.core",
+      "baselineCommit": "fa6e39f5b80c584acf5dbaf38bec2d47e8bdf537",
+      "ownerCommit": "1a8805e868df5e7cf7207fd0c4412444dcd6f9c0",
+      "originalVersion": "1.18.0",
+      "maintainedVersion": "1.18.1-geurts.1",
+      "profileId": "unity_services_core_1_18_0_unity66",
+      "exactFiles": 2,
+      "allReviewedTransformBodiesAndHashesMatch": true
+    },
+    {
+      "package": "com.unity.services.multiplayer",
+      "baselineCommit": "fa6e39f5b80c584acf5dbaf38bec2d47e8bdf537",
+      "ownerCommit": "1a8805e868df5e7cf7207fd0c4412444dcd6f9c0",
+      "originalVersion": "2.4.1",
+      "maintainedVersion": "2.4.2-geurts.1",
+      "profileId": "unity_services_multiplayer_2_4_1_unity66",
+      "exactFiles": 6,
+      "allReviewedTransformBodiesAndHashesMatch": true
+    },
+    {
+      "package": "com.unity.splines",
+      "baselineCommit": "fa6e39f5b80c584acf5dbaf38bec2d47e8bdf537",
+      "ownerCommit": "1a8805e868df5e7cf7207fd0c4412444dcd6f9c0",
+      "originalVersion": "2.9.1",
+      "maintainedVersion": "2.9.2-geurts.1",
+      "profileId": "unity_splines_2_9_1_unity66",
+      "exactFiles": 2,
+      "allReviewedTransformBodiesAndHashesMatch": true
+    },
+    {
+      "package": "com.unity.timeline",
+      "baselineCommit": "fa6e39f5b80c584acf5dbaf38bec2d47e8bdf537",
+      "ownerCommit": "1a8805e868df5e7cf7207fd0c4412444dcd6f9c0",
+      "originalVersion": "6.6.0",
+      "maintainedVersion": "6.6.1-geurts.1",
+      "profileId": "unity_timeline_6_6_0_unity66",
+      "exactFiles": 5,
+      "allReviewedTransformBodiesAndHashesMatch": true
+    },
+    {
+      "package": "com.unity.visualscripting",
+      "baselineCommit": "fa6e39f5b80c584acf5dbaf38bec2d47e8bdf537",
+      "ownerCommit": "1a8805e868df5e7cf7207fd0c4412444dcd6f9c0",
+      "originalVersion": "1.9.12",
+      "maintainedVersion": "1.9.13-geurts.1",
+      "profileId": "unity_visualscripting_1_9_12_unity66",
+      "exactFiles": 6,
+      "allReviewedTransformBodiesAndHashesMatch": true
+    },
+    {
+      "package": "com.unity.render-pipelines.core",
+      "baselineCommit": "4ed43074006f3a7bb172330e352b4ce3d8e7881f",
+      "ownerCommit": "7ded5204ebb2f99e5bf779299389f5019affd02b",
+      "originalVersion": "17.6.0",
+      "maintainedVersion": "17.6.1-geurts.1",
+      "profileId": "unity_render_pipelines_core_17_6_0_unity66",
+      "exactFiles": 8,
+      "allReviewedTransformBodiesAndHashesMatch": true
+    },
+    {
+      "package": "com.unity.render-pipelines.universal",
+      "baselineCommit": "4ed43074006f3a7bb172330e352b4ce3d8e7881f",
+      "ownerCommit": "7ded5204ebb2f99e5bf779299389f5019affd02b",
+      "originalVersion": "17.6.0",
+      "maintainedVersion": "17.6.1-geurts.1",
+      "profileId": "unity_render_pipelines_universal_17_6_0_unity66",
+      "exactFiles": 32,
+      "allReviewedTransformBodiesAndHashesMatch": true
+    },
+    {
+      "package": "com.unity.shadergraph",
+      "baselineCommit": "4ed43074006f3a7bb172330e352b4ce3d8e7881f",
+      "ownerCommit": "7ded5204ebb2f99e5bf779299389f5019affd02b",
+      "originalVersion": "17.6.0",
+      "maintainedVersion": "17.6.1-geurts.1",
+      "profileId": "unity_shadergraph_17_6_0_unity66",
+      "exactFiles": 12,
+      "allReviewedTransformBodiesAndHashesMatch": true
+    }
+  ],
+  "exactFiles": 103,
+  "passed": true,
+  "sourcePacketRawSha256": "6bfd5885ad2930505e87a7a9ee3d76a1d0d9df711566dc2497c806606b45499b",
+  "nativeBehavior": "Pending combined actual-game graph/job/render/serialization/runtime gates"
+}

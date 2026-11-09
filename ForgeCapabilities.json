@@ -59,12 +59,23 @@
       "validation": [
         "Complete core-only two-assembly replay passes with zero C#diagnostics, all inputs unchanged; native behavior checks separate."
       ]
+    },
+    {
+      "id": "conditional_native_requirements",
+      "description": "Present-only optional source profiles and fresh fail-closed Windows x64 target admission; source preparation never certifies native readiness",
+      "implemented": true,
+      "maturity": "local_candidate",
+      "provider": "editor",
+      "operations": [],
+      "validation": [
+        "Focused native/source/platform guard qualification pending for the new Core identity; no installation or full-project claim."
+      ]
     }
   ],
   "operations": [],
   "validation": {
     "unityVersion": "6000.6.3f1",
-    "scope": "Four declared source profiles32files, actual original+registry preparation, native core-only behavior and all actual core-only Csc source inputs. Broader game closure remains separate.",
+    "scope": "23declared profiles/177exact files:4base plus19conditional optional source cohorts. Native source/target admission is separate from whole compiler/native/shader/runtime acceptance. New Core hook qualification pending; earlier37graph is historical.",
     "unverified": [
       "Full native UI acceptance",
       "All game dependency/compiler/shader closure",

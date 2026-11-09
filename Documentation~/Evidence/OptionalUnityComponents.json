@@ -1,0 +1,161 @@
+{
+  "scope": "Seven optional source cohorts; component proof only, no complete fresh native/game acceptance",
+  "sourceCommit": "5e5b036cb4a94c28d9ff10b77c95236691733f18",
+  "evidenceCommit": "977109ef1a6073522af08c40406ee9a95bce54eb",
+  "officialSourceMembers": 3023,
+  "actualBaselineNativeSourcesMatched": 705,
+  "exactProfileFiles": 36,
+  "sourceOperations": 43,
+  "originalDiagnosticCount": 44,
+  "componentCompiler": {
+    "assemblies": 9,
+    "diagnostics": 0,
+    "inputCount": 1695,
+    "allInputsUnchanged": true,
+    "privateEvidenceSha256": "004e80d5840e1f106e3f9409e1024939757a8f1af4b0b9386317bcca7a1b74d4"
+  },
+  "nativeBehavior": {
+    "editor": "6000.6.3f1",
+    "sourceCommit": "5e5b036cb4a94c28d9ff10b77c95236691733f18",
+    "checks": [
+      {
+        "name": "Exact registered owners and native profiles",
+        "passed": true,
+        "detail": "Completed"
+      },
+      {
+        "name": "Aseprite dirty tick serialized round trip",
+        "passed": true,
+        "detail": "Completed"
+      },
+      {
+        "name": "PSD pipeline version serialized round trip",
+        "passed": true,
+        "detail": "Completed"
+      },
+      {
+        "name": "Tilemap legacy sync flag serialized round trip",
+        "passed": true,
+        "detail": "Completed"
+      },
+      {
+        "name": "TileSet texture source collection round trip",
+        "passed": true,
+        "detail": "Completed"
+      },
+      {
+        "name": "Cinemachine populated and absent sample JSON",
+        "passed": true,
+        "detail": "Completed"
+      },
+      {
+        "name": "Cinemachine active fallback and inactive discovery",
+        "passed": true,
+        "detail": "Completed"
+      },
+      {
+        "name": "PSB import and plugin decoding",
+        "passed": true,
+        "detail": "Completed"
+      }
+    ],
+    "diagnostics": [],
+    "passed": true
+  },
+  "nativeResultRawSha256": "7b404fc8d033e1441a5beacaab84166e8670f6104d7fd5ffec17cf07c7c663d6",
+  "preparedGolden": {
+    "profiles": [
+      {
+        "profileId": "2d_aseprite_6_0_0_unity66",
+        "sourcePackage": "com.unity.2d.aseprite",
+        "sourceFingerprint": "7b795bbc2616ec185167e2627c6aa048cc6544168eab0ae5cb0e19547fcf9d27",
+        "outputFingerprint": "2c78e25f1a85136790b5ff5851aa4236989d9471e95341927bb362de20d90b86",
+        "files": 178,
+        "exactProfileFiles": 2,
+        "allExpectedRawMembersMatch": true,
+        "originalsUnchanged": true,
+        "proof": "C:\\ggf-2dcam-prepared2\\com.unity.2d.aseprite.GeurtsCompatibilityPreparation.json"
+      },
+      {
+        "profileId": "2d_common_15_0_0_unity66",
+        "sourcePackage": "com.unity.2d.common",
+        "sourceFingerprint": "ed46336ffb5c6cc1debb4c20140ff71c00f0749e170d2288f96cd69433f45422",
+        "outputFingerprint": "c93c54da38cf1945ab91100f741fdbc8ee429146fd5883aa2367700c81ce1705",
+        "files": 369,
+        "exactProfileFiles": 3,
+        "allExpectedRawMembersMatch": true,
+        "originalsUnchanged": true,
+        "proof": "C:\\ggf-2dcam-prepared2\\com.unity.2d.common.GeurtsCompatibilityPreparation.json"
+      },
+      {
+        "profileId": "2d_psdimporter_15_0_1_unity66",
+        "sourcePackage": "com.unity.2d.psdimporter",
+        "sourceFingerprint": "e6b9fcad8e7cddae3c121fcba1b906dc8d1f9e873180f1abc01a1784c89340aa",
+        "outputFingerprint": "ffeeec95b43036a37481eef50dcc9442a1b402fcd2fb2bcebb3da966c292aa52",
+        "files": 343,
+        "exactProfileFiles": 7,
+        "allExpectedRawMembersMatch": true,
+        "originalsUnchanged": true,
+        "proof": "C:\\ggf-2dcam-prepared2\\com.unity.2d.psdimporter.GeurtsCompatibilityPreparation.json"
+      },
+      {
+        "profileId": "2d_sprite_1_0_0_unity66",
+        "sourcePackage": "com.unity.2d.sprite",
+        "sourceFingerprint": "ebd88d70784a123a876f4fccc0bbba9b6c674d58b12c648a0ee065467eaab956",
+        "outputFingerprint": "7e76248456c981cf4bdcda08e0b63db62fdb05eb8350829343437740ec683078",
+        "files": 251,
+        "exactProfileFiles": 3,
+        "allExpectedRawMembersMatch": true,
+        "originalsUnchanged": true,
+        "proof": "C:\\ggf-2dcam-prepared2\\com.unity.2d.sprite.GeurtsCompatibilityPreparation.json"
+      },
+      {
+        "profileId": "2d_tilemap_1_0_0_unity66",
+        "sourcePackage": "com.unity.2d.tilemap",
+        "sourceFingerprint": "3f2279c24cec647270bfd4349bd17b8ef7c9f962ba68489f6cba584eb73e0a7d",
+        "outputFingerprint": "cc7af1a5e18cb1f3ec66006f7c75940b0c6901f55de88caf0f05386255312f1d",
+        "files": 502,
+        "exactProfileFiles": 15,
+        "allExpectedRawMembersMatch": true,
+        "originalsUnchanged": true,
+        "proof": "C:\\ggf-2dcam-prepared2\\com.unity.2d.tilemap.GeurtsCompatibilityPreparation.json"
+      },
+      {
+        "profileId": "2d_tooling_4_0_1_unity66",
+        "sourcePackage": "com.unity.2d.tooling",
+        "sourceFingerprint": "fa97718e8368f5865c3c89aa88b76cc09fe8bd4c814d417a8ac755815b1a2a97",
+        "outputFingerprint": "1c39844daf6a5dcadb6bc7b4860d7e6ccb0330353a1d8b9f868f46971bc939cb",
+        "files": 248,
+        "exactProfileFiles": 2,
+        "allExpectedRawMembersMatch": true,
+        "originalsUnchanged": true,
+        "proof": "C:\\ggf-2dcam-prepared2\\com.unity.2d.tooling.GeurtsCompatibilityPreparation.json"
+      },
+      {
+        "profileId": "cinemachine_6_6_0_unity66",
+        "sourcePackage": "com.unity.cinemachine",
+        "sourceFingerprint": "0b3de68ac8999f634baf64c459c878a577631e21f7e0b1efa91b19db217ff8d0",
+        "outputFingerprint": "91a5e80caeb7e6f226498e3d35a6c5acacff4fb0bd514a4d11c40fcc8f2e1524",
+        "files": 1132,
+        "exactProfileFiles": 4,
+        "allExpectedRawMembersMatch": true,
+        "originalsUnchanged": true,
+        "proof": "C:\\ggf-2dcam-prepared2\\com.unity.cinemachine.GeurtsCompatibilityPreparation.json"
+      }
+    ],
+    "totalFiles": 3023,
+    "exactProfileFiles": 36,
+    "passed": true,
+    "baselineExport": "Raw Git blob stream; no archive checkout newline conversion"
+  },
+  "explicitSplineDependency": {
+    "version": "2.9.2-geurts.1",
+    "source": "2.9.1",
+    "commit": "173f51aa837705bc66d7a9281e77819179095c1b"
+  },
+  "limitations": [
+    "Initial import logged unresolved optional HDRP asmref references; full fresh native artifact acceptance is not claimed",
+    "No whole-game/compiler/shader/player/appearance/release acceptance",
+    "No vendor bodies or auto installation supplied"
+  ]
+}

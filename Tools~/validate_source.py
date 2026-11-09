@@ -30,9 +30,11 @@ for path in root.rglob('*'):
         for target in re.findall(r'\]\(([^)]+)\)',text):
             if '://' not in target and not target.startswith('#'):assert (path.parent/target.split('#')[0]).exists(),str(relative)+': '+target
 catalogue=json.loads((root/'Profiles/CompatibilityProfiles.json').read_text())
-assert len(catalogue['profiles'])==4
-assert sum(len(item['files']) for item in catalogue['profiles'])==32
+assert len(catalogue['profiles'])==23
+assert sum(len(item['files']) for item in catalogue['profiles'])==177
 for profile in catalogue['profiles']:
+    assert profile.get('requiredNativeTarget','') in ('','windows_x64'), 'Unknown native target metadata'
+    if profile.get('optionalInstalledPackageIdentity'):assert re.fullmatch(r'[a-z0-9]+(?:[._-][a-z0-9]+)*',profile['optionalInstalledPackageIdentity'])
     for member in profile['files']:
         assert re.fullmatch('[a-f0-9]{64}',member['outputNormalizedHash'])
         assert all(re.fullmatch('[a-f0-9]{64}',value) for value in member['inputNormalizedHashes'])
@@ -42,4 +44,4 @@ for item in validation['evidence']:
     assert hashlib.sha256((root/item['path']).read_bytes()).hexdigest()==item['sha256'],item['path']+': evidence drift'
 for item in json.loads((root/'Documentation~/Evidence/OwnSourceCompile.json').read_text())['sourceFiles']:
     assert hashlib.sha256((root/item['path']).read_bytes()).hexdigest()==item['sha256'],item['path']+': source changed after compilation'
-print(json.dumps(dict(package=package['name'],version=package['version'],profiles=4,exactFiles=32,sourceChecks='passed')))
+print(json.dumps(dict(package=package['name'],version=package['version'],profiles=23,exactFiles=177,sourceChecks='passed')))

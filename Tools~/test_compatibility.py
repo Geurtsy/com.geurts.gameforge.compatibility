@@ -78,6 +78,16 @@ class PreparationSafetyTests(unittest.TestCase):
         self.assertEqual((Path(result['outputRoot'])/'owned.cs').read_bytes(),raw.replace(b'API_OLD',b'API_NEW'))
         self.assertTrue(core.validate('authored_test',result['outputRoot'])['alreadyCompatible'])
 
+    def test_host_target_metadata_never_claims_native_admission(self):
+        self.profile.update(optionalInstalledPackageIdentity='example.optional', requiredNativeTarget='windows_x64')
+        checked = core.validate('authored_test', self.source)
+        self.assertTrue(checked['admitted'])
+        self.assertFalse(checked['nativeRequirementsChecked'])
+        self.assertEqual(checked['requiredNativeTarget'], 'windows_x64')
+        prepared = core.prepare('authored_test', self.source, self.root/'target-scoped')
+        self.assertFalse(prepared['nativeRequirementsChecked'])
+        self.assertEqual(prepared['requiredNativeTarget'], 'windows_x64')
+
     def test_version_marker_and_unknown_identity_rejected(self):
         with self.assertRaisesRegex(ValueError,'Unknown/ambiguous'):core.validate('unknown',self.source)
         (self.source/'package.json').write_text('{"name":"different"}')

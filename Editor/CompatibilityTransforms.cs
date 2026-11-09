@@ -14,6 +14,10 @@ namespace Geurts.GameForge.Compatibility.Editor
             if (operation.expectedMatches < 1) throw new InvalidDataException("A positive expected match count is required.");
             switch (operation.kind)
             {
+                case "steam_runtime_pinvoke":
+                    return SteamCompatibilityTransforms.Bindings(text, operation.expectedMatches);
+                case "steam_runtime_callbacks":
+                    return SteamCompatibilityTransforms.Callbacks(text, operation.expectedMatches);
                 case "replace":
                     if (string.IsNullOrEmpty(operation.before)) throw new InvalidDataException("A nonempty public-API token is required.");
                     return Replace(text, Regex.Escape(operation.before), match => operation.after, operation.expectedMatches);

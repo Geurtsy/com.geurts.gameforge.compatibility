@@ -62,6 +62,12 @@ def operation(text, op):
     if count < 1:
         raise ValueError('Positive match count required')
     esc = re.escape
+    if kind == 'steam_runtime_pinvoke':
+        from steam_transforms import bindings
+        return bindings(text, count)
+    if kind == 'steam_runtime_callbacks':
+        from steam_transforms import callbacks
+        return callbacks(text, count)
     if kind == 'replace':
         if not before:
             raise ValueError('Nonempty public API token required')
@@ -168,7 +174,7 @@ def validate(profile_id, source_root):
         complete = False
         transform(text, entry, expected)
     items = inventory(root)
-    return dict(profileId=profile_id, admitted=True, alreadyCompatible=complete, sourceFingerprint=fingerprint(items), scope='Exact declared source files only; compilation/native behavior/all dependencies NOT checked', files=len(items))
+    return dict(profileId=profile_id, admitted=True, alreadyCompatible=complete, sourceFingerprint=fingerprint(items), scope='Exact declared source files only; compilation/native behavior/all dependencies NOT checked', nativeRequirementsChecked=False, requiredNativeTarget=profile.get('requiredNativeTarget') or '', files=len(items))
 
 
 def reject_installed(root):
@@ -219,10 +225,10 @@ def prepare(profile_id, source_root, destination):
     verified = validate(profile_id, output)
     if not verified['alreadyCompatible']:
         raise ValueError('Prepared output failed exact admission')
-    result = dict(formatVersion=1, profileId=profile_id, sourceRoot=str(root), outputRoot=str(output), sourceFingerprint=admission['sourceFingerprint'], preparedUtc=datetime.now(timezone.utc).isoformat(), privateLicensedSource=profile['privateLicensedSource'], compilation='Not checked', files=records)
+    result = dict(formatVersion=1, profileId=profile_id, sourceRoot=str(root), outputRoot=str(output), sourceFingerprint=admission['sourceFingerprint'], preparedUtc=datetime.now(timezone.utc).isoformat(), privateLicensedSource=profile['privateLicensedSource'], compilation='Not checked', nativeRequirementsChecked=False, requiredNativeTarget=profile.get('requiredNativeTarget') or '', files=records)
     with proof.open('x', encoding='utf-8', newline='\n') as stream:
         json.dump(result, stream, indent=2)
-    return dict(succeeded=True, outputRoot=str(output), manifestPath=str(proof), scope=verified['scope'])
+    return dict(succeeded=True, outputRoot=str(output), manifestPath=str(proof), scope=verified['scope'], nativeRequirementsChecked=False, requiredNativeTarget=profile.get('requiredNativeTarget') or '')
 
 
 def main():

@@ -8,7 +8,10 @@
     "Documentation~/API.md",
     "Documentation~/Preparation.md",
     "Documentation~/Profiles.md",
-    "Documentation~/Validation.md"
+    "Documentation~/Validation.md",
+    "Documentation~/OptionalUnityPackages.md",
+    "Documentation~/SteamSourceProfile.md",
+    "Documentation~/AdditionalUnityPackages.md"
   ],
   "historicalDocuments": [],
   "examples": [],

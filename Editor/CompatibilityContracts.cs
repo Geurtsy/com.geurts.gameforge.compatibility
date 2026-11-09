@@ -45,6 +45,8 @@ namespace Geurts.GameForge.Compatibility.Editor
         public string versionMarkerContains;
         public string notice;
         public bool privateLicensedSource;
+        public string optionalInstalledPackageIdentity;
+        public string requiredNativeTarget;
         public CompatibilityFileProfile[] files;
     }
 
@@ -56,6 +58,20 @@ namespace Geurts.GameForge.Compatibility.Editor
         public bool AlreadyCompatible { get; internal set; }
         public string[] Findings { get; internal set; } = Array.Empty<string>();
         public string SourceFingerprint { get; internal set; }
+        public bool NativeRequirementsChecked { get; internal set; }
+        public string RequiredNativeTarget { get; internal set; }
+    }
+
+    /// <summary>Fresh native platform/target observations for one source profile; source hashes and compiler qualification remain separate.</summary>
+    public sealed class CompatibilityNativeRequirementReport
+    {
+        public bool Satisfied { get; internal set; }
+        public string Requirement { get; internal set; }
+        public string EditorPlatform { get; internal set; }
+        public bool Is64BitEditor { get; internal set; }
+        public string ProcessArchitecture { get; internal set; }
+        public string ActiveBuildTarget { get; internal set; }
+        public string Reason { get; internal set; }
     }
 
     /// <summary>Actual fresh-private-source output and its durable preparation proof.</summary>
@@ -64,6 +80,8 @@ namespace Geurts.GameForge.Compatibility.Editor
         public bool Succeeded { get; internal set; }
         public string OutputRoot { get; internal set; }
         public string ManifestPath { get; internal set; }
+        public bool NativeRequirementsChecked { get; internal set; }
+        public string RequiredNativeTarget { get; internal set; }
         public string[] Findings { get; internal set; } = Array.Empty<string>();
     }
 
@@ -99,6 +117,8 @@ namespace Geurts.GameForge.Compatibility.Editor
         public string sourceFingerprint;
         public string preparedUtc;
         public string compilation = "Not checked";
+        public bool nativeRequirementsChecked = false;
+        public string requiredNativeTarget;
         public bool privateLicensedSource;
         public CompatibilityPreparedFile[] files;
     }
