@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "packageId": "com.geurts.gameforge.compatibility",
+  "packageVersion": "0.1.0",
+  "publicationReady": true,
+  "visualAcceptance": {
+    "status": "user-waived",
+    "visualWaived": true,
+    "passed": false,
+    "userInstruction": "Ignore visual checks and push. Continue live queue.",
+    "desktopControlStopped": true,
+    "compilerWaived": false,
+    "functionalFailuresWaived": false
+  },
+  "compiledEditorSourceCommit": "db8c79417a1870ec7ae6c86e20418a2dceb175df",
+  "compiledEditorFiles": [
+    {
+      "path": "Editor/CompatibilityContracts.cs",
+      "sha256": "228dd6647118c2f4e5a2b7ddaf8b605eab54630f45e7b7d9dfda5a69de46cc8a"
+    },
+    {
+      "path": "Editor/CompatibilityPreflight.cs",
+      "sha256": "55752e9c830842720ff9c3f887bebd3ab417a22c7c04c55095def618fc075338"
+    },
+    {
+      "path": "Editor/CompatibilityTransforms.cs",
+      "sha256": "63c863da3bc48f476a429c2ece96dfd78ff592fe0966f2177cbebf46981c0b14"
+    },
+    {
+      "path": "Editor/CompatibilityWindow.cs",
+      "sha256": "153a71821f96ffd31ea194b95c950246b3aa5c54a1baa3317221c2ce2be71ec2"
+    },
+    {
+      "path": "Editor/SteamCompatibilityTransforms.cs",
+      "sha256": "9f52be679813bde16954b1cf12865a8271627ce1e7c5734b9174e5327e3e5385"
+    }
+  ],
+  "diagnosticQualifierCommit": "2622695d7f6384de3c9593b273088deea2721f19",
+  "diagnosticQualifierRawSha256": "02c453fa02de1ecb71df2bde0ab262fb1b6a041c4f60e4ca7f688c8a8d16439d",
+  "operationalProfileIdentity": {
+    "testedSourceCommit": "00eec2d886ca549b3d2636425357e50c212762d8",
+    "profileCount": 23,
+    "exactFileRecords": 184,
+    "sha256": "ae4822813c5ef9439c45ae643d359bd19b8a35945bb53763a71ce7ab55ff415d",
+    "releaseDifference": "Only human-readable profile name/notice; every transformation, version, file/hash and native requirement remains identical."
+  },
+  "nonvisual": {
+    "requiredChecksPassed": true,
+    "coreNativeUniqueChecks": 23,
+    "nativeBasePreparationChecks": 4,
+    "hostPreparationChecks": 11,
+    "hostPolicyChecks": 8,
+    "steamTransformChecks": 6,
+    "completeCurrentCoreCscAssemblies": 2,
+    "completeCurrentCoreCscDiagnostics": 0,
+    "completeCurrentCoreInputs": 316,
+    "completeProductionCscAssemblies": 192,
+    "completeProductionDiagnostics": 0,
+    "completeProductionInputs": 13041,
+    "defaultPolicy": "native-default-diagnostics-v1",
+    "shader": {
+      "api": "Direct3D11",
+      "colorSpace": "Linear",
+      "diagnostics": 0,
+      "sourceSha256": "ee1fe0751a0188bace73a4fcafacca50505271f1e5218317e1df07478f4270a3"
+    },
+    "editorSmoke": {
+      "frames": 67,
+      "booted": true,
+      "campaignEntered": true,
+      "nativeDiagnostics": 0
+    },
+    "preparedSourceMembers": 32490,
+    "allPreparedSourceMembersUnchanged": true
+  },
+  "spriteSourceAdmission": {
+    "supported": true,
+    "preparedVersion": "1.0.2-geurts.1",
+    "nativeAuthored": true,
+    "rawGoldenMembers": 251,
+    "identityGeometryAndPngPreserved": true,
+    "nativeImportIdempotent": true,
+    "nativeEffectiveImporterApiVerified": false,
+    "nativeCSharpPrepareVerified": false,
+    "additionalProbeRequiredByContract": false,
+    "rationale": "The owner contract requires Unity-authored serialization, identity/source preservation and proportionate functional/compiler checks; it does not prescribe the additional unrun getter or per-profile C# preparation probe. Required coverage is supplied by native-authored canonical metadata, exact identities/raw golden, repeat import and complete production gates. Unrun probes are neither passed nor waived."
+  },
+  "evidence": {
+    "portableNative": {
+      "path": "C:/dvp/Logs/QueueQualification/Portable-native/result.json",
+      "sha256": "3589b5c461cb12b61001568947931c0fa1bca5aed98e779009679af61644ea5b"
+    },
+    "defaultCompilerClosure": {
+      "path": "C:/dvp-compiler-evidence/dd7855af03a3/qualification.json",
+      "sha256": "abc3bd5c53c9aa47a5337fc2bdb6f98e44a96b5256c650dc0754dfe8e8e18dba"
+    },
+    "portableSmoke": {
+      "path": "C:/dvp/Logs/QueueQualification/Portable-smoke/result.json",
+      "sha256": "e0dfb3fb0cb99e60f2e7990d8ac7039c4a11fdc6a9cd3890253ed892af6f2511"
+    },
+    "portableImport": {
+      "path": "C:/dvp/Logs/QueueQualification/Portable-import2/result.json",
+      "sha256": "d077f12878ba2380f21b25ee79cf44b711c1545a4a1b2f68ed9c510d7834dd30"
+    }
+  },
+  "limits": [
+    "Visual acceptance is user-waived, not passed; desktop control stays stopped.",
+    "Source admission does not certify arbitrary projects, newer-host/API cohorts, native Steam/account/network or standalone player behavior.",
+    "Known unrelated cold TMP IL2CPP large-method warnings remain documented; Core has no player assembly and does not claim those builds passed.",
+    "This receipt establishes release eligibility; remote main/tag/release and consumer installation require separate verification."
+  ]
+}

@@ -851,12 +851,12 @@
     },
     {
       "identifier": "2d_sprite_1_0_0_unity66",
-      "name": "2D Sprite 1.0.0 / Unity6.6 TEST candidate (importer API proof pending)",
+      "name": "2D Sprite 1.0.0 / optional Unity6.6 source preparation",
       "sourceVersion": "1.0.0",
       "outputVersion": "1.0.2-geurts.1",
       "versionMarker": "package.json",
       "versionMarkerContains": "\"com.unity.2d.sprite\"",
-      "notice": "UNADMITTED TEST CANDIDATE. Six exact Unity6000.6.3-authored TextureImporter metadata schema11-to13 migrations plus the existing two C# repairs. Native producer exit0 and raw identities/PNG payloads are verified; nativeEffectiveImporterApiVerified=false and publicationReady=false. No claim that legacy sentinel values and explicit values are semantically equivalent until the separately prepared effective-API probe succeeds. No warning filters, cache edits, installed-source changes or automatic adoption. Exact local owning TEST candidate c31c0a2b38dd9b196648a0864760c408d09c106a; detailed producer/golden evidence is in SpriteNativeMetadataCandidate.",
+      "notice": "Exact Unity6000.6.3-authored TextureImporter metadata schema11-to13 migration for six default Sprite PNGs, plus the existing two C# repairs. Source admission is supported by exact original/output hashes, preserved GUID/internalID/spriteID/geometry metadata and PNG payloads,251-member golden parity, repeat native-import idempotence and the complete production default-diagnostic/compiler/shader/Editor-smoke gates. The additional numeric effective-importer getter comparison and a Sprite-specific native C#Prepare repeat were not run; no sentinel-equivalence or complete-project readiness is inferred. All updates/preparation/adoption remain explicit. Local owning source c31c0a2b38dd9b196648a0864760c408d09c106a; current release evidence records scope.",
       "privateLicensedSource": false,
       "files": [
         {

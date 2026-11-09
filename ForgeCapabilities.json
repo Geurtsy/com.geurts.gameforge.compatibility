@@ -2,14 +2,14 @@
   "schemaVersion": "1.0.0",
   "packageId": "com.geurts.gameforge.compatibility",
   "packageVersion": "0.1.0",
-  "maturity": "local_candidate",
+  "maturity": "pre_release",
   "prerequisites": [],
   "features": [
     {
       "id": "source_admission",
       "description": "Exact declared source/hash admission and dry-run transformation",
       "implemented": true,
-      "maturity": "local_candidate",
+      "maturity": "pre_release",
       "provider": "editor",
       "operations": [],
       "validation": [
@@ -20,7 +20,7 @@
       "id": "private_source_preparation",
       "description": "Explicit fresh private source snapshot; original/cache preserved",
       "implemented": true,
-      "maturity": "local_candidate",
+      "maturity": "pre_release",
       "provider": "editor",
       "operations": [],
       "validation": [
@@ -31,7 +31,7 @@
       "id": "native_profile_actions",
       "description": "Explicit coherent native API profile and compiler warning visibility",
       "implemented": true,
-      "maturity": "local_candidate",
+      "maturity": "pre_release",
       "provider": "editor",
       "operations": [],
       "validation": [
@@ -42,7 +42,7 @@
       "id": "host_bootstrap",
       "description": "Independent Python route before broken vendor code can compile",
       "implemented": true,
-      "maturity": "local_candidate",
+      "maturity": "pre_release",
       "provider": "none",
       "operations": [],
       "validation": [
@@ -53,7 +53,7 @@
       "id": "unsuppressed_compiler_qualification",
       "description": "Explicit whole native Csc response closure copied-response qualification, all source/reference/analyzer inputs retained, no cache edits",
       "implemented": true,
-      "maturity": "local_candidate",
+      "maturity": "pre_release",
       "provider": "none",
       "operations": [],
       "validation": [
@@ -64,7 +64,7 @@
       "id": "conditional_native_requirements",
       "description": "Present-only optional source profiles and fresh fail-closed Windows x64 target admission; source preparation never certifies native readiness",
       "implemented": true,
-      "maturity": "local_candidate",
+      "maturity": "pre_release",
       "provider": "editor",
       "operations": [],
       "validation": [
@@ -75,11 +75,20 @@
   "operations": [],
   "validation": {
     "unityVersion": "6000.6.3f1",
-    "scope": "23 declared profiles / 184 exact file records. Core Editor and diagnostic qualifier bytes retain the reviewed262 identity. Six Sprite native-authored metadata operations prepare an UNADMITTED1.0.2-geurts.1 test candidate: native effective API and C#Prepare proof remain false; no full-game/appearance/release claim. Earlier23/177 or178 records and compiler/native results retain their original exact input scope.",
+    "scope": "Initial0.1.0 Editor/source-preparation release.23profiles/184records; unchanged compiled5EditorC# and corrected262qualifier; complete currentCore2/default0 and production192/default0 with shader0,Editor67frames and32490prepared members unchanged. Visual acceptance user-waived, not passed. Additional Sprite getters/per-profile native C#Prepare not run; source admission relies on recorded native canonicalization/idempotence/identity and complete production gates. No arbitrary project/player/Steam/network certification.",
     "unverified": [
       "Full native UI acceptance",
       "All game dependency/compiler/shader closure",
       "Publication/catalogue/consumer installation"
-    ]
+    ],
+    "visualAcceptance": {
+      "status": "user-waived",
+      "visualWaived": true,
+      "passed": false,
+      "userInstruction": "Ignore visual checks and push. Continue live queue.",
+      "desktopControlStopped": true,
+      "compilerWaived": false,
+      "functionalFailuresWaived": false
+    }
   }
 }
