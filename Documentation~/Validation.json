@@ -6,7 +6,7 @@
   "nativeCoreChecks": 7,
   "nativePreparationChecks": 4,
   "originalSourceMembers": 4854,
-  "exactProfileFiles": 177,
+  "exactProfileFiles": 184,
   "actualRegistryInputAdmitted": true,
   "nativeHostCopiedInventoriesEqual": true,
   "independentCompilerQualification": {
@@ -96,6 +96,10 @@
     {
       "path": "Documentation~/Evidence/DiagnosticPolicyControls.json",
       "sha256": "41712d28eb924fbc12ba58c563d22d1fd5bfb16d9a4c1c8a8f34e3627796d290"
+    },
+    {
+      "path": "Documentation~/Validation/SpriteNativeMetadataCandidate/HostGolden.json",
+      "sha256": "5b610260d6959b7501bc568936bdf2cc90108a90bd75fb6527f21ef9582c41f2"
     }
   ],
   "nativeBaselineSourceCommit": "146f27ad68e0313323deb9f4163c2f16b7c804b2",
@@ -134,5 +138,13 @@
     "diagnostics": 0,
     "allInputsUnchanged": true,
     "nativeFlags": "Immutable Git package retains Unity warn0; actual native flags are disclosed. Copied full-response qualification uses warn4/warnaserror with no NoWarn."
+  },
+  "spriteNativeMetadataTestCandidate": {
+    "sourceOwnerCommit": "c31c0a2b38dd9b196648a0864760c408d09c106a",
+    "outputVersion": "1.0.2-geurts.1",
+    "hostGoldenMembers": 251,
+    "nativeEffectiveImporterApiVerified": false,
+    "nativeCSharpPrepareVerified": false,
+    "publicationReady": false
   }
 }

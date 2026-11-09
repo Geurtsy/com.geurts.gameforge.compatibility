@@ -7,7 +7,7 @@ These seven package profiles apply only to actually selected/installed packages.
 | 2d_aseprite_6_0_0_unity66 | 6.0.0 | 6.0.1-geurts.1 |
 | 2d_common_15_0_0_unity66 | 15.0.0 | 15.0.1-geurts.1 |
 | 2d_psdimporter_15_0_1_unity66 | 15.0.1 | 15.0.2-geurts.1 |
-| 2d_sprite_1_0_0_unity66 | 1.0.0 | 1.0.1-geurts.1 |
+| 2d_sprite_1_0_0_unity66 | 1.0.0 | 1.0.2-geurts.1 (unadmitted metadata test candidate) |
 | 2d_tilemap_1_0_0_unity66 | 1.0.0 | 1.0.1-geurts.1 |
 | 2d_tooling_4_0_1_unity66 | 4.0.1 | 4.0.2-geurts.1 |
 | cinemachine_6_6_0_unity66 | 6.6.0 | 6.6.1-geurts.1 |

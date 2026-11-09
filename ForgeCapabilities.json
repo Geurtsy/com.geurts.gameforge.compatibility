@@ -75,7 +75,7 @@
   "operations": [],
   "validation": {
     "unityVersion": "6000.6.3f1",
-    "scope": "23declared profiles/177exactfiles. Current5EditorC#native packagebytes match testeddb8; full currentCore-only Csc2/2passes0diagnostics/316unchanged inputs. Native12+11checks and22hosttests pass; original37assemblycohort is historical. Full game/nativejob/render/shader/appearance gates remain separate.",
+    "scope": "23 declared profiles / 184 exact file records. Core Editor and diagnostic qualifier bytes retain the reviewed262 identity. Six Sprite native-authored metadata operations prepare an UNADMITTED1.0.2-geurts.1 test candidate: native effective API and C#Prepare proof remain false; no full-game/appearance/release claim. Earlier23/177 or178 records and compiler/native results retain their original exact input scope.",
     "unverified": [
       "Full native UI acceptance",
       "All game dependency/compiler/shader closure",
