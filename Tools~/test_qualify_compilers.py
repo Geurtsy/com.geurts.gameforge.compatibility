@@ -34,8 +34,15 @@ class CompilerQualificationTests(unittest.TestCase):
             lines,removed=qualifier.copied_lines(record,Path('C:/Private/strict'))
             self.assertIn('-pathmap:original=mapped',lines)
             self.assertIn('-nowarn:CS0649',removed)
-            self.assertFalse(any('secondary.dll' in line for line in lines))
+            self.assertTrue(any('secondary.dll' in line and 'C:' in line for line in lines))
             self.assertEqual(lines[-2:],['-warn:4','-warnaserror+'])
+
+    def test_preserves_native_assembly_identity_and_every_output_basename(self):
+        record=dict(lines=['-out:"Library/Bee/Foo.Editor.Tests.dll"','-refout:"Library/Bee/Foo.Editor.Tests.ref.dll"','-pdb:"Library/Bee/Foo.Editor.Tests.pdb"','-doc:"Library/Bee/Foo.Editor.Tests.xml"'])
+        lines,_=qualifier.copied_lines(record,Path('C:/Private/fresh'))
+        for basename in ('Foo.Editor.Tests.dll','Foo.Editor.Tests.ref.dll','Foo.Editor.Tests.pdb','Foo.Editor.Tests.xml'):
+            self.assertTrue(any(basename in line and 'C:' in line for line in lines))
+        self.assertFalse(any('qualified.dll' in line for line in lines))
 
     def test_rejects_destination_inside_project_before_writes(self):
         with tempfile.TemporaryDirectory(prefix='ggfc-csc-') as folder:

@@ -1,6 +1,6 @@
 {
   "formatVersion": 1,
-  "startedUtc": "2026-11-09T09:35:00.174423+00:00",
+  "startedUtc": "2026-11-09T10:04:00.748836+00:00",
   "project": "C:\\ggfcv",
   "unityEditor": "C:\\Program Files\\Unity\\Hub\\Editor\\6000.6.3f1\\Editor\\Unity.exe",
   "compiler": "C:\\Program Files\\Unity\\Hub\\Editor\\6000.6.3f1\\Editor\\Data\\DotNetSdk\\sdk\\8.0.318\\Roslyn\\bincore\\csc.dll",
@@ -335,7 +335,7 @@
         "C:\\ggfcv\\Library\\Bee\\artifacts\\1900b0aEDbg.dag\\Assembly-CSharp-Editor.rsp",
         "C:\\ggfcv\\Library\\Bee\\artifacts\\1900b0aEDbg.dag\\Assembly-CSharp-Editor.rsp2"
       ],
-      "copiedResponse": "C:\\ggfc-strict2\\0000-Assembly-CSharp-Editor\\qualification.rsp",
+      "copiedResponse": "C:\\ggfc-strict3\\0000-Assembly-CSharp-Editor\\qualification.rsp",
       "nativeWarningArguments": [
         "-warn:4",
         "-warnaserror+"
@@ -658,7 +658,7 @@
         "C:\\ggfcv\\Library\\Bee\\artifacts\\1900b0aEDbg.dag\\Geurts.GameForge.Compatibility.Editor.rsp",
         "C:\\ggfcv\\Library\\Bee\\artifacts\\1900b0aEDbg.dag\\Geurts.GameForge.Compatibility.Editor.rsp2"
       ],
-      "copiedResponse": "C:\\ggfc-strict2\\0001-Geurts.GameForge.Compatibility.Editor\\qualification.rsp",
+      "copiedResponse": "C:\\ggfc-strict3\\0001-Geurts.GameForge.Compatibility.Editor\\qualification.rsp",
       "nativeWarningArguments": [
         "-warn:4",
         "-warnaserror+",
@@ -980,5 +980,5 @@
   ],
   "passed": true,
   "inputsUnchanged": true,
-  "finishedUtc": "2026-11-09T09:35:04.082156+00:00"
+  "finishedUtc": "2026-11-09T10:04:03.123360+00:00"
 }

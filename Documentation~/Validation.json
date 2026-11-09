@@ -2,7 +2,7 @@
   "packageVersion": "0.1.0",
   "unityVersion": "6000.6.3f1",
   "hostSafetyTests": 10,
-  "compilerSafetyTests": 4,
+  "compilerSafetyTests": 5,
   "nativeCoreChecks": 7,
   "nativePreparationChecks": 4,
   "originalSourceMembers": 4854,
@@ -28,7 +28,7 @@
     },
     {
       "path": "Documentation~/Evidence/IndependentCompilerQualification.json",
-      "sha256": "742ecfa091416f9a4ef3b078f4d0d15a0a1076fc8c6e18961d88d8c848ceac31"
+      "sha256": "9fa5b8b2770d0b2a1b2e4caf6e3dd24f4d035e665659da3e23beea93c9faf468"
     },
     {
       "path": "Documentation~/Evidence/InputRegistryGolden.json",

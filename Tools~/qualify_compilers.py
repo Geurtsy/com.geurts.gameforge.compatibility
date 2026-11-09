@@ -52,8 +52,15 @@ def copied_lines(record, destination):
         match=OUTPUT.match(line)
         if match:
             kind=match[1].lower()
-            target=destination/('generated' if kind=='generatedfilesout' else 'qualified.ref.dll' if kind=='refout' else 'qualified.dll' if kind=='out' else 'qualified.'+{'pdb':'pdb','doc':'xml','errorlog':'sarif'}[kind])
-            result.append('-'+kind+':"'+str(target)+'"');continue
+            original=line[match.end():].strip()
+            quoted=re.fullmatch(r'"([^"]+)"(.*)',original)
+            if quoted: original_path,suffix=quoted.group(1),quoted.group(2)
+            else:
+                parts=original.split(',',1);original_path=parts[0];suffix=','+parts[1] if len(parts)==2 else ''
+            basename=Path(original_path).name
+            if not basename or basename in ('.','..'):raise ValueError('Unsupported native output basename')
+            target=destination/basename
+            result.append('-'+kind+':"'+str(target)+'"'+suffix);continue
         result.append(line)
     result.extend(['-warn:4','-warnaserror+'])
     return result,removed
