@@ -18,6 +18,48 @@ public static class CompatibilityNativeProbe
         public string error;
     }
 
+    public static void ConfigureDisposableProfile()
+    {
+        string project = Directory.GetParent(Application.dataPath).FullName;
+        if (!File.Exists(Path.Combine(project, "CompatibilityDisposableValidation.marker"))) throw new InvalidOperationException("Explicit disposable fixture marker required");
+        string[] args = Environment.GetCommandLineArgs();
+        int selector = Array.IndexOf(args, "-compatibilityProfileAction");
+        if (selector < 0 || selector + 1 >= args.Length) throw new ArgumentException("Select exactly one explicit native profile action per idle Editor launch: Warnings or Api");
+        if (args[selector + 1] == "Warnings") CompatibilityPreflight.ApplyVisibleWarnings(true);
+        else if (args[selector + 1] == "Api") CompatibilityPreflight.ApplyStandaloneApiProfile(true);
+        else throw new ArgumentException("Unknown profile action");
+        EditorApplication.Exit(0);
+    }
+
+    public static void RunPrepare()
+    {
+        string[] args = Environment.GetCommandLineArgs();
+        string fixtures = args[Array.IndexOf(args, "-compatibilityFixtureSources") + 1];
+        string evidence = args[Array.IndexOf(args, "-compatibilityEvidence") + 1];
+        var checks = new List<string>(); var result = new Result { unityVersion = Application.unityVersion };
+        try
+        {
+            var project = CompatibilityPreflight.InspectStandaloneApiProfile();
+            if (project.RequiresChange || project.SuppressCommonWarnings) throw new Exception("Strict coherent native profile required");
+            foreach (var pair in new[] { new[] { "qc_2_6_7_unity66", "qc-original" }, new[] { "input_1_20_1_unity66", "input-registry" } })
+            {
+                string source = Path.Combine(fixtures, pair[1]);
+                var before = CompatibilityPreflight.Validate(pair[0], source);
+                var prepared = CompatibilityPreflight.Prepare(pair[0], source, Path.Combine(fixtures, pair[1] + "-native-prepared"));
+                var after = CompatibilityPreflight.Validate(pair[0], source);
+                if (!prepared.Succeeded || before.SourceFingerprint != after.SourceFingerprint) throw new Exception(string.Join(" ", prepared.Findings));
+                checks.Add(pair[0] + " actual C# Prepare complete; original fingerprint unchanged");
+                var collision = CompatibilityPreflight.Prepare(pair[0], source, prepared.OutputRoot);
+                if (collision.Succeeded) throw new Exception("Existing native output overwritten");
+                checks.Add(pair[0] + " native repeat preserves existing output");
+            }
+            result.passed = true; result.checks = checks.ToArray();
+        }
+        catch (Exception error) { result.error = error.ToString(); result.checks = checks.ToArray(); }
+        Directory.CreateDirectory(evidence); File.WriteAllText(Path.Combine(evidence, "native-prepare-result.json"), JsonUtility.ToJson(result, true));
+        EditorApplication.Exit(result.passed ? 0 : 1);
+    }
+
     public static void Run()
     {
         var checks = new List<string>(); var result = new Result { unityVersion = Application.unityVersion };

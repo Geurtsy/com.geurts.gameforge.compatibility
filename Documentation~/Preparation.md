@@ -15,3 +15,15 @@ python '<CompatibilityPackage>/Tools~/compatibility.py' prepare --profile qc_2_6
 6. Run complete unsuppressed compiler/shader qualification and required behavior tests. A green source admission report alone is insufficient. Unknown project dependencies such as FishNet are outside these declared profiles until separately reviewed.
 
 All source/catalogue updates are manual. Each teammate acquires licensed tools individually and explicitly prepares/adopts the same reviewed source cohort. Keep paid sources and proof containing private machine paths outside public repositories.
+
+## Unsuppressed compiler qualification
+
+After the actual selected Unity Editor has compiled the project, run the central explicit qualifier with that exact installed Editor path and a fresh private evidence destination outside the project:
+
+```powershell
+python '<CompatibilityPackage>/Tools~/qualify_compilers.py' --project 'C:/Private/DisposableUnityProject' --unity-editor 'C:/Program Files/Unity/Hub/Editor/6000.6.3f1/Editor/Unity.exe' --destination 'C:/Private/CompilerQualification-unique'
+```
+
+The tool never starts Unity or changes native/generated/cache responses. It inventories **every** discovered source-bearing actual Csc response, all source/reference/analyzer/additional-file inputs and the actual assigned Unity SDK. It compiles private response copies with all NoWarn/warning exceptions removed and warning4/warnings-as-errors, redirects outputs outside the project, and checks all inputs remain byte-identical afterward. An unknown compiler layout, missing input, failed assembly, diagnostic, changed input or incomplete closure fails qualification. Preserve qualification.json, private copied responses and compiler logs. No dependency feature or source/reference input is excluded to obtain a pass.
+
+Unity's immutable-package native warn0 policy is reported separately rather than patched. This compiler qualification supplements actual native behavior/shader/runtime acceptance; it never substitutes for them or certifies sources that changed after the input snapshot. Keep evidence private where dependency paths or sources are licensed.

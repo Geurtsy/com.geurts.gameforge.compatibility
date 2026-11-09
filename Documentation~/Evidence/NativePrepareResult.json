@@ -1,0 +1,11 @@
+{
+    "passed": true,
+    "unityVersion": "6000.6.3f1",
+    "checks": [
+        "qc_2_6_7_unity66 actual C# Prepare complete; original fingerprint unchanged",
+        "qc_2_6_7_unity66 native repeat preserves existing output",
+        "input_1_20_1_unity66 actual C# Prepare complete; original fingerprint unchanged",
+        "input_1_20_1_unity66 native repeat preserves existing output"
+    ],
+    "error": ""
+}

@@ -1,0 +1,55 @@
+{
+  "packageVersion": "0.1.0",
+  "coreSourceCommit": "146f27ad68e0313323deb9f4163c2f16b7c804b2",
+  "unityVersion": "6000.6.3f1",
+  "hostSafetyTests": 10,
+  "compilerSafetyTests": 3,
+  "nativeCoreChecks": 7,
+  "nativePreparationChecks": 4,
+  "originalSourceMembers": 4854,
+  "exactProfileFiles": 32,
+  "actualRegistryInputAdmitted": true,
+  "nativeHostCopiedInventoriesEqual": true,
+  "independentCompilerQualification": {
+    "actualNativeAssemblies": 2,
+    "diagnostics": 0,
+    "allInputsUnchanged": true,
+    "nativeFlags": "Immutable Git package retains Unity warn0; actual native flags are disclosed. Copied full-response qualification uses warn4/warnaserror with no NoWarn."
+  },
+  "publicationReady": false,
+  "unverified": [
+    "Native rendered UI/physical interaction across skins/scaling/layouts",
+    "All other game dependency/compiler/shader/runtime closure",
+    "Remote immutable release/catalogue/source adoption"
+  ],
+  "evidence": [
+    {
+      "path": "Documentation~/Evidence/HostGoldenResults.json",
+      "sha256": "d987e4ad7191c53f64a54215c15f487629f526dee2bd7c637f3e2ce57a4b316b"
+    },
+    {
+      "path": "Documentation~/Evidence/IndependentCompilerQualification.json",
+      "sha256": "037ac9780ed58dbf14f15261ee7b9abb468b85b5505a5a9150422069bfe2f203"
+    },
+    {
+      "path": "Documentation~/Evidence/InputRegistryGolden.json",
+      "sha256": "e2e32befc30b39fbc364233f1bb64d6b0322e15a55c1f84dec747b944218c80f"
+    },
+    {
+      "path": "Documentation~/Evidence/NativeCoreResult.json",
+      "sha256": "03dabb6bb0e8856c8f1a0fa73f80fe56969960aa2b872b912bd98081fe069189"
+    },
+    {
+      "path": "Documentation~/Evidence/NativeHostParity.json",
+      "sha256": "c188a46ff108ccc46de275b679a51da809f5586b8ffc0aac2d38b77f922fab04"
+    },
+    {
+      "path": "Documentation~/Evidence/NativePrepareResult.json",
+      "sha256": "bfa8d429c902f5b52ba0fe9b5d63bcffe8904db7eda8d068c58164ea2a8f852d"
+    },
+    {
+      "path": "Documentation~/Evidence/OwnSourceCompile.json",
+      "sha256": "6fc5ac93665a8b21fc9d8709570b52d481f987d6ec7c5d77b94df55a9199f2a4"
+    }
+  ]
+}

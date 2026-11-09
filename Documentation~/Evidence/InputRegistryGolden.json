@@ -1,0 +1,18 @@
+{
+  "result": {
+    "succeeded": true,
+    "outputRoot": "C:\\ggfc1\\input-registry-prepared",
+    "manifestPath": "C:\\ggfc1\\input-registry-prepared.GeurtsCompatibilityPreparation.json",
+    "scope": "Exact declared source files only; compilation/native behavior/all dependencies NOT checked"
+  },
+  "originalsUnchanged": true,
+  "unrelatedMetadataPreserved": true,
+  "output": {
+    "profileId": "input_1_20_1_unity66",
+    "admitted": true,
+    "alreadyCompatible": true,
+    "sourceFingerprint": "6a2563d9cb8e8871ec700e1827f7f66f5733d9ccd74a20544f3b9c785db61e4c",
+    "scope": "Exact declared source files only; compilation/native behavior/all dependencies NOT checked",
+    "files": 2069
+  }
+}

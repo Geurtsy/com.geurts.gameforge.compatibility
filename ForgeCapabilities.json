@@ -48,12 +48,23 @@
       "validation": [
         "See Documentation~/Validation.md; source admission is not full compilation acceptance."
       ]
+    },
+    {
+      "id": "unsuppressed_compiler_qualification",
+      "description": "Explicit whole native Csc response closure copied-response qualification, all source/reference/analyzer inputs retained, no cache edits",
+      "implemented": true,
+      "maturity": "local_candidate",
+      "provider": "host",
+      "operations": [],
+      "validation": [
+        "Complete core-only two-assembly replay passes with zero C#diagnostics, all inputs unchanged; native behavior checks separate."
+      ]
     }
   ],
   "operations": [],
   "validation": {
     "unityVersion": "6000.6.3f1",
-    "scope": "Declared exact source profiles and independent core only",
+    "scope": "Four declared source profiles32files, actual original+registry preparation, native core-only behavior and all actual core-only Csc source inputs. Broader game closure remains separate.",
     "unverified": [
       "Full native UI acceptance",
       "All game dependency/compiler/shader closure",

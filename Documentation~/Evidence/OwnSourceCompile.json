@@ -3,11 +3,11 @@
   "sourceFiles": [
     {
       "path": "Editor/CompatibilityContracts.cs",
-      "sha256": "0347f0543957468ec0bbfb14188785a10d7196c6c8a7c1810a10f10f7eb57c45"
+      "sha256": "32aecb54533802be06b50b6ccaaa542a9089d9a9db3c8f23468aa7338cc37379"
     },
     {
       "path": "Editor/CompatibilityPreflight.cs",
-      "sha256": "3d41852c739e6186c81723ed6df1565161644ad8b3daa97a397488c02b5ab7f8"
+      "sha256": "86635d181cb85e61ae7edaca1d1abf448ac9823cb94c0578131865bca7aea571"
     },
     {
       "path": "Editor/CompatibilityTransforms.cs",
@@ -15,7 +15,7 @@
     },
     {
       "path": "Editor/CompatibilityWindow.cs",
-      "sha256": "db0450c31a9a1429d880bfadf3409dec66ae6a33084799057fef14c979c74c6c"
+      "sha256": "153a71821f96ffd31ea194b95c950246b3aa5c54a1baa3317221c2ce2be71ec2"
     }
   ]
 }

@@ -1,0 +1,14 @@
+[
+  {
+    "cohort": "qc-original",
+    "fullCopiedRawInventoriesEqual": true,
+    "members": 586,
+    "fingerprint": "2e5dccdc56745e0c332902ab9f10477796de3c1da977872ac3dcef761f1a5c6e"
+  },
+  {
+    "cohort": "input-registry",
+    "fullCopiedRawInventoriesEqual": true,
+    "members": 2069,
+    "fingerprint": "6a2563d9cb8e8871ec700e1827f7f66f5733d9ccd74a20544f3b9c785db61e4c"
+  }
+]

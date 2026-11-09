@@ -1,0 +1,14 @@
+{
+    "passed": true,
+    "unityVersion": "6000.6.3f1",
+    "checks": [
+        "Native API and warning cancellation preserves settings",
+        "qc_2_6_7_unity66 original and prepared golden hash admission",
+        "ugui_2_6_0_unity66 original and prepared golden hash admission",
+        "input_1_20_1_unity66 original and prepared golden hash admission",
+        "testframework_1_8_0_unity66 original and prepared golden hash admission",
+        "Missing prerequisites actionable; no vendor/God needed to compile core",
+        "Unknown profile fails closed"
+    ],
+    "error": ""
+}
