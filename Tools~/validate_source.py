@@ -24,7 +24,7 @@ for path in root.rglob('*'):
     if path.suffix=='.cs' and relative.parts[0]=='Editor':
         assert 'IMPORTANT:' in text and '/// <summary>' in text,str(relative)
         assert not re.search(r'using\s+(Sirenix|QFSW|Geurts\.GameForge\.God)',text),str(relative)
-    if not any(part.endswith('~') for part in relative.parts) and path.suffix!='.meta' and path.name not in ('.gitattributes','.gitignore'):
+    if not any(part.endswith('~') or part.startswith('.') for part in relative.parts) and path.suffix!='.meta' and path.name not in ('.gitattributes','.gitignore'):
         assert Path(str(path)+'.meta').is_file(),str(relative)+': Unity metadata missing'
     if path.suffix=='.md':
         for target in re.findall(r'\]\(([^)]+)\)',text):
