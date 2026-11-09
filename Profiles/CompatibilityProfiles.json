@@ -193,12 +193,12 @@
     },
     {
       "identifier": "ugui_2_6_0_unity66",
-      "name": "uGUI 2.6.0 / Unity 6.6 inactive-field repair",
+      "name": "uGUI 2.6.0 / Unity 6.6 Editor and player legacy-data repair",
       "sourceVersion": "2.6.0",
-      "outputVersion": "2.6.1-geurts.1",
+      "outputVersion": "2.6.2-geurts.1",
       "versionMarker": "package.json",
       "versionMarkerContains": "\"name\": \"com.unity.ugui\"",
-      "notice": "Unity Companion License derivative. Retain the original LICENSE/copyright/notices; this is not an official Unity release. Scope: three Editor files and manifest version/encoding; full compilation is not certified.",
+      "notice": "Unity Companion License derivative; preserve LICENSE/copyright/notices. Not an official Unity release. Three inactive Editor fields and the serialized legacy font fallback field are repaired without deleting its identity or changing active fallback behavior. Read-only legacy inspection remains useful in players and is used by the real Editor migration; compiler and renderer proof remain scoped separately.",
       "privateLicensedSource": false,
       "files": [
         {
@@ -247,27 +247,48 @@
           ]
         },
         {
-          "path": "package.json",
+          "path": "Runtime/TMP/TMP_FontAsset.cs",
           "inputNormalizedHashes": [
-            "817628b5ad7fd255e49b12d168872ba0904fcee1cf6d5e58ed78b1c0e9acdf6e"
+            "b23841ceaed628a40c08c20c5ed983ad2fa4c07224364089752c6eae08e7a6f0"
           ],
-          "outputNormalizedHash": "316738900d3bfe27a9b74e72b3e8deaea1faf92d9d207ac2916211c64fcf2703",
+          "outputNormalizedHash": "8834557df624d244bef2a124bd8f45188ec43797d00321f5096f38b0fe537c49",
           "operations": [
             {
               "kind": "replace",
-              "before": "\"version\": \"2.6.0\"",
-              "after": "\"version\": \"2.6.1-geurts.1\"",
+              "before": "        private List<TMP_FontAsset> fallbackFontAssets;",
+              "after": "        private List<TMP_FontAsset> fallbackFontAssets = default;\n\n        /// <summary>\n        /// Preserved pre-1.1.0 fallback references for migration and diagnostics.\n        /// This read-only view does not change runtime fallback selection, which uses fallbackFontAssetTable.\n        /// </summary>\n        public IReadOnlyList<TMP_FontAsset> legacyFallbackFontAssetTable => fallbackFontAssets;",
               "expectedMatches": 1
             },
             {
               "kind": "replace",
-              "before": "\u200b",
+              "before": "            // Convert font fallbacks\n            if (fallbackFontAssets != null && fallbackFontAssets.Count > 0)\n            {\n                if (m_FallbackFontAssetTable == null)\n                    m_FallbackFontAssetTable = new List<TMP_FontAsset>(fallbackFontAssets.Count);\n\n                for (int i = 0; i < fallbackFontAssets.Count; i++)\n                    m_FallbackFontAssetTable.Add(fallbackFontAssets[i]);",
+              "after": "            // Convert font fallbacks\n            if (legacyFallbackFontAssetTable != null && legacyFallbackFontAssetTable.Count > 0)\n            {\n                if (m_FallbackFontAssetTable == null)\n                    m_FallbackFontAssetTable = new List<TMP_FontAsset>(legacyFallbackFontAssetTable.Count);\n\n                for (int i = 0; i < legacyFallbackFontAssetTable.Count; i++)\n                    m_FallbackFontAssetTable.Add(legacyFallbackFontAssetTable[i]);",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "package.json",
+          "inputNormalizedHashes": [
+            "817628b5ad7fd255e49b12d168872ba0904fcee1cf6d5e58ed78b1c0e9acdf6e"
+          ],
+          "outputNormalizedHash": "aa2e6b76b6f88114bd1852a0bd92871a783e5bd1d711a4bfe7724887cdb66e59",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "\"version\": \"2.6.0\"",
+              "after": "\"version\": \"2.6.2-geurts.1\"",
+              "expectedMatches": 1
+            },
+            {
+              "kind": "replace",
+              "before": "​",
               "after": "\\u200b",
               "expectedMatches": 1
             }
           ],
           "preparedManifestCanonicalHashes": [
-            "5c349b378c9804ce8ce9950851ab2b6afe0087d30ee45b99b5249d3a1661da15"
+            "1f836bcc9bcc236ceaa79585ed7afc80afe10a029591f22bf58e0fa509cd6a18"
           ]
         }
       ]

@@ -5,7 +5,7 @@ Normalization: strict UTF-8; strip optional BOM only for normalized SHA-256; CRL
 | Profile | Source cohort | Intended prepared cohort | Scope |
 |---|---|---|---|
 | qc_2_6_7_unity66 | Licensed Quantum Console 2.6.7 original or exact prior eight-file repair | Private 2.6.7 Unity 6.6 source | Ten files; CurrentAssemblies, loaded assembly paths, current object-finding APIs, runtime development-build detection |
-| ugui_2_6_0_unity66 | Unity uGUI 2.6.0, official baseline 0ae77e1f276862440a52cc8cee5f46ceb7ce70ae | 2.6.1-geurts.1 | Three Editor sources and manifest; guard inactive legacy fields and remove two dead fields |
+| ugui_2_6_0_unity66 | Unity uGUI 2.6.0, official baseline 0ae77e1f276862440a52cc8cee5f46ceb7ce70ae | 2.6.2-geurts.1 | Three Editor sources, serialized legacy font-data inspection API and manifest; preserve font references/runtime fallback while fixing Editor and Player diagnostics |
 | input_1_20_1_unity66 | Input System 1.20.1, official baseline a934411756c8862cb0f54da514a9b7cc1c000a2b | 1.20.2-geurts.1 | Sixteen files including manifest; genuine field initialization/dead-field/property storage fixes and runtime development guard |
 | testframework_1_8_0_unity66 | Unity 6000.6.3f1 built-in Test Framework 1.8.0 source cohort | 1.8.1-geurts.1 | Two files including manifest; remove an unused private struct. Optional when the test package is present |
 
