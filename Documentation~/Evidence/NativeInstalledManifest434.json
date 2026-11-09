@@ -1,0 +1,10 @@
+{
+    "passed": true,
+    "unityVersion": "6000.6.3f1",
+    "checks": [
+        "com.unity.ugui native UPM fingerprint admitted; changed fingerprint/name/unknown keys and unregistered roots rejected without cache writes",
+        "com.unity.inputsystem native UPM fingerprint admitted; changed fingerprint/name/unknown keys and unregistered roots rejected without cache writes",
+        "com.unity.test-framework native UPM fingerprint admitted; changed fingerprint/name/unknown keys and unregistered roots rejected without cache writes"
+    ],
+    "error": ""
+}

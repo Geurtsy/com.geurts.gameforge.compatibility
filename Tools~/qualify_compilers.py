@@ -30,15 +30,17 @@ def argument_path(value):
 def discover(project):
     records=[]
     for response in sorted((project/'Library/Bee/artifacts').rglob('*.rsp')):
-        text=response.read_text(encoding='utf-8-sig')
-        sources=[line.strip().strip('"') for line in text.splitlines() if re.search(r'\.cs"?$',line.strip()) and not line.startswith(('-', '/'))]
+        response_files=[response]
+        secondary=response.with_suffix('.rsp2')
+        if secondary.is_file():response_files.append(secondary)
+        lines=[line for path in response_files for line in path.read_text(encoding='utf-8-sig').splitlines()]
+        sources=[line.strip().strip('"') for line in lines if re.search(r'\.cs"?$',line.strip()) and not line.startswith(('-', '/'))]
         if not sources:continue
-        lines=text.splitlines()
         if not any(re.match(r'^[-/](out|target):',line,re.I) for line in lines):
             raise ValueError('Source-bearing response is not recognized as Csc: '+str(response))
         if any(line.startswith('@') for line in lines):
             raise ValueError('Nested response file requires explicit review: '+str(response))
-        records.append(dict(path=response,lines=lines,sources=sources))
+        records.append(dict(path=response,responseFiles=response_files,lines=lines,sources=sources))
     if not records:raise ValueError('No actual native C# responses found. Compile this selected disposable/authorized project normally first.')
     return records
 
@@ -73,18 +75,18 @@ def qualify(project_root, unity_editor, destination, timeout_seconds=1200):
         return str(path)
     add(dotnet);add(compiler)
     for record in records:
-        record['inputPaths']=[add(record['path'])]
+        record['inputPaths']=[add(path) for path in record['responseFiles']]
         for source in record['sources']:record['inputPaths'].append(add(source))
         for line in record['lines']:
             match=INPUT.match(line)
             if match:record['inputPaths'].append(add(argument_path(line[match.end():])))
     output.mkdir(parents=True,exist_ok=False)
-    report=dict(formatVersion=1,startedUtc=datetime.now(timezone.utc).isoformat(),project=str(project),unityEditor=str(editor),compiler=str(compiler),scope='Every discovered source-bearing native Csc response, copied outside project/cache; actual native flags are recorded, never changed',nativeResponseCount=len(records),inputs=inputs,assemblies=results,passed=False,inputsUnchanged=False)
+    report=dict(formatVersion=1,startedUtc=datetime.now(timezone.utc).isoformat(),project=str(project),unityEditor=str(editor),compiler=str(compiler),scope='Every discovered source-bearing native Csc response, copied outside project/cache; actual native flags are recorded, never changed',nativeResponseCount=len(records),nativeInvocationDefaults=['/noconfig','/nostdlib+'],inputs=inputs,assemblies=results,passed=False,inputsUnchanged=False)
     try:
         for index,record in enumerate(records):
-            folder=output/(f'{index:04d}-'+record['path'].stem);folder.mkdir()
+            folder=core.checked(output/(f'{index:04d}-'+record['path'].stem));folder.mkdir()
             lines,removed=copied_lines(record,folder);copied=folder/'qualification.rsp';copied.write_text('\n'.join(lines)+'\n',encoding='utf-8')
-            command=[str(dotnet),str(compiler),'@'+str(copied)]
+            command=[str(dotnet),str(compiler),'/noconfig','/nostdlib+','@'+str(copied)]
             try:
                 completed=subprocess.run(command,cwd=project,capture_output=True,text=True,encoding='utf-8',errors='replace',timeout=timeout_seconds,creationflags=subprocess.CREATE_NO_WINDOW if os.name=='nt' else 0)
                 log=completed.stdout+completed.stderr;exit_code=completed.returncode
@@ -92,7 +94,7 @@ def qualify(project_root, unity_editor, destination, timeout_seconds=1200):
                 log='Compiler timeout: '+str(error);exit_code=-1
             (folder/'compiler.log').write_text(log,encoding='utf-8')
             diagnostics=re.findall(r'(?mi)^.*\b(?:warning|error)\s+[A-Z]+\d+\s*:',log)
-            results.append(dict(assembly=record['path'].stem,nativeResponse=str(record['path']),copiedResponse=str(copied),nativeWarningArguments=removed,inputPaths=record['inputPaths'],exitCode=exit_code,diagnosticCount=len(diagnostics)))
+            results.append(dict(assembly=record['path'].stem,nativeResponse=str(record['path']),nativeResponseFiles=[str(path) for path in record['responseFiles']],copiedResponse=str(copied),nativeWarningArguments=removed,inputPaths=record['inputPaths'],exitCode=exit_code,diagnosticCount=len(diagnostics)))
         report['inputsUnchanged']=all(Path(path).is_file() and core.sha(Path(path).read_bytes())==digest for path,digest in inputs.items())
         report['passed']=report['inputsUnchanged'] and len(results)==len(records) and all(item['exitCode']==0 and item['diagnosticCount']==0 for item in results)
     finally:

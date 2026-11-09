@@ -24,6 +24,19 @@ class CompilerQualificationTests(unittest.TestCase):
             (responses/'B.rsp').write_text('-target:library\n"B.cs"\n@unreviewed.rsp\n')
             with self.assertRaisesRegex(ValueError,'Nested'):qualifier.discover(project)
 
+    def test_secondary_response_options_and_overrides_are_included(self):
+        with tempfile.TemporaryDirectory(prefix='ggfc-csc-') as folder:
+            project=Path(folder);responses=project/'Library/Bee/artifacts/graph';responses.mkdir(parents=True)
+            (responses/'A.rsp').write_text('-target:library\n-out:old.dll\n"A.cs"\n')
+            (responses/'A.rsp2').write_text('-pathmap:original=mapped\n-warn:0\n-nowarn:CS0649\n-out:secondary.dll\n')
+            record=qualifier.discover(project)[0]
+            self.assertEqual(len(record['responseFiles']),2)
+            lines,removed=qualifier.copied_lines(record,Path('C:/Private/strict'))
+            self.assertIn('-pathmap:original=mapped',lines)
+            self.assertIn('-nowarn:CS0649',removed)
+            self.assertFalse(any('secondary.dll' in line for line in lines))
+            self.assertEqual(lines[-2:],['-warn:4','-warnaserror+'])
+
     def test_rejects_destination_inside_project_before_writes(self):
         with tempfile.TemporaryDirectory(prefix='ggfc-csc-') as folder:
             project=Path(folder)

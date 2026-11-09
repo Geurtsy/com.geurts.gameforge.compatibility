@@ -1,15 +1,20 @@
 {
   "formatVersion": 1,
-  "startedUtc": "2026-11-09T09:14:21.946660+00:00",
+  "startedUtc": "2026-11-09T09:35:00.174423+00:00",
   "project": "C:\\ggfcv",
   "unityEditor": "C:\\Program Files\\Unity\\Hub\\Editor\\6000.6.3f1\\Editor\\Unity.exe",
   "compiler": "C:\\Program Files\\Unity\\Hub\\Editor\\6000.6.3f1\\Editor\\Data\\DotNetSdk\\sdk\\8.0.318\\Roslyn\\bincore\\csc.dll",
   "scope": "Every discovered source-bearing native Csc response, copied outside project/cache; actual native flags are recorded, never changed",
   "nativeResponseCount": 2,
+  "nativeInvocationDefaults": [
+    "/noconfig",
+    "/nostdlib+"
+  ],
   "inputs": {
     "C:\\Program Files\\Unity\\Hub\\Editor\\6000.6.3f1\\Editor\\Data\\DotNetSdk\\dotnet.exe": "785bcf14237281d1ffab4cd3f0b65e63a816700e273c1d33385d01c304da0770",
     "C:\\Program Files\\Unity\\Hub\\Editor\\6000.6.3f1\\Editor\\Data\\DotNetSdk\\sdk\\8.0.318\\Roslyn\\bincore\\csc.dll": "c60b9ab07f8462b53bb4eaa0072f4d53dcffab421af654cf302b111979e25371",
     "C:\\ggfcv\\Library\\Bee\\artifacts\\1900b0aEDbg.dag\\Assembly-CSharp-Editor.rsp": "996940feeb0bbe09312b06a6b94f2e945dd4df93dd85e74cba2e74bce91b0e49",
+    "C:\\ggfcv\\Library\\Bee\\artifacts\\1900b0aEDbg.dag\\Assembly-CSharp-Editor.rsp2": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "C:\\ggfcv\\Assets\\Editor\\CompatibilityNativeProbe.cs": "36efa2d4681841a75a57cdca5d1264da4a6f70aa4822f188254b0ec94f0884f8",
     "C:\\Program Files\\Unity\\Hub\\Editor\\6000.6.3f1\\Editor\\Data\\BCLExtensions\\TargetingPacks\\netstandard2.1\\ref\\Microsoft.Bcl.AsyncInterfaces.dll": "136d5965cf4768e8420b547a8bddea882921f426c371833d558a858a2f0c235a",
     "C:\\Program Files\\Unity\\Hub\\Editor\\6000.6.3f1\\Editor\\Data\\BCLExtensions\\TargetingPacks\\netstandard2.1\\ref\\Microsoft.Extensions.DependencyInjection.Abstractions.dll": "6c479c61bd03ac7cac4421e5a5689359cb83634e06895eb2d93b4b6df2773dc0",
@@ -315,6 +320,7 @@
     "C:\\Program Files\\Unity\\Hub\\Editor\\6000.6.3f1\\Editor\\Data\\Tools\\BuildPipeline\\Unity.SourceGenerators\\Unity.UIToolkit.SourceGenerator.dll": "224e70f6548b3a5a9d9b2da66a566683c9fd4a79136a92d38467dbdd6100da69",
     "C:\\ggfcv\\Library\\Bee\\artifacts\\1900b0aEDbg.dag\\Assembly-CSharp-Editor.UnityAdditionalFile.txt": "6d07595787be4681d65b485f47c96a4403a8842ba3512808cbab7e2700a4d820",
     "C:\\ggfcv\\Library\\Bee\\artifacts\\1900b0aEDbg.dag\\Geurts.GameForge.Compatibility.Editor.rsp": "38b0daa127ad0f2d5a2c7445903c6466672f06029c6035a8b35016ef5c4d919b",
+    "C:\\ggfcv\\Library\\Bee\\artifacts\\1900b0aEDbg.dag\\Geurts.GameForge.Compatibility.Editor.rsp2": "fe0b0865264ce14b8513ee3bfd454260af8ca9f23e2a2c0a5ada05432bea44e9",
     "C:\\ggfcv\\Library\\PackageCache\\com.geurts.gameforge.compatibility@146f27ad68e0\\Editor\\CompatibilityContracts.cs": "32aecb54533802be06b50b6ccaaa542a9089d9a9db3c8f23468aa7338cc37379",
     "C:\\ggfcv\\Library\\PackageCache\\com.geurts.gameforge.compatibility@146f27ad68e0\\Editor\\CompatibilityPreflight.cs": "86635d181cb85e61ae7edaca1d1abf448ac9823cb94c0578131865bca7aea571",
     "C:\\ggfcv\\Library\\PackageCache\\com.geurts.gameforge.compatibility@146f27ad68e0\\Editor\\CompatibilityTransforms.cs": "61d2afba71747240a93ec02e091b7484c80f60b1f6623818bc08eb2aefe0a7a4",
@@ -325,13 +331,18 @@
     {
       "assembly": "Assembly-CSharp-Editor",
       "nativeResponse": "C:\\ggfcv\\Library\\Bee\\artifacts\\1900b0aEDbg.dag\\Assembly-CSharp-Editor.rsp",
-      "copiedResponse": "C:\\ggfc-strict1\\0000-Assembly-CSharp-Editor\\qualification.rsp",
+      "nativeResponseFiles": [
+        "C:\\ggfcv\\Library\\Bee\\artifacts\\1900b0aEDbg.dag\\Assembly-CSharp-Editor.rsp",
+        "C:\\ggfcv\\Library\\Bee\\artifacts\\1900b0aEDbg.dag\\Assembly-CSharp-Editor.rsp2"
+      ],
+      "copiedResponse": "C:\\ggfc-strict2\\0000-Assembly-CSharp-Editor\\qualification.rsp",
       "nativeWarningArguments": [
         "-warn:4",
         "-warnaserror+"
       ],
       "inputPaths": [
         "C:\\ggfcv\\Library\\Bee\\artifacts\\1900b0aEDbg.dag\\Assembly-CSharp-Editor.rsp",
+        "C:\\ggfcv\\Library\\Bee\\artifacts\\1900b0aEDbg.dag\\Assembly-CSharp-Editor.rsp2",
         "C:\\ggfcv\\Assets\\Editor\\CompatibilityNativeProbe.cs",
         "C:\\Program Files\\Unity\\Hub\\Editor\\6000.6.3f1\\Editor\\Data\\BCLExtensions\\TargetingPacks\\netstandard2.1\\ref\\Microsoft.Bcl.AsyncInterfaces.dll",
         "C:\\Program Files\\Unity\\Hub\\Editor\\6000.6.3f1\\Editor\\Data\\BCLExtensions\\TargetingPacks\\netstandard2.1\\ref\\Microsoft.Extensions.DependencyInjection.Abstractions.dll",
@@ -643,7 +654,11 @@
     {
       "assembly": "Geurts.GameForge.Compatibility.Editor",
       "nativeResponse": "C:\\ggfcv\\Library\\Bee\\artifacts\\1900b0aEDbg.dag\\Geurts.GameForge.Compatibility.Editor.rsp",
-      "copiedResponse": "C:\\ggfc-strict1\\0001-Geurts.GameForge.Compatibility.Editor\\qualification.rsp",
+      "nativeResponseFiles": [
+        "C:\\ggfcv\\Library\\Bee\\artifacts\\1900b0aEDbg.dag\\Geurts.GameForge.Compatibility.Editor.rsp",
+        "C:\\ggfcv\\Library\\Bee\\artifacts\\1900b0aEDbg.dag\\Geurts.GameForge.Compatibility.Editor.rsp2"
+      ],
+      "copiedResponse": "C:\\ggfc-strict2\\0001-Geurts.GameForge.Compatibility.Editor\\qualification.rsp",
       "nativeWarningArguments": [
         "-warn:4",
         "-warnaserror+",
@@ -651,6 +666,7 @@
       ],
       "inputPaths": [
         "C:\\ggfcv\\Library\\Bee\\artifacts\\1900b0aEDbg.dag\\Geurts.GameForge.Compatibility.Editor.rsp",
+        "C:\\ggfcv\\Library\\Bee\\artifacts\\1900b0aEDbg.dag\\Geurts.GameForge.Compatibility.Editor.rsp2",
         "C:\\ggfcv\\Library\\PackageCache\\com.geurts.gameforge.compatibility@146f27ad68e0\\Editor\\CompatibilityContracts.cs",
         "C:\\ggfcv\\Library\\PackageCache\\com.geurts.gameforge.compatibility@146f27ad68e0\\Editor\\CompatibilityPreflight.cs",
         "C:\\ggfcv\\Library\\PackageCache\\com.geurts.gameforge.compatibility@146f27ad68e0\\Editor\\CompatibilityTransforms.cs",
@@ -964,5 +980,5 @@
   ],
   "passed": true,
   "inputsUnchanged": true,
-  "finishedUtc": "2026-11-09T09:14:25.587631+00:00"
+  "finishedUtc": "2026-11-09T09:35:04.082156+00:00"
 }

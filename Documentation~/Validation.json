@@ -2,7 +2,7 @@
   "packageVersion": "0.1.0",
   "unityVersion": "6000.6.3f1",
   "hostSafetyTests": 10,
-  "compilerSafetyTests": 3,
+  "compilerSafetyTests": 4,
   "nativeCoreChecks": 7,
   "nativePreparationChecks": 4,
   "originalSourceMembers": 4854,
@@ -28,7 +28,7 @@
     },
     {
       "path": "Documentation~/Evidence/IndependentCompilerQualification.json",
-      "sha256": "037ac9780ed58dbf14f15261ee7b9abb468b85b5505a5a9150422069bfe2f203"
+      "sha256": "742ecfa091416f9a4ef3b078f4d0d15a0a1076fc8c6e18961d88d8c848ceac31"
     },
     {
       "path": "Documentation~/Evidence/InputRegistryGolden.json",
@@ -43,6 +43,10 @@
       "sha256": "c188a46ff108ccc46de275b679a51da809f5586b8ffc0aac2d38b77f922fab04"
     },
     {
+      "path": "Documentation~/Evidence/NativeInstalledManifest434.json",
+      "sha256": "120d3381cfe1c79c4ac81198c9bd2b6f0e3a0c60437807ed9a13767ca6bbd2a6"
+    },
+    {
       "path": "Documentation~/Evidence/NativePrepareResult.json",
       "sha256": "bfa8d429c902f5b52ba0fe9b5d63bcffe8904db7eda8d068c58164ea2a8f852d"
     },
@@ -52,5 +56,6 @@
     }
   ],
   "nativeBaselineSourceCommit": "146f27ad68e0313323deb9f4163c2f16b7c804b2",
-  "nativeUpmMetadataRetest": "Pending combined native test; changed canonical admission/provider corrections have current own-source C#compile and four golden canonical comparisons"
+  "nativeUpmMetadataRetest": "Passed actual native Core434176a: three registered Git package manifests admitted; changed fingerprint/name/unknown metadata and unregistered-root negatives rejected without cache writes.",
+  "nativeUpmMetadataSourceCommit": "434176aa23e6789cccc00a1ca0bdc8d26adc7ceb"
 }
