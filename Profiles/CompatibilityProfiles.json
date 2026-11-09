@@ -529,6 +529,12 @@
               "after": "\"version\": \"1.20.2-geurts.1\"",
               "expectedMatches": 1
             }
+          ],
+          "additionalHashVariants": [
+            {
+              "inputNormalizedHash": "6179c0354598497d69388166081f7f2e799481e73bd689b2d2d075293dbb5a6c",
+              "outputNormalizedHash": "2cf3c23f9be7e3311ed3949f68c8468410f590cf2c2e868d6f4d05931fdd11d7"
+            }
           ]
         }
       ]

@@ -21,6 +21,15 @@ namespace Geurts.GameForge.Compatibility.Editor
         public string[] inputNormalizedHashes;
         public string outputNormalizedHash;
         public CompatibilityOperation[] operations;
+        public CompatibilityHashVariant[] additionalHashVariants;
+    }
+
+    /// <summary>Exact paired source/output hashes for a distribution's metadata-preserving variant.</summary>
+    [Serializable]
+    public sealed class CompatibilityHashVariant
+    {
+        public string inputNormalizedHash;
+        public string outputNormalizedHash;
     }
 
     /// <summary>A versioned compatibility recipe with exact source hashes, scope and licensing boundary.</summary>

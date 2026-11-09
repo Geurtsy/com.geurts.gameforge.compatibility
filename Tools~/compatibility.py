@@ -95,12 +95,23 @@ def operation(text, op):
     raise ValueError('Unknown transform: ' + kind)
 
 
-def transform(text, profile_file):
+def transform(text, profile_file, expected=None):
     for op in profile_file['operations']:
         text = operation(text, op)
-    if sha(text.encode('utf-8')) != profile_file['outputNormalizedHash']:
+    if sha(text.encode('utf-8')) != (expected or profile_file['outputNormalizedHash']):
         raise ValueError('Exact transformed hash mismatch: ' + profile_file['path'])
     return text
+
+
+def expected_output(entry, digest):
+    if digest == entry['outputNormalizedHash'] or any(digest == variant['outputNormalizedHash'] for variant in entry.get('additionalHashVariants', [])):
+        return digest
+    if digest in entry['inputNormalizedHashes']:
+        return entry['outputNormalizedHash']
+    for variant in entry.get('additionalHashVariants', []):
+        if digest == variant['inputNormalizedHash']:
+            return variant['outputNormalizedHash']
+    raise ValueError('Unknown source hash; preserved: ' + entry['path'] + ' ' + digest)
 
 
 def profiles():
@@ -151,12 +162,11 @@ def validate(profile_id, source_root):
         seen.add(entry['path'].casefold())
         text, _, _ = decode(member(root, entry['path']).read_bytes())
         digest = sha(text.encode('utf-8'))
-        if digest == entry['outputNormalizedHash']:
+        expected = expected_output(entry, digest)
+        if digest == expected:
             continue
         complete = False
-        if digest not in entry['inputNormalizedHashes']:
-            raise ValueError('Unknown source hash; preserved: ' + entry['path'] + ' ' + digest)
-        transform(text, entry)
+        transform(text, entry, expected)
     items = inventory(root)
     return dict(profileId=profile_id, admitted=True, alreadyCompatible=complete, sourceFingerprint=fingerprint(items), scope='Exact declared source files only; compilation/native behavior/all dependencies NOT checked', files=len(items))
 
@@ -181,10 +191,11 @@ def prepare(profile_id, source_root, destination):
     for entry in profile['files']:
         raw = member(root, entry['path']).read_bytes()
         text, bom, newline = decode(raw)
-        if sha(text.encode('utf-8')) == entry['outputNormalizedHash']:
+        digest = sha(text.encode('utf-8')); expected = expected_output(entry, digest)
+        if digest == expected:
             edits[entry['path']] = raw
         else:
-            payload = transform(text, entry).replace('\n', newline).encode('utf-8')
+            payload = transform(text, entry, expected).replace('\n', newline).encode('utf-8')
             edits[entry['path']] = (b'\xef\xbb\xbf' if bom else b'') + payload
     output.mkdir(parents=True, exist_ok=False)
     records = []

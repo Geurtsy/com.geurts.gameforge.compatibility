@@ -91,11 +91,11 @@ namespace Geurts.GameForge.Compatibility.Editor
                     if (!paths.Add(file.path)) throw new InvalidDataException("Duplicate profile file: " + file.path);
                     string path = SourcePath(root, file.path); byte[] original = File.ReadAllBytes(path);
                     string text = Decode(original, out _, out _); string hash = Hash(StrictEncoding.GetBytes(text));
-                    if (hash == file.outputNormalizedHash) continue;
+                    string expected = ExpectedOutputHash(file, hash);
+                    if (hash == expected) continue;
                     complete = false;
-                    if (file.inputNormalizedHashes == null || !file.inputNormalizedHashes.Contains(hash)) throw new InvalidDataException("Unrecognized source hash; preserved: " + path + " (" + hash + ")");
                     string output = Transform(text, file);
-                    if (Hash(StrictEncoding.GetBytes(output)) != file.outputNormalizedHash) throw new InvalidDataException("Transformation output does not match its exact reviewed hash: " + file.path);
+                    if (Hash(StrictEncoding.GetBytes(output)) != expected) throw new InvalidDataException("Transformation output does not match its exact reviewed hash: " + file.path);
                 }
                 var inventory = Inventory(root);
                 report.Admitted = true; report.AlreadyCompatible = complete; report.SourceFingerprint = InventoryFingerprint(inventory);
@@ -127,9 +127,10 @@ namespace Geurts.GameForge.Compatibility.Editor
                 {
                     byte[] original = File.ReadAllBytes(SourcePath(root, file.path));
                     string text = Decode(original, out bool bom, out string newline);
-                    if (Hash(StrictEncoding.GetBytes(text)) == file.outputNormalizedHash) { transformed[file.path] = original; continue; }
+                    string digest = Hash(StrictEncoding.GetBytes(text)), expected = ExpectedOutputHash(file, digest);
+                    if (digest == expected) { transformed[file.path] = original; continue; }
                     string output = Transform(text, file);
-                    if (Hash(StrictEncoding.GetBytes(output)) != file.outputNormalizedHash) throw new InvalidDataException("Output hash mismatch: " + file.path);
+                    if (Hash(StrictEncoding.GetBytes(output)) != expected) throw new InvalidDataException("Output hash mismatch: " + file.path);
                     byte[] payload = StrictEncoding.GetBytes(output.Replace("\n", newline));
                     transformed[file.path] = bom ? new byte[] { 239, 187, 191 }.Concat(payload).ToArray() : payload;
                 }
@@ -203,6 +204,18 @@ namespace Geurts.GameForge.Compatibility.Editor
 
         /// <summary>Finds one exact package-owned profile, refusing unknown identities.</summary>
         private static CompatibilityProfile Select(string identifier) => Profiles().Single(profile => profile.identifier == identifier);
+
+        /// <summary>Resolves one admitted input to its exact metadata-preserving output, including already-prepared bytes.</summary>
+        private static string ExpectedOutputHash(CompatibilityFileProfile file, string input)
+        {
+            if (input == file.outputNormalizedHash) return input;
+            foreach (var variant in file.additionalHashVariants ?? Array.Empty<CompatibilityHashVariant>())
+                if (input == variant.outputNormalizedHash) return input;
+            if ((file.inputNormalizedHashes ?? Array.Empty<string>()).Contains(input)) return file.outputNormalizedHash;
+            foreach (var variant in file.additionalHashVariants ?? Array.Empty<CompatibilityHashVariant>())
+                if (input == variant.inputNormalizedHash) return variant.outputNormalizedHash;
+            throw new InvalidDataException("Unknown source hash; preserved: " + file.path + " (" + input + ")");
+        }
 
         /// <summary>Applies reviewed public-API transforms in their declared order.</summary>
         private static string Transform(string text, CompatibilityFileProfile file)

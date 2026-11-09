@@ -69,6 +69,15 @@ class PreparationSafetyTests(unittest.TestCase):
         except OSError:self.skipTest('Windows symlink privilege unavailable')
         with self.assertRaisesRegex(ValueError,'Linked path'):core.checked(target/'owned.cs')
 
+    def test_distribution_variant_preserves_unrelated_metadata(self):
+        raw=b'API_OLD\nDISTRIBUTION_METADATA\n'
+        (self.source/'owned.cs').write_bytes(raw)
+        entry=self.profile['files'][0]
+        entry['additionalHashVariants']=[dict(inputNormalizedHash=core.sha(raw),outputNormalizedHash=core.sha(raw.replace(b'API_OLD',b'API_NEW')))]
+        result=core.prepare('authored_test',self.source,self.root/'variant')
+        self.assertEqual((Path(result['outputRoot'])/'owned.cs').read_bytes(),raw.replace(b'API_OLD',b'API_NEW'))
+        self.assertTrue(core.validate('authored_test',result['outputRoot'])['alreadyCompatible'])
+
     def test_version_marker_and_unknown_identity_rejected(self):
         with self.assertRaisesRegex(ValueError,'Unknown/ambiguous'):core.validate('unknown',self.source)
         (self.source/'package.json').write_text('{"name":"different"}')
