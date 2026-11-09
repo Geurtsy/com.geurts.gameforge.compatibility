@@ -1,0 +1,37 @@
+{
+  "scope": "Verified repair-cohort snapshot only, not a second current catalogue or automatic installation authority",
+  "releases": [
+    {
+      "packageId": "com.geurts.gameforge.audio",
+      "packageVersion": "0.9.6",
+      "ownerCommit": "6180f1448c3ab07293f3505b70995654659134cb",
+      "minimumGod": "0.38.3",
+      "releaseUrl": "https://github.com/Geurtsy/com.geurts.gameforge.audio/releases/tag/v0.9.6",
+      "scope": "Verified repair owning release; current catalogue still owns normal install selection"
+    },
+    {
+      "packageId": "com.geurts.gameforge.objectpooling",
+      "packageVersion": "0.8.4",
+      "ownerCommit": "3089e5d809ecd2c37e83f4fc4fce70bcd3072fc3",
+      "minimumGod": "0.38.3",
+      "releaseUrl": "https://github.com/Geurtsy/com.geurts.gameforge.objectpooling/releases/tag/v0.8.4",
+      "scope": "Verified repair owning release; current catalogue still owns normal install selection"
+    },
+    {
+      "packageId": "com.geurts.gameforge.saveload",
+      "packageVersion": "0.4.2",
+      "ownerCommit": "5c54778c75f897d425255342a1d397ff87aaad27",
+      "minimumGod": "0.38.4",
+      "releaseUrl": "https://github.com/Geurtsy/com.geurts.gameforge.saveload/releases/tag/v0.4.2",
+      "scope": "Verified repair owning release; current catalogue still owns normal install selection"
+    },
+    {
+      "packageId": "com.geurts.gameforge.settings",
+      "packageVersion": "0.7.5",
+      "ownerCommit": "06c440c9432149bc3f2d22041215f9b2d138ab52",
+      "minimumGod": "0.38.3",
+      "releaseUrl": "https://github.com/Geurtsy/com.geurts.gameforge.settings/releases/tag/v0.7.5",
+      "scope": "Verified repair owning release; current catalogue still owns normal install selection"
+    }
+  ]
+}

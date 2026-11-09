@@ -84,6 +84,14 @@
     {
       "path": "Documentation~/Evidence/CurrentNativeRequirements.json",
       "sha256": "57cf4afdce2ce1e5285a1f3dd13a89aa97432327fcbc2f36c5daca9177d04e32"
+    },
+    {
+      "path": "Documentation~/Evidence/SteamForwarderAudit.json",
+      "sha256": "caa93815bcd19435525912ae3629524f38589b222d4528df343f7baf9f64303e"
+    },
+    {
+      "path": "Documentation~/Evidence/FirstPartyRepairReleases.json",
+      "sha256": "848733cebc04c266a674099d3955a39bc280178442afd641a3def760ee4dbae8"
     }
   ],
   "nativeBaselineSourceCommit": "146f27ad68e0313323deb9f4163c2f16b7c804b2",

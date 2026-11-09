@@ -25,3 +25,16 @@ One unused private trailing TilingJob field is removed. Fresh native job binding
 Rider is a normal explicit upstream update to official 3.1.0, not a private source transform. Its component proof includes the new AssemblyLoading source (43 sources, zero diagnostics); the new autoReferenced=false assembly definition needs a fresh native graph. It is recorded here rather than represented as a fake no-op repair. No project manifest is changed by Core.
 
 See [Preparation](Preparation.md) for fresh private export/adoption and [Validation](Validation.md) for current acceptance limits. Earlier clean 37-assembly Forge evidence is historical and does not certify this larger actual-game graph.
+
+## First-party repair cohort snapshot
+
+These independently verified owning releases fix their own Forge code. Core records their evidence; it does not duplicate first-party implementation in vendor transforms. This is a repair-cohort snapshot, not a competing current package catalogue. Normal installation remains manually selected through the authoritative catalogue, with required acceptance and confirmations.
+
+| Owning repair release | Immutable source | Existing minimum God |
+|---|---|---|
+| [com.geurts.gameforge.audio 0.9.6](https://github.com/Geurtsy/com.geurts.gameforge.audio/releases/tag/v0.9.6) | 6180f1448c3ab07293f3505b70995654659134cb | 0.38.3 |
+| [com.geurts.gameforge.objectpooling 0.8.4](https://github.com/Geurtsy/com.geurts.gameforge.objectpooling/releases/tag/v0.8.4) | 3089e5d809ecd2c37e83f4fc4fce70bcd3072fc3 | 0.38.3 |
+| [com.geurts.gameforge.saveload 0.4.2](https://github.com/Geurtsy/com.geurts.gameforge.saveload/releases/tag/v0.4.2) | 5c54778c75f897d425255342a1d397ff87aaad27 | 0.38.4 |
+| [com.geurts.gameforge.settings 0.7.5](https://github.com/Geurtsy/com.geurts.gameforge.settings/releases/tag/v0.7.5) | 06c440c9432149bc3f2d22041215f9b2d138ab52 | 0.38.3 |
+
+The existing minimum God dependencies are retained. Diagnostics and User Interface repairs are separate pending owning candidates at this checkpoint; no release is inferred from their component compiler success. These records do not certify the complete game's native/shader/runtime graph or override Core's appearance hold.

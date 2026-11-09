@@ -1,0 +1,14 @@
+{
+  "ownerIlAudit": {
+    "nativeCalls": 1882,
+    "exactParameterOrder": true,
+    "scope": "Read-only actual compiled IL audit of every runtime forwarder and both target call sequences; no native Steam call or service session.",
+    "passed": true,
+    "compiledAssemblySha256": "45af6334ecea8b2fa5dc8f5722564286d2cfc9cc08ba9dc8f2d08bb40dbefbd6",
+    "sourceSha256": "008225c9a370770b06012785d421400f610ce6dedda5044a96c47204cd589203",
+    "publicForwarders": 941,
+    "exactReturnAndParameterCount": true
+  },
+  "privateAuditRawSha256": "00ea4f088150f95df7faf1e9d5f9ecb364a1d2e86d28fc8d97fe72830fe0c5e4",
+  "scope": "Additional owner-generated normalized-source compiled IL assurance; Core preserved-source raw newline/BOM proof remains separately recorded. No live Steam session or universal32bit source/API claim."
+}
