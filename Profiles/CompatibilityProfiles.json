@@ -265,6 +265,9 @@
               "after": "\\u200b",
               "expectedMatches": 1
             }
+          ],
+          "preparedManifestCanonicalHashes": [
+            "5c349b378c9804ce8ce9950851ab2b6afe0087d30ee45b99b5249d3a1661da15"
           ]
         }
       ]
@@ -535,6 +538,10 @@
               "inputNormalizedHash": "6179c0354598497d69388166081f7f2e799481e73bd689b2d2d075293dbb5a6c",
               "outputNormalizedHash": "2cf3c23f9be7e3311ed3949f68c8468410f590cf2c2e868d6f4d05931fdd11d7"
             }
+          ],
+          "preparedManifestCanonicalHashes": [
+            "24f83cb13a48d60397c4442b7439d59c0f12fb4efe83d938088136a9b4156bbf",
+            "489d7f1df6ff39b69789bf3de12c81450f96d02d18d5761f778d828cfad443c5"
           ]
         }
       ]
@@ -577,6 +584,9 @@
               "after": "\"version\": \"1.8.1-geurts.1\"",
               "expectedMatches": 1
             }
+          ],
+          "preparedManifestCanonicalHashes": [
+            "4f6855156054584a29ddabf249ee2c64e8426402787d71c1ab80d543d1190d9b"
           ]
         }
       ]

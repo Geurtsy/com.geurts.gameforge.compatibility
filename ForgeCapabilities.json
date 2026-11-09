@@ -43,7 +43,7 @@
       "description": "Independent Python route before broken vendor code can compile",
       "implemented": true,
       "maturity": "local_candidate",
-      "provider": "host",
+      "provider": "none",
       "operations": [],
       "validation": [
         "See Documentation~/Validation.md; source admission is not full compilation acceptance."
@@ -54,7 +54,7 @@
       "description": "Explicit whole native Csc response closure copied-response qualification, all source/reference/analyzer inputs retained, no cache edits",
       "implemented": true,
       "maturity": "local_candidate",
-      "provider": "host",
+      "provider": "none",
       "operations": [],
       "validation": [
         "Complete core-only two-assembly replay passes with zero C#diagnostics, all inputs unchanged; native behavior checks separate."

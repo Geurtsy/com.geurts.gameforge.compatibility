@@ -22,6 +22,7 @@ namespace Geurts.GameForge.Compatibility.Editor
         public string outputNormalizedHash;
         public CompatibilityOperation[] operations;
         public CompatibilityHashVariant[] additionalHashVariants;
+        public string[] preparedManifestCanonicalHashes;
     }
 
     /// <summary>Exact paired source/output hashes for a distribution's metadata-preserving variant.</summary>

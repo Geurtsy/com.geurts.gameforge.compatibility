@@ -60,6 +60,35 @@ public static class CompatibilityNativeProbe
         EditorApplication.Exit(result.passed ? 0 : 1);
     }
 
+    public static void RunInstalledManifestCases()
+    {
+        var checks = new List<string>(); var result = new Result { unityVersion = Application.unityVersion };
+        try
+        {
+            var method = typeof(CompatibilityPreflight).GetMethod("AdmitInstalledManifest", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static);
+            foreach (var profile in CompatibilityPreflight.Profiles().Where(value => !value.privateLicensedSource))
+            {
+                var file = profile.files.Single(value => value.path == "package.json");
+                var package = UnityEditor.PackageManager.PackageInfo.GetAllRegisteredPackages().Single(value => profile.versionMarkerContains.Contains(value.name));
+                string root = package.resolvedPath, original = File.ReadAllText(Path.Combine(root, "package.json"));
+                Func<string, bool> admit = text => (bool)method.Invoke(null, new object[] { profile, file, root, text });
+                if (!admit(original)) throw new Exception("Native UPM metadata rejected: " + package.name);
+                foreach (string changed in new[] {
+                    System.Text.RegularExpressions.Regex.Replace(original, @"[a-f0-9]{40}(?=""\s*})", new string('0',40)),
+                    original.Replace("_fingerprint", "unexpected_metadata"),
+                    System.Text.RegularExpressions.Regex.Replace(original, @"""name""\s*:\s*""[^""]+""", @"""name"":""other.package"""),
+                    original.Insert(original.LastIndexOf('}'), ",\"unexpected\":true") })
+                { if (changed == original || admit(changed)) throw new Exception("Authored/metadata drift accepted: " + package.name); }
+                if ((bool)method.Invoke(null, new object[] { profile, file, Path.GetTempPath(), original })) throw new Exception("Unregistered source metadata accepted");
+                checks.Add(package.name + " native UPM fingerprint admitted; changed fingerprint/name/unknown keys and unregistered roots rejected without cache writes");
+            }
+            result.passed = true; result.checks = checks.ToArray();
+        }
+        catch (Exception error) { result.error = error.ToString(); result.checks = checks.ToArray(); }
+        string[] args = Environment.GetCommandLineArgs(); string evidence = args[Array.IndexOf(args, "-compatibilityEvidence") + 1]; Directory.CreateDirectory(evidence);
+        File.WriteAllText(Path.Combine(evidence, "native-installed-manifest-result.json"), JsonUtility.ToJson(result, true)); EditorApplication.Exit(result.passed ? 0 : 1);
+    }
+
     public static void Run()
     {
         var checks = new List<string>(); var result = new Result { unityVersion = Application.unityVersion };

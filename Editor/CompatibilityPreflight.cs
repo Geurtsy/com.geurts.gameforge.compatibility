@@ -91,6 +91,7 @@ namespace Geurts.GameForge.Compatibility.Editor
                     if (!paths.Add(file.path)) throw new InvalidDataException("Duplicate profile file: " + file.path);
                     string path = SourcePath(root, file.path); byte[] original = File.ReadAllBytes(path);
                     string text = Decode(original, out _, out _); string hash = Hash(StrictEncoding.GetBytes(text));
+                    if (file.path == "package.json" && AdmitInstalledManifest(profile, file, root, text)) continue;
                     string expected = ExpectedOutputHash(file, hash);
                     if (hash == expected) continue;
                     complete = false;
@@ -204,6 +205,21 @@ namespace Geurts.GameForge.Compatibility.Editor
 
         /// <summary>Finds one exact package-owned profile, refusing unknown identities.</summary>
         private static CompatibilityProfile Select(string identifier) => Profiles().Single(profile => profile.identifier == identifier);
+
+        /// <summary>Accepts only native Git-package UPM metadata on an otherwise exact reviewed authored manifest; raw bytes remain inventoried.</summary>
+        private static bool AdmitInstalledManifest(CompatibilityProfile profile, CompatibilityFileProfile file, string root, string text)
+        {
+            if (file.preparedManifestCanonicalHashes == null || file.preparedManifestCanonicalHashes.Length == 0) return false;
+            var package = PackageInfo.GetAllRegisteredPackages().SingleOrDefault(item => Path.GetFullPath(item.resolvedPath).TrimEnd('\\', '/') == Path.GetFullPath(root).TrimEnd('\\', '/'));
+            if (package == null || package.source != UnityEditor.PackageManager.PackageSource.Git || package.version != profile.outputVersion) return false;
+            string canonical = CompatibilityManifest.Canonicalize(text);
+            var fingerprint = Regex.Match(canonical, ",\"_fingerprint\":\"(?<hash>[0-9a-f]{40})\"}$");
+            if (!fingerprint.Success) return false;
+            string expectedLeaf = package.name + "@" + fingerprint.Groups["hash"].Value.Substring(0, 12);
+            if (!Path.GetFileName(root.TrimEnd('\\', '/')).Equals(expectedLeaf, StringComparison.OrdinalIgnoreCase)) return false;
+            string authored = canonical.Substring(0, fingerprint.Index) + "}";
+            return file.preparedManifestCanonicalHashes.Contains(Hash(StrictEncoding.GetBytes(authored)));
+        }
 
         /// <summary>Resolves one admitted input to its exact metadata-preserving output, including already-prepared bytes.</summary>
         private static string ExpectedOutputHash(CompatibilityFileProfile file, string input)

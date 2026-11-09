@@ -1,17 +1,17 @@
 {
-  "scope": "Actual core source only; independent Unity native/.NET references. No God/Odin/QC references. warn4+warnaserror, no C# diagnostics. Full native dependency compile acceptance separately required.",
+  "scope": "Actual current core source compile, independent Unity/.NET refs, warn4/warnaserror; no C#diagnostics. Native146f baseline evidence is separate; native UPM-metadata correction retest pending.",
   "sourceFiles": [
     {
       "path": "Editor/CompatibilityContracts.cs",
-      "sha256": "32aecb54533802be06b50b6ccaaa542a9089d9a9db3c8f23468aa7338cc37379"
+      "sha256": "1722b0d7815506a87c4b93cbaa858982fdc6ce3de492791aaecaa394712bd41f"
     },
     {
       "path": "Editor/CompatibilityPreflight.cs",
-      "sha256": "86635d181cb85e61ae7edaca1d1abf448ac9823cb94c0578131865bca7aea571"
+      "sha256": "8873af2cc417e2854e983e890424e4ce4afdb79fd7ae34e593a96b31c8b68a7b"
     },
     {
       "path": "Editor/CompatibilityTransforms.cs",
-      "sha256": "61d2afba71747240a93ec02e091b7484c80f60b1f6623818bc08eb2aefe0a7a4"
+      "sha256": "f3da8a8c3c833da460a519938c5ca583b3557a88210cd683c764d61c234ba7e4"
     },
     {
       "path": "Editor/CompatibilityWindow.cs",

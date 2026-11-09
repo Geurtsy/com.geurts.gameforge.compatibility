@@ -1,6 +1,5 @@
 {
   "packageVersion": "0.1.0",
-  "coreSourceCommit": "146f27ad68e0313323deb9f4163c2f16b7c804b2",
   "unityVersion": "6000.6.3f1",
   "hostSafetyTests": 10,
   "compilerSafetyTests": 3,
@@ -49,7 +48,9 @@
     },
     {
       "path": "Documentation~/Evidence/OwnSourceCompile.json",
-      "sha256": "6fc5ac93665a8b21fc9d8709570b52d481f987d6ec7c5d77b94df55a9199f2a4"
+      "sha256": "949b37259b4909c304d4db36ed7db09d14439d4031392be680e71ad81f23731c"
     }
-  ]
+  ],
+  "nativeBaselineSourceCommit": "146f27ad68e0313323deb9f4163c2f16b7c804b2",
+  "nativeUpmMetadataRetest": "Pending combined native test; changed canonical admission/provider corrections have current own-source C#compile and four golden canonical comparisons"
 }

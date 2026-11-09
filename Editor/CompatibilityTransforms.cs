@@ -65,4 +65,51 @@ namespace Geurts.GameForge.Compatibility.Editor
             return expression.Replace(text, replacement);
         }
     }
+    /// <summary>Canonicalizes JSON string escapes and insignificant whitespace without discarding any authored token, property or value.</summary>
+    internal static class CompatibilityManifest
+    {
+        /// <summary>Preserves token/key order and all decoded string content; no unknown fields are removed.</summary>
+        internal static string Canonicalize(string json)
+        {
+            var output = new System.Text.StringBuilder();
+            for (int index = 0; index < json.Length; index++)
+            {
+                char character = json[index];
+                if (character == ' ' || character == '\t' || character == '\r' || character == '\n') continue;
+                if (character != '"') { output.Append(character); continue; }
+                var value = new System.Text.StringBuilder(); bool closed = false;
+                while (++index < json.Length)
+                {
+                    character = json[index];
+                    if (character == '"') { closed = true; break; }
+                    if (character < 32) throw new InvalidDataException("Unescaped JSON string control character");
+                    if (character != '\\') { value.Append(character); continue; }
+                    if (++index >= json.Length) throw new InvalidDataException("Incomplete JSON string escape");
+                    switch (json[index])
+                    {
+                        case '"': value.Append('"'); break; case '\\': value.Append('\\'); break; case '/': value.Append('/'); break;
+                        case 'b': value.Append('\b'); break; case 'f': value.Append('\f'); break; case 'n': value.Append('\n'); break; case 'r': value.Append('\r'); break; case 't': value.Append('\t'); break;
+                        case 'u':
+                            if (index + 4 >= json.Length || !ushort.TryParse(json.Substring(index + 1, 4), System.Globalization.NumberStyles.HexNumber, System.Globalization.CultureInfo.InvariantCulture, out ushort code)) throw new InvalidDataException("Invalid Unicode JSON escape");
+                            value.Append((char)code); index += 4; break;
+                        default: throw new InvalidDataException("Unsupported JSON escape");
+                    }
+                }
+                if (!closed) throw new InvalidDataException("Unclosed JSON string");
+                output.Append('"');
+                foreach (char item in value.ToString())
+                {
+                    switch (item)
+                    {
+                        case '"': output.Append("\\\""); break; case '\\': output.Append("\\\\"); break;
+                        case '\b': output.Append("\\b"); break; case '\f': output.Append("\\f"); break; case '\n': output.Append("\\n"); break; case '\r': output.Append("\\r"); break; case '\t': output.Append("\\t"); break;
+                        default: if (item < 32 || item > 126) output.Append("\\u" + ((int)item).ToString("x4", System.Globalization.CultureInfo.InvariantCulture)); else output.Append(item); break;
+                    }
+                }
+                output.Append('"');
+            }
+            return output.ToString();
+        }
+    }
+
 }

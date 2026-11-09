@@ -11,5 +11,10 @@
   },
   "author": {
     "name": "Geurts Game Forge"
-  }
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Geurtsy/com.geurts.gameforge.compatibility.git"
+  },
+  "documentationUrl": "https://github.com/Geurtsy/com.geurts.gameforge.compatibility/blob/codex/compatibility-core/README.md"
 }

@@ -8,4 +8,4 @@ If vendor code prevents Unity compilation, use the included Python bootstrap bef
 
 Standalone and Editor API compatibility changes and warning visibility are separate, explicitly confirmed actions. They do not run on opening the window or on package installation. No God, Odin or Quantum Console is required to compile this prerequisite core. Normal Forge packages retain their own dependencies.
 
-This repository is a local source candidate, with no remote/release/catalogue installation claim. [API](Documentation~/API.md), [validation](Documentation~/Validation.md), and [profile provenance](Documentation~/Profiles.md) describe exactly what is implemented and checked.
+The [private source repository](https://github.com/Geurtsy/com.geurts.gameforge.compatibility) has a reviewed candidate branch. No main/tag release, catalogue adoption or consumer installation is implied. [API](Documentation~/API.md), [validation](Documentation~/Validation.md), and [profile provenance](Documentation~/Profiles.md) describe exactly what is implemented and checked.
