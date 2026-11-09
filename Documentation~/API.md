@@ -1,4 +1,4 @@
-# Compatibility 0.1.0 consumer API
+# Compatibility 0.1.1 consumer API
 
 Editor assembly and namespace: `Geurts.GameForge.Compatibility.Editor`. The assembly references only native Unity/.NET APIs. It does not implement IBrick and has no God/vendor reference. Consumers add this prerequisite before God; the core can also be prepared through its standalone host tool when broken vendor sources prevent Editor compilation.
 

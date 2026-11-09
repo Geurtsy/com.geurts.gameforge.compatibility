@@ -282,13 +282,13 @@
             },
             {
               "kind": "replace",
-              "before": "â€‹",
+              "before": "\u200b",
               "after": "\\u200b",
               "expectedMatches": 1
             }
           ],
           "preparedManifestCanonicalHashes": [
-            "1f836bcc9bcc236ceaa79585ed7afc80afe10a029591f22bf58e0fa509cd6a18"
+            "a958f278d3bd2f8ad0f19dec8e6e7bdfa83f7d5a168493583660a2ce52d83f28"
           ]
         }
       ]
