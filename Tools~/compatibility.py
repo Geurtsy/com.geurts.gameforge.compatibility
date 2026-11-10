@@ -191,6 +191,8 @@ def prepare(profile_id, source_root, destination):
     if output.exists() or proof.exists():
         raise ValueError('Fresh output/proof required; existing bytes preserved')
     admission, profile = validate(profile_id, root), select(profile_id)
+    if profile.get('optionalInstalledPackageIdentity') in ('com.unity.render-pipelines.core', 'com.unity.render-pipelines.universal', 'com.unity.shadergraph'):
+        raise ValueError('Rendering packages must remain official Unity packages; private preparation is prohibited')
     before, edits = inventory(root), {}
     for relative in before:
         member(output, relative)

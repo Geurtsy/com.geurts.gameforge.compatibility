@@ -1,10 +1,21 @@
 {
   "schemaVersion": "1.0.0",
   "packageId": "com.geurts.gameforge.compatibility",
-  "packageVersion": "0.1.1",
+  "packageVersion": "0.2.0",
   "maturity": "pre_release",
   "prerequisites": [],
   "features": [
+    {
+      "id": "automatic_local_repairs",
+      "description": "Automatic startup/package-change exact local repairs, private native UPM adoption and licensed C# original retention; project pause/status/recovery",
+      "implemented": true,
+      "maturity": "pre_release",
+      "provider": "editor",
+      "operations": [],
+      "validation": [
+        "See current native automatic-repair evidence; full project/runtime acceptance remains separate."
+      ]
+    },
     {
       "id": "source_admission",
       "description": "Exact declared source/hash admission and dry-run transformation",
@@ -18,7 +29,7 @@
     },
     {
       "id": "private_source_preparation",
-      "description": "Explicit fresh private source snapshot; original/cache preserved",
+      "description": "Reviewed fresh private source snapshots with retained originals and no cache patching",
       "implemented": true,
       "maturity": "pre_release",
       "provider": "editor",
@@ -29,7 +40,7 @@
     },
     {
       "id": "native_profile_actions",
-      "description": "Explicit coherent native API profile and compiler warning visibility",
+      "description": "Automatic reviewed Standalone/Editor API profile and visible compiler warnings, retaining explicit legacy API cancellation",
       "implemented": true,
       "maturity": "pre_release",
       "provider": "editor",
@@ -74,21 +85,12 @@
   ],
   "operations": [],
   "validation": {
-    "unityVersion": "6000.6.3f1",
-    "scope": "Initial0.1.0 Editor/source-preparation release.23profiles/184records; unchanged compiled5EditorC# and corrected262qualifier; complete currentCore2/default0 and production192/default0 with shader0,Editor67frames and32490prepared members unchanged. Visual acceptance user-waived, not passed. Additional Sprite getters/per-profile native C#Prepare not run; source admission relies on recorded native canonicalization/idempotence/identity and complete production gates. No arbitrary project/player/Steam/network certification.",
+    "unityVersion": "6000.6.8f1",
+    "scope": "Automatic 0.2.0: native 48/48 checks across reviewed Editors; 26 host tests; 32 complete native Csc assemblies, default diagnostics zero, inputs unchanged; real package/QC/reload workflow and native wide/narrow UI reviewed.",
     "unverified": [
-      "Full native UI acceptance",
-      "All game dependency/compiler/shader closure",
-      "Publication/catalogue/consumer installation"
-    ],
-    "visualAcceptance": {
-      "status": "user-waived",
-      "visualWaived": true,
-      "passed": false,
-      "userInstruction": "Ignore visual checks and push. Continue live queue.",
-      "desktopControlStopped": true,
-      "compilerWaived": false,
-      "functionalFailuresWaived": false
-    }
+      "Live Dreadvault installation/adoption",
+      "Full game/player/shader/network/Steam/native-service acceptance",
+      "First installation while unrelated compiler errors prevent any new Editor domain from loading"
+    ]
   }
 }

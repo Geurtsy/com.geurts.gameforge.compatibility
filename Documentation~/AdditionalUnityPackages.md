@@ -1,5 +1,7 @@
 # Additional actual-game Unity source cohorts
 
+Current 0.2.0 policy: historical rendering-core, URP and Shader Graph private outputs listed below are evidence only. Preparation rejects these profiles. Automatic checks retain official Unity packages and report custom rendering sources for separately reviewed migration.
+
 These eleven profiles apply only to packages actually installed/selected. They add no mandatory imports, automatic updates, global defines or feature exclusions. Their exact source hashes, bounded transforms and output hashes live in the single package catalogue.
 
 | Optional package | Original | Prepared | Owning revision |

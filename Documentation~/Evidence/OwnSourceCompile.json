@@ -1,15 +1,21 @@
 {
-  "scope": "Complete five Core Editor C# sources in the final native 31-assembly default-diagnostic qualification; exact source hashes below. No God or vendor compile reference added.",
-  "exitCode": 0,
-  "diagnostics": [],
+  "packageVersion": "0.2.0",
   "sourceFiles": [
+    {
+      "path": "Editor/CompatibilityAutomaticRepair.cs",
+      "sha256": "1752aa0c162b5a2354b5dc33bd9fadae90cb7cd1f9e5fe3fac4d465148a8e025"
+    },
+    {
+      "path": "Editor/CompatibilityAutomaticSources.cs",
+      "sha256": "508118a7615705d492ad8dd146adb08c12255d91b612ddfba3ed14194dac2200"
+    },
     {
       "path": "Editor/CompatibilityContracts.cs",
       "sha256": "228dd6647118c2f4e5a2b7ddaf8b605eab54630f45e7b7d9dfda5a69de46cc8a"
     },
     {
       "path": "Editor/CompatibilityPreflight.cs",
-      "sha256": "8dbf498d4a3172272df440322e753389e5ea395ccd5f0998286b96fcff7114f8"
+      "sha256": "642687d97860589227b8964f74ac58eb2521824b2e2ea093c0e0bbd325b843c3"
     },
     {
       "path": "Editor/CompatibilityTransforms.cs",
@@ -17,13 +23,30 @@
     },
     {
       "path": "Editor/CompatibilityWindow.cs",
-      "sha256": "153a71821f96ffd31ea194b95c950246b3aa5c54a1baa3317221c2ce2be71ec2"
+      "sha256": "d629a37c1a031b756cdf8c23379a2741dad7d042c19e5cee49b01e2e7ad5988e"
     },
     {
       "path": "Editor/SteamCompatibilityTransforms.cs",
       "sha256": "9f52be679813bde16954b1cf12865a8271627ce1e7c5734b9174e5327e3e5385"
     }
   ],
-  "evidence": "UguiUnicode011.json",
-  "qualificationSha256": "beee8142d3da2c4531dc58127bb48ec2b01e1763bc173cd51037e5689d0e811d"
+  "qualifications": [
+    {
+      "unityVersion": "6000.6.3f1",
+      "assemblies": 5,
+      "diagnostics": 0,
+      "passed": true,
+      "inputsUnchanged": true,
+      "evidence": "Compiler663.json"
+    },
+    {
+      "unityVersion": "6000.6.8f1",
+      "assemblies": 27,
+      "diagnostics": 0,
+      "passed": true,
+      "inputsUnchanged": true,
+      "evidence": "Compiler668Licensed.json"
+    }
+  ],
+  "scope": "All actual Csc responses qualified with default diagnostic severity in private copies; native inputs unchanged."
 }

@@ -1,5 +1,7 @@
 # Profile scope and provenance
 
+In 0.2.0 automatic repair considers exact installed profiles only. The three historical private rendering profiles (rendering core, URP and Shader Graph) remain provenance data and are rejected by preparation; use official Unity rendering packages. Unknown versions or edited profile members remain unchanged. Automatic mode does not install missing optional packages.
+
 Normalization: strict UTF-8; strip optional BOM only for normalized SHA-256; CRLF/CR/LF become LF with no trimming. Private output preserves the input's BOM and consistent newline convention. Every transformation checks expected context count and exact output hash. Original older-Editor API branches remain where the reviewed cohort requires them.
 
 | Profile | Source cohort | Intended prepared cohort | Scope |

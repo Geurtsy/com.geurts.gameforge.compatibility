@@ -8,7 +8,7 @@ using UnityEngine.UIElements;
 
 namespace Geurts.GameForge.Compatibility.Editor
 {
-    /// <summary>Independent no-code preflight and private-source preparation before God or licensed libraries compile.</summary>
+    /// <summary>Independent automatic repair status with advanced source-preparation tools.</summary>
     public sealed class CompatibilityWindow : EditorWindow
     {
         private CompatibilityProfile[] _profiles;
@@ -18,7 +18,7 @@ namespace Geurts.GameForge.Compatibility.Editor
         private HelpBox _result;
         private HelpBox _project;
 
-        /// <summary>Opens the standalone prerequisite tool without dependency acquisition or automatic checks.</summary>
+        /// <summary>Opens the automatic repair status and optional advanced tools.</summary>
         [MenuItem("Tools/Geurts Game Forge/Compatibility")]
         public static void Open()
         {
@@ -33,31 +33,54 @@ namespace Geurts.GameForge.Compatibility.Editor
             }
         }
 
-        /// <summary>Builds a shared-theme Toolkit surface; opening reads only local profile metadata.</summary>
+        /// <summary>Builds a shared-theme Toolkit surface without performing source scans during repaint.</summary>
         public void CreateGUI()
         {
             rootVisualElement.Clear(); ApplyTheme(rootVisualElement);
             var scroll = new ScrollView(); scroll.AddToClassList("forge-scroll"); rootVisualElement.Add(scroll);
             BuildContent(scroll);
+            UpdateHelpBoxStyles();
+        }
+
+        /// <summary>Maps actual Toolkit message types to scoped semantic outlines; unchecked/informational messages stay neutral.</summary>
+        private void UpdateHelpBoxStyles()
+        {
+            foreach (var box in rootVisualElement.Query<HelpBox>().ToList())
+            {
+                box.EnableInClassList("forge-error", box.messageType == HelpBoxMessageType.Error);
+                box.EnableInClassList("forge-warning", box.messageType == HelpBoxMessageType.Warning);
+            }
         }
 
         /// <summary>Applies the actual installed shared theme, or its recorded dependency-free bootstrap snapshot.</summary>
         internal static void ApplyTheme(VisualElement root)
         {
             root.AddToClassList("geurts-forge");
+            root.AddToClassList("forge-compatibility");
             var sheet = AssetDatabase.LoadAssetAtPath<StyleSheet>("Packages/com.geurts.gameforge.god/Editor/ForgeEditorTheme.uss") ??
                 AssetDatabase.LoadAssetAtPath<StyleSheet>("Packages/com.geurts.gameforge.compatibility/Styles/CompatibilityBootstrap.uss");
             if (sheet != null) root.styleSheets.Add(sheet);
+            var statusSheet = AssetDatabase.LoadAssetAtPath<StyleSheet>("Packages/com.geurts.gameforge.compatibility/Styles/CompatibilityStatus.uss");
+            if (statusSheet != null) root.styleSheets.Add(statusSheet);
         }
 
-        /// <summary>Creates the explicit actions and local metadata views without source or project checks on opening.</summary>
+        /// <summary>Shows automatic behavior first and keeps exceptional manual preparation in collapsed advanced sections.</summary>
         private void BuildContent(VisualElement scroll)
         {
             var title = new Label("Geurts Game Forge Compatibility"); title.AddToClassList("forge-title"); scroll.Add(title);
+            var automatic = Section("Automatic compatibility repairs", true);
+            var enabled = new Toggle("Repair when Unity opens and packages change") { value = CompatibilityAutomaticRepair.Enabled };
+            enabled.RegisterValueChangedCallback(change => CompatibilityAutomaticRepair.Enabled = change.newValue); automatic.Add(enabled);
+            automatic.Add(new HelpBox("Known fixes run locally when Unity is idle. No executable or source-folder selection is needed. Unknown or modified sources are left alone with a reason. Pause stops new repairs and keeps existing fixes.", HelpBoxMessageType.Info));
+            var status = new HelpBox(CompatibilityAutomaticRepair.Status, HelpBoxMessageType.Info); automatic.Add(status);
+            var retry = new Button(CompatibilityAutomaticRepair.Retry) { text = "Retry After Resolving a Block" }; automatic.Add(retry);
+            status.schedule.Execute(() => { status.text = CompatibilityAutomaticRepair.Status; status.messageType = CompatibilityAutomaticRepair.IsBlocked ? HelpBoxMessageType.Error : HelpBoxMessageType.Info; retry.style.display = CompatibilityAutomaticRepair.IsBlocked ? DisplayStyle.Flex : DisplayStyle.None; UpdateHelpBoxStyles(); }).Every(1000);
+            retry.style.display = CompatibilityAutomaticRepair.IsBlocked ? DisplayStyle.Flex : DisplayStyle.None; scroll.Add(automatic);
             var help = Section("Help", false);
-            help.Add(new HelpBox("Validate checks exact known source hashes and previews reviewed API changes. Prepare copies into a fresh private source folder; originals, installed Assets and PackageCache are never patched. Select the prepared revision through its licensed/vendor/UPM owner flow, then run all required zero-warning checks.\n\nBefore God: this tool requires no God/Odin/QC. If broken vendor code prevents Unity from compiling, use the package's standalone host preparation tool.\n\nProject profile changes are separate explicit actions. They may affect application APIs and recompilation. No profile/source admission proves that all project dependencies compile or run.\n\nNo automatic downloads/updates, paid source distribution, warning filters or global settings changes are performed.", HelpBoxMessageType.Info)); scroll.Add(help);
-            _result = new HelpBox("Source profile: Not checked. No source scan or preparation has run.", HelpBoxMessageType.Info); scroll.Add(_result);
-            var source = Section("Source admission and private preparation", true);
+            help.Add(new HelpBox("Automatic repairs match exact reviewed versions and source hashes. Installed packages are exported and prepared privately, then selected through Unity Package Manager as local packages. PackageCache is never patched. Reviewed licensed C# fixes preserve Unity metadata and retain private originals.\n\nThe exact reviewed Editor API profile and visible compiler warnings are applied automatically. Optional absent packages are not acquired. Forge release updates remain manual. Unity rendering packages stay official; custom rendering sources need a separately reviewed migration.\n\nFirst-install limit: Unity must load this independent Editor assembly before automation can run. If existing compilation errors prevent that first load, resolve that bootstrap problem using the advanced preparation guide. The package cannot run inside an Editor domain Unity never loads.\n\nNo source admission proves full project compilation or runtime behavior. Paid source stays private. No Python or executable selection is required for normal automatic repair.", HelpBoxMessageType.Info)); scroll.Add(help);
+            _result = new HelpBox("Advanced manual source: no manual validation or preparation has run.", HelpBoxMessageType.Info);
+            var source = Section("Advanced: source admission and private preparation", false);
+            source.Add(_result);
             try { _profiles = CompatibilityPreflight.Profiles(); }
             catch (Exception error) { _profiles = Array.Empty<CompatibilityProfile>(); _result.text = "Unavailable: " + error.Message; _result.messageType = HelpBoxMessageType.Error; }
             _profile = new DropdownField("Known profile", _profiles.Select(item => item.name).ToList(), _profiles.Length == 0 ? -1 : 0); source.Add(_profile);
@@ -69,7 +92,7 @@ namespace Geurts.GameForge.Compatibility.Editor
             source.Add(new Button(ValidateSource) { text = "Validate Selected Source (Read Only)" });
             source.Add(new Button(PrepareSource) { text = "Prepare Fresh Private Source" }); scroll.Add(source);
             _source.RegisterValueChangedCallback(_ => InvalidateSource()); _profile.RegisterValueChangedCallback(_ => InvalidateSource());
-            var project = Section("Project API and compiler-warning profiles", true);
+            var project = Section("Advanced: project API and compiler-warning profiles", false);
             _project = new HelpBox("Project profile: Not checked. No settings changed.", HelpBoxMessageType.Info); project.Add(_project);
             project.Add(new Button(InspectProject) { text = "Inspect Current Project (Read Only)" });
             project.Add(new Button(() => ConfirmApply(false)) { text = "Apply Reviewed Standalone + Editor API Profile" });

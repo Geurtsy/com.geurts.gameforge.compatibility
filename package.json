@@ -1,8 +1,8 @@
 {
   "name": "com.geurts.gameforge.compatibility",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "displayName": "Geurts Game Forge Compatibility",
-  "description": "Independent Editor prerequisite preflight and explicit private-source preparation. Requires no God or licensed vendor assemblies; supplies no paid source or warning suppression.",
+  "description": "Independent automatic local compatibility repairs on Editor startup and package changes, exact source admission and private preparation. No God or licensed assembly dependency.",
   "unity": "6000.6",
   "unityRelease": "3f1",
   "dependencies": {

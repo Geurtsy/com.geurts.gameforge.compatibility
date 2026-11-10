@@ -1,5 +1,17 @@
 # Private source preparation
 
+## Normal automatic flow in 0.2.0
+
+Compatibility checks installed dependencies when Unity opens and packages change. Leave automatic repairs enabled; no executable selection, Python invocation, folder browsing or Apply button is needed. It runs only in idle Edit Mode on the exact reviewed Editor cohort. The Compatibility window shows status, pause and exceptional Retry.
+
+Exact known package sources are exported and prepared privately, preserving notices and unmodified members. Native UPM selects a relative local package below `Packages/GeurtsCompatibility/`, so repaired dependencies travel with the project. Private originals and preparation proofs stay under local application-data `GeurtsCompatibility`. Cache files are never patched. Exact known licensed Quantum Console C# fixes are applied to its discovered Assets root, retaining private originals and existing metadata. Unknown hashes, duplicate licensed roots, source races and unsatisfied native targets fail visibly. Automatic behavior neither acquires absent packages nor updates Forge releases. Rendering core, URP and Shader Graph remain official Unity packages; automatic/private rendering preparation is prohibited.
+
+The service records attempts and pending package adoption before dispatch, resumes by verifying actual registered source after reload, and avoids automatic retry loops after interruptions. Resolve the reported cause before using Retry. Pausing stops new adoption; an already dispatched UPM operation may finish. Original/private output retention supports review and manual restoration without deleting user work.
+
+## Exceptional first-install and advanced manual flow
+
+If existing compilation errors prevent Unity from ever loading this newly installed Editor assembly, automation cannot execute yet. Use the standalone bootstrap below, or resolve that initial compilation block. The following manual workflow is an advanced exception; its steps do not describe the normal automatic behavior.
+
 1. Obtain the dependency through its authorized licensed/vendor owner. For QC, keep your licensed source private. Export a separate source tree outside the Unity project's Assets, Library and PackageCache folders. This package never distributes or uploads paid source.
 2. In Unity choose that export and run Validate. If Unity cannot compile, run the bootstrap instead:
 
@@ -10,7 +22,7 @@ python '<CompatibilityPackage>/Tools~/compatibility.py' prepare --profile qc_2_6
 ```
 
 3. Prepare requires a brand-new destination outside the source/core repository and installed/cache scopes. It preserves source BOM/newlines, unmodified members and original bytes; only exact admitted files change. Existing files, links, unfamiliar hashes, mixed newline styles, traversal and overlong paths are rejected. A late source race/write failure can leave a partial private output: originals remain intact. Inspect it and retry to a different fresh path; no automatic cleanup deletes it.
-4. Retain the neighboring `<destination>.GeurtsCompatibilityPreparation.json` inventory proof. This is a prepared source snapshot, not an automatically created Git commit. Keep license/copyright notices. Use the dependency owner's explicit import/UPM source selection and immutable source workflow to adopt it. This package does not edit Assets, PackageCache, game manifests or global settings on your behalf.
+4. Retain the neighboring `<destination>.GeurtsCompatibilityPreparation.json` inventory proof. This is a prepared source snapshot, not an automatically created Git commit. Keep license/copyright notices. In this advanced manual flow, use the dependency owner's explicit import/UPM source selection and immutable source workflow to adopt it. Manual Prepare does not edit installed sources or adopt its output. Automatic mode has only the narrow adoption authority described above.
 5. In the native Editor inspect and explicitly confirm the coherent Standalone/Editor reference profile and visible warnings if needed. The Python tool never changes Unity settings.
 6. Run complete unsuppressed compiler/shader qualification and required behavior tests. A green source admission report alone is insufficient. The reviewed private maintained FishNet owner is documented in [PrivateFishNetOwner](PrivateFishNetOwner.md); no automatic Core FishNet preparation profile is supplied. Other unknown dependencies remain outside declared profiles.
 

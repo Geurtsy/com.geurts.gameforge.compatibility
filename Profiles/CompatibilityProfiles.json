@@ -1,6 +1,6 @@
 {
   "formatVersion": 1,
-  "packageVersion": "0.1.0",
+  "packageVersion": "0.2.0",
   "normalization": "Strict UTF-8; optional BOM stripped only for normalized hashes; CRLF/LF/CR to LF, no trimming; retain source BOM and consistent newline convention in private outputs.",
   "profiles": [
     {

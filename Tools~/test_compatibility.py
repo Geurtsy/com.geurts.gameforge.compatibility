@@ -10,6 +10,13 @@ core=importlib.util.module_from_spec(spec);spec.loader.exec_module(core)
 
 
 class PreparationSafetyTests(unittest.TestCase):
+    def test_private_rendering_preparation_is_prohibited(self):
+        for identity in ('com.unity.render-pipelines.core', 'com.unity.render-pipelines.universal', 'com.unity.shadergraph'):
+            self.profile['optionalInstalledPackageIdentity']=identity
+            with self.assertRaisesRegex(ValueError,'official Unity packages'):
+                core.prepare('authored_test',self.source,self.root/'output')
+            self.assertFalse((self.root/'output').exists())
+
     def setUp(self):
         self.temp=tempfile.TemporaryDirectory(prefix='ggfc-')
         self.root=Path(self.temp.name); self.source=self.root/'source';self.source.mkdir()
