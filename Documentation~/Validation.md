@@ -1,5 +1,13 @@
 # Validation status
 
+## Automatic repair 0.2.0
+
+Current source-bound evidence is listed in Validation.json. Native filesystem tests cover exact preparation, unknown source refusal, BOM/newline/binary preservation, retained originals and metadata, concurrent edits, modified prepared copies, project containment, unsafe paths, retry identity and protected rendering packages. The native lifecycle probe exercises real imports, package events, local UPM adoption, pause/resume, repeated baselines and domain reloads. Full actual compiler response qualification is separate from these behavior checks.
+
+The first-install negative control confirmed that neither newly installed source nor a precompiled Editor assembly initializes when unrelated compilation errors prevent the first domain load. Automatic repair requires its independent assembly to load first; the normal flow requires no Python or executable selection. Historical receipts and appearance waivers below remain bound to their original sources/releases and are not current automatic-feature acceptance.
+
+## Historical evidence
+
 ## Current 0.1.1 correction
 
 The uGUI manifest preparation token now matches the actual reviewed Unicode input. Native canonical admission uses the existing C# ASCII-escaped representation. Input/output source hashes remain unchanged. The actual SDK export prepares successfully with original files preserved. Fresh native prerequisite admission and compiler evidence are required for this update; older receipts below retain their original scope.

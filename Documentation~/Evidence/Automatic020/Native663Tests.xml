@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="24" result="Passed" total="24" passed="24" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-11-10 13:38:45Z" end-time="2026-11-10 13:38:50Z" duration="5.1563614">
+  <test-suite type="TestSuite" id="1000" name="gfa-v" fullname="gfa-v" runstate="Runnable" testcasecount="24" result="Passed" start-time="2026-11-10 13:38:45Z" end-time="2026-11-10 13:38:50Z" duration="5.156361" total="24" passed="24" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1028" name="Geurts.GameForge.Compatibility.Editor.Tests.dll" fullname="C:/gfa-v/Library/ScriptAssemblies/Geurts.GameForge.Compatibility.Editor.Tests.dll" runstate="Runnable" testcasecount="24" result="Passed" start-time="2026-11-10 13:38:45Z" end-time="2026-11-10 13:38:50Z" duration="5.144068" total="24" passed="24" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="74924" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1029" name="Geurts" fullname="Geurts" runstate="Runnable" testcasecount="24" result="Passed" start-time="2026-11-10 13:38:45Z" end-time="2026-11-10 13:38:50Z" duration="5.143264" total="24" passed="24" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1030" name="GameForge" fullname="Geurts.GameForge" runstate="Runnable" testcasecount="24" result="Passed" start-time="2026-11-10 13:38:45Z" end-time="2026-11-10 13:38:50Z" duration="5.142908" total="24" passed="24" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1031" name="Compatibility" fullname="Geurts.GameForge.Compatibility" runstate="Runnable" testcasecount="24" result="Passed" start-time="2026-11-10 13:38:45Z" end-time="2026-11-10 13:38:50Z" duration="5.142552" total="24" passed="24" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestSuite" id="1032" name="Editor" fullname="Geurts.GameForge.Compatibility.Editor" runstate="Runnable" testcasecount="24" result="Passed" start-time="2026-11-10 13:38:45Z" end-time="2026-11-10 13:38:50Z" duration="5.142165" total="24" passed="24" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="TestSuite" id="1033" name="Tests" fullname="Geurts.GameForge.Compatibility.Editor.Tests" runstate="Runnable" testcasecount="24" result="Passed" start-time="2026-11-10 13:38:45Z" end-time="2026-11-10 13:38:50Z" duration="5.141665" total="24" passed="24" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-suite type="TestFixture" id="1001" name="AutomaticSourceTests" fullname="Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests" classname="Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests" runstate="Runnable" testcasecount="24" result="Passed" start-time="2026-11-10 13:38:45Z" end-time="2026-11-10 13:38:50Z" duration="5.140246" total="24" passed="24" failed="0" inconclusive="0" skipped="0" asserts="0">
+                  <properties />
+                  <test-case id="1011" name="AddedUnreviewedPreparedMemberBlocksAdoption" fullname="Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests.AddedUnreviewedPreparedMemberBlocksAdoption" methodname="AddedUnreviewedPreparedMemberBlocksAdoption" classname="Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests" runstate="Runnable" seed="929466668" result="Passed" start-time="2026-11-10 13:38:45Z" end-time="2026-11-10 13:38:45Z" duration="0.243222" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1004" name="AlreadyCompatibleCreatesNoWorkspace" fullname="Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests.AlreadyCompatibleCreatesNoWorkspace" methodname="AlreadyCompatibleCreatesNoWorkspace" classname="Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests" runstate="Runnable" seed="493617042" result="Passed" start-time="2026-11-10 13:38:45Z" end-time="2026-11-10 13:38:45Z" duration="0.024811" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1017" name="AttemptKeyChangesWithSourceBytes" fullname="Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests.AttemptKeyChangesWithSourceBytes" methodname="AttemptKeyChangesWithSourceBytes" classname="Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests" runstate="Runnable" seed="2133754958" result="Passed" start-time="2026-11-10 13:38:45Z" end-time="2026-11-10 13:38:46Z" duration="0.013102" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1026" name="BriefStateReaderAllowsBoundedPreferenceWrite" fullname="Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests.BriefStateReaderAllowsBoundedPreferenceWrite" methodname="BriefStateReaderAllowsBoundedPreferenceWrite" classname="Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests" runstate="Runnable" seed="806639181" result="Passed" start-time="2026-11-10 13:38:46Z" end-time="2026-11-10 13:38:46Z" duration="0.059355" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1009" name="ConcurrentSourceChangeBlocksAdoption" fullname="Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests.ConcurrentSourceChangeBlocksAdoption" methodname="ConcurrentSourceChangeBlocksAdoption" classname="Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests" runstate="Runnable" seed="1108350530" result="Passed" start-time="2026-11-10 13:38:46Z" end-time="2026-11-10 13:38:46Z" duration="0.179147" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1005" name="InterruptedReadOnlyCheckRecoversCompatibleSource" fullname="Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests.InterruptedReadOnlyCheckRecoversCompatibleSource" methodname="InterruptedReadOnlyCheckRecoversCompatibleSource" classname="Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests" runstate="Runnable" seed="1467518568" result="Passed" start-time="2026-11-10 13:38:46Z" end-time="2026-11-10 13:38:46Z" duration="0.021466" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1006" name="InterruptedWriteAttemptStillNeedingRepairDoesNotAutomaticallyWrite" fullname="Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests.InterruptedWriteAttemptStillNeedingRepairDoesNotAutomaticallyWrite" methodname="InterruptedWriteAttemptStillNeedingRepairDoesNotAutomaticallyWrite" classname="Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests" runstate="Runnable" seed="1089318108" result="Passed" start-time="2026-11-10 13:38:46Z" end-time="2026-11-10 13:38:46Z" duration="0.032885" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1008" name="LicensedAdoptionRetainsMetadataAndOriginals" fullname="Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests.LicensedAdoptionRetainsMetadataAndOriginals" methodname="LicensedAdoptionRetainsMetadataAndOriginals" classname="Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests" runstate="Runnable" seed="233231298" result="Passed" start-time="2026-11-10 13:38:46Z" end-time="2026-11-10 13:38:46Z" duration="0.212685" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1010" name="ModifiedPreparedCopyBlocksAdoption" fullname="Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests.ModifiedPreparedCopyBlocksAdoption" methodname="ModifiedPreparedCopyBlocksAdoption" classname="Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests" runstate="Runnable" seed="1056435504" result="Passed" start-time="2026-11-10 13:38:46Z" end-time="2026-11-10 13:38:46Z" duration="0.189106" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1007" name="PreparationPreservesBomAndNewlines" fullname="Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests.PreparationPreservesBomAndNewlines" methodname="PreparationPreservesBomAndNewlines" classname="Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests" runstate="Runnable" seed="2099295565" result="Passed" start-time="2026-11-10 13:38:46Z" end-time="2026-11-10 13:38:46Z" duration="0.180726" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1002" name="PreparationPreservesInstalledSourcesAndUnrelatedBinary" fullname="Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests.PreparationPreservesInstalledSourcesAndUnrelatedBinary" methodname="PreparationPreservesInstalledSourcesAndUnrelatedBinary" classname="Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests" runstate="Runnable" seed="273064830" result="Passed" start-time="2026-11-10 13:38:46Z" end-time="2026-11-10 13:38:47Z" duration="0.173895" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-suite type="ParameterizedMethod" id="1021" name="RenderingPackagesRemainProtected" fullname="Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests.RenderingPackagesRemainProtected" classname="Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-11-10 13:38:47Z" end-time="2026-11-10 13:38:47Z" duration="0.053142" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+                    <properties />
+                    <test-case id="1018" name="RenderingPackagesRemainProtected(&quot;unity_render_pipelines_core_17_6_0_unity66&quot;)" fullname="Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests.RenderingPackagesRemainProtected(&quot;unity_render_pipelines_core_17_6_0_unity66&quot;)" methodname="RenderingPackagesRemainProtected" classname="Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests" runstate="Runnable" seed="335153337" result="Passed" start-time="2026-11-10 13:38:47Z" end-time="2026-11-10 13:38:47Z" duration="0.015575" asserts="0">
+                      <properties>
+                        <property name="retryIteration" value="0" />
+                        <property name="repeatIteration" value="0" />
+                      </properties>
+                    </test-case>
+                    <test-case id="1019" name="RenderingPackagesRemainProtected(&quot;unity_render_pipelines_universal_17_6_0_unity66&quot;)" fullname="Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests.RenderingPackagesRemainProtected(&quot;unity_render_pipelines_universal_17_6_0_unity66&quot;)" methodname="RenderingPackagesRemainProtected" classname="Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests" runstate="Runnable" seed="431178149" result="Passed" start-time="2026-11-10 13:38:47Z" end-time="2026-11-10 13:38:47Z" duration="0.017745" asserts="0">
+                      <properties>
+                        <property name="retryIteration" value="0" />
+                        <property name="repeatIteration" value="0" />
+                      </properties>
+                    </test-case>
+                    <test-case id="1020" name="RenderingPackagesRemainProtected(&quot;unity_shadergraph_17_6_0_unity66&quot;)" fullname="Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests.RenderingPackagesRemainProtected(&quot;unity_shadergraph_17_6_0_unity66&quot;)" methodname="RenderingPackagesRemainProtected" classname="Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests" runstate="Runnable" seed="1080397322" result="Passed" start-time="2026-11-10 13:38:47Z" end-time="2026-11-10 13:38:47Z" duration="0.015835" asserts="0">
+                      <properties>
+                        <property name="retryIteration" value="0" />
+                        <property name="repeatIteration" value="0" />
+                      </properties>
+                    </test-case>
+                  </test-suite>
+                  <test-case id="1022" name="ReviewedManifestFormattingVariantPreparesWithoutDroppingFields" fullname="Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests.ReviewedManifestFormattingVariantPreparesWithoutDroppingFields" methodname="ReviewedManifestFormattingVariantPreparesWithoutDroppingFields" classname="Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests" runstate="Runnable" seed="2072271340" result="Passed" start-time="2026-11-10 13:38:47Z" end-time="2026-11-10 13:38:47Z" duration="0.201021" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1024" name="UnauthenticatedCacheMetadataIsRefused" fullname="Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests.UnauthenticatedCacheMetadataIsRefused" methodname="UnauthenticatedCacheMetadataIsRefused" classname="Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests" runstate="Runnable" seed="366037673" result="Passed" start-time="2026-11-10 13:38:47Z" end-time="2026-11-10 13:38:47Z" duration="0.014830" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1003" name="UnknownHashCreatesNoPreparedCopyAndPreservesUserEdit" fullname="Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests.UnknownHashCreatesNoPreparedCopyAndPreservesUserEdit" methodname="UnknownHashCreatesNoPreparedCopyAndPreservesUserEdit" classname="Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests" runstate="Runnable" seed="911059536" result="Passed" start-time="2026-11-10 13:38:47Z" end-time="2026-11-10 13:38:47Z" duration="0.014220" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1023" name="UnknownManifestPropertyIsPreservedAndRefused" fullname="Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests.UnknownManifestPropertyIsPreservedAndRefused" methodname="UnknownManifestPropertyIsPreservedAndRefused" classname="Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests" runstate="Runnable" seed="1670656483" result="Passed" start-time="2026-11-10 13:38:47Z" end-time="2026-11-10 13:38:47Z" duration="0.014760" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1025" name="UnknownManualProfileReturnsReport" fullname="Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests.UnknownManualProfileReturnsReport" methodname="UnknownManualProfileReturnsReport" classname="Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests" runstate="Runnable" seed="1103334114" result="Passed" start-time="2026-11-10 13:38:47Z" end-time="2026-11-10 13:38:47Z" duration="0.010457" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-suite type="ParameterizedMethod" id="1016" name="UnsafeProfileMemberIsRejected" fullname="Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests.UnsafeProfileMemberIsRejected" classname="Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-11-10 13:38:47Z" end-time="2026-11-10 13:38:49Z" duration="2.227062" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+                    <properties />
+                    <test-case id="1013" name="UnsafeProfileMemberIsRejected(&quot;../Reviewed.cs&quot;)" fullname="Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests.UnsafeProfileMemberIsRejected(&quot;../Reviewed.cs&quot;)" methodname="UnsafeProfileMemberIsRejected" classname="Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests" runstate="Runnable" seed="1223674995" result="Passed" start-time="2026-11-10 13:38:49Z" end-time="2026-11-10 13:38:49Z" duration="0.011378" asserts="0">
+                      <properties>
+                        <property name="retryIteration" value="0" />
+                        <property name="repeatIteration" value="0" />
+                      </properties>
+                    </test-case>
+                    <test-case id="1014" name="UnsafeProfileMemberIsRejected(&quot;C:/Reviewed.cs&quot;)" fullname="Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests.UnsafeProfileMemberIsRejected(&quot;C:/Reviewed.cs&quot;)" methodname="UnsafeProfileMemberIsRejected" classname="Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests" runstate="Runnable" seed="1446535675" result="Passed" start-time="2026-11-10 13:38:49Z" end-time="2026-11-10 13:38:49Z" duration="0.010807" asserts="0">
+                      <properties>
+                        <property name="retryIteration" value="0" />
+                        <property name="repeatIteration" value="0" />
+                      </properties>
+                    </test-case>
+                    <test-case id="1015" name="UnsafeProfileMemberIsRejected(&quot;CON.cs&quot;)" fullname="Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests.UnsafeProfileMemberIsRejected(&quot;CON.cs&quot;)" methodname="UnsafeProfileMemberIsRejected" classname="Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests" runstate="Runnable" seed="1939907234" result="Passed" start-time="2026-11-10 13:38:49Z" end-time="2026-11-10 13:38:49Z" duration="0.011112" asserts="0">
+                      <properties>
+                        <property name="retryIteration" value="0" />
+                        <property name="repeatIteration" value="0" />
+                      </properties>
+                    </test-case>
+                  </test-suite>
+                  <test-case id="1027" name="WindowToggleUpdatesAutomaticPreference" fullname="Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests.WindowToggleUpdatesAutomaticPreference" methodname="WindowToggleUpdatesAutomaticPreference" classname="Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests" runstate="Runnable" seed="1271352989" result="Passed" start-time="2026-11-10 13:38:49Z" end-time="2026-11-10 13:38:50Z" duration="1.054082" asserts="0">
+                    <properties>
+                      <property name="_JOINTYPE" value="UnityCombinatorial" />
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                  </test-case>
+                  <test-case id="1012" name="WrongProjectAssetsRootBlocksAdoption" fullname="Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests.WrongProjectAssetsRootBlocksAdoption" methodname="WrongProjectAssetsRootBlocksAdoption" classname="Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests" runstate="Runnable" seed="2081191646" result="Passed" start-time="2026-11-10 13:38:50Z" end-time="2026-11-10 13:38:50Z" duration="0.190007" asserts="0">
+                    <properties>
+                      <property name="retryIteration" value="0" />
+                      <property name="repeatIteration" value="0" />
+                    </properties>
+                    <output><![CDATA[Saving results to: C:/gfauto-e/native-tests-663-complete.xml
+]]></output>
+                  </test-case>
+                </test-suite>
+              </test-suite>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

@@ -1,0 +1,54 @@
+{
+  "packageVersion": "0.2.0",
+  "runtimeFingerprint": "80-88-A1-7D-AD-53-A5-D9-B5-5F-40-76-6D-F8-F5-A6-78-56-59-48-69-D2-92-5A-8C-92-64-77-D3-47-50-B4",
+  "nativeTests": [
+    {
+      "unityVersion": "6000.6.3f1",
+      "tests": 24,
+      "passed": true,
+      "evidence": "Native663Tests.xml"
+    },
+    {
+      "unityVersion": "6000.6.8f1",
+      "tests": 24,
+      "passed": true,
+      "evidence": "Native668LicensedTests.xml"
+    }
+  ],
+  "hostTests": 26,
+  "qualifications": [
+    {
+      "unityVersion": "6000.6.3f1",
+      "assemblies": 5,
+      "diagnostics": 0,
+      "passed": true,
+      "inputsUnchanged": true,
+      "evidence": "Compiler663.json"
+    },
+    {
+      "unityVersion": "6000.6.8f1",
+      "assemblies": 27,
+      "diagnostics": 0,
+      "passed": true,
+      "inputsUnchanged": true,
+      "evidence": "Compiler668Licensed.json"
+    }
+  ],
+  "nativeWorkflow": {
+    "passed": true,
+    "detail": "QC import, private UPM adoption, original cache/metadata preservation, pause, resume, baseline reintroduction and reload idempotence passed.",
+    "status": "com.unity.inputsystem: reviewed prepared Git source retained.\ncom.unity.test-framework: reviewed prepared Git source retained.\ncom.unity.ugui: reviewed source already compatible.\nQuantum Console: reviewed source already compatible.\nFull project compilation and runtime behavior: not checked by automatic repair.",
+    "unityVersion": "6000.6.8f1",
+    "runtimeFingerprint": "80-88-A1-7D-AD-53-A5-D9-B5-5F-40-76-6D-F8-F5-A6-78-56-59-48-69-D2-92-5A-8C-92-64-77-D3-47-50-B4",
+    "workerObservations": 4
+  },
+  "workerObservations": 4,
+  "scope": "Independent core on minimum Editor and licensed dependency fixture on the current consumer Editor; exact automatic QC/UPM import, pause/resume, reintroduction and reload workflow. This is not live consumer or game/player/native-service certification.",
+  "ui": {
+    "wide": "960x640 native logical content",
+    "narrow": "440x680 native logical content",
+    "informationalStatus": "neutral",
+    "advancedTools": "collapsed",
+    "physicalClicks": "Not claimed; panel-attached native value-change test verifies the real toggle callback."
+  }
+}

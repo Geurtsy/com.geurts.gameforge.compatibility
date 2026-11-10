@@ -1,0 +1,17 @@
+{
+  "packageVersion": "0.1.1",
+  "unityVersion": "6000.6.3f1",
+  "publicationReady": true,
+  "scope": "Scoped uGUI preparation/admission metadata correction; existing C# changes only the reported version. Actual native prerequisite admission passed and all 31 actual Csc assemblies qualified with default diagnostics and no warnings/errors.",
+  "evidence": [
+    {
+      "path": "Documentation~/Evidence/UguiUnicode011.json",
+      "sha256": "224132cda0883f79f3b7ced62f8b5868522b5a5ded4d7bc01d8bf3542d14361b"
+    }
+  ],
+  "historicalEvidence": "Documentation~/Evidence/Validation010.json",
+  "unverified": [
+    "Rendered appearance and physical desktop interaction not run; no layout/styling changes in this correction.",
+    "No live consumer installation, player or native-service acceptance."
+  ]
+}

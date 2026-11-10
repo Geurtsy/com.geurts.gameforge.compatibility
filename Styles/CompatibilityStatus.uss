@@ -1,0 +1,6 @@
+/* Informational/unchecked states remain neutral; errors and warnings use the shared theme's semantic outlines. */
+.geurts-forge.forge-compatibility .unity-help-box {
+    border-left-color: #2B433F;
+}
+.geurts-forge.forge-compatibility .unity-help-box.forge-error { border-left-color: #FF6B6B; }
+.geurts-forge.forge-compatibility .unity-help-box.forge-warning { border-left-color: #FFE66D; }

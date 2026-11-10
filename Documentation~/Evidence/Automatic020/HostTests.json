@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "tests": 26,
+  "suites": [
+    {
+      "suite": "test_compatibility.py",
+      "passed": true,
+      "tests": 12
+    },
+    {
+      "suite": "test_qualify_compilers.py",
+      "passed": true,
+      "tests": 8
+    },
+    {
+      "suite": "test_steam_transforms.py",
+      "passed": true,
+      "tests": 6
+    }
+  ]
+}

@@ -14,10 +14,10 @@ using PackageInfo = UnityEditor.PackageManager.PackageInfo;
 namespace Geurts.GameForge.Compatibility.Editor
 {
     /// <summary>God-independent source admission and private preparation, with separately explicit native project-profile changes.</summary>
-    public static class CompatibilityPreflight
+    public static partial class CompatibilityPreflight
     {
         public const string PackageIdentity = "com.geurts.gameforge.compatibility";
-        public const string PackageVersion = "0.1.1";
+        public const string PackageVersion = "0.2.0";
         private static readonly UTF8Encoding StrictEncoding = new UTF8Encoding(false, true);
 
         /// <summary>Reads the package-owned compatibility catalogue without source/project changes.</summary>
@@ -61,6 +61,13 @@ namespace Geurts.GameForge.Compatibility.Editor
                 {
                     var package = packages.FirstOrDefault(item => item.name == group.Key);
                     if (package == null) continue;
+                    if (IsProtectedRenderingPackage(package.name))
+                    {
+                        bool official = IsOfficialRenderingPackage(package);
+                        admitted &= official;
+                        findings.Add(package.name + (official ? ": official Unity rendering source retained; compilation Not checked." : ": unsupported rendering source. Select an official Unity package through a reviewed migration; automatic replacement is prohibited."));
+                        continue;
+                    }
                     var candidates = group.Where(item => package.version == item.sourceVersion || package.version == item.outputVersion).ToArray();
                     if (candidates.Length != 1) { admitted = false; findings.Add("Installed optional source has no unique reviewed version profile: " + package.name + " " + package.version + ". No source is changed."); continue; }
                     var profile = candidates[0];
@@ -99,7 +106,7 @@ namespace Geurts.GameForge.Compatibility.Editor
         }
 
         /// <summary>Reuses one operation's resolved profile snapshot without repeatedly parsing the full catalogue on the Editor thread.</summary>
-        private static CompatibilityValidationReport ValidateSource(CompatibilityProfile profile, string sourceRoot)
+        private static CompatibilityValidationReport ValidateSource(CompatibilityProfile profile, string sourceRoot, bool nativeManifest = true, AutomaticManifestSnapshot manifestSnapshot = null)
         {
             var report = new CompatibilityValidationReport { ProfileId = profile.identifier };
             try
@@ -113,7 +120,12 @@ namespace Geurts.GameForge.Compatibility.Editor
                     if (!paths.Add(file.path)) throw new InvalidDataException("Duplicate profile file: " + file.path);
                     string path = SourcePath(root, file.path); byte[] original = File.ReadAllBytes(path);
                     string text = Decode(original, out _, out _); string hash = Hash(StrictEncoding.GetBytes(text));
-                    if (file.path == "package.json" && AdmitInstalledManifest(profile, file, root, text)) continue;
+                    if (file.path == "package.json")
+                    {
+                        if (manifestSnapshot != null && Hash(original) == manifestSnapshot.RawHash) text = manifestSnapshot.AuthoredText;
+                        if (AdmitPreparedManifest(file, text) || nativeManifest && AdmitInstalledManifest(profile, file, root, text)) continue;
+                        if (TryPrepareManifest(file, text, out _)) { complete = false; continue; }
+                    }
                     string expected = ExpectedOutputHash(file, hash);
                     if (hash == expected) continue;
                     complete = false;
@@ -131,18 +143,25 @@ namespace Geurts.GameForge.Compatibility.Editor
         /// <summary>Copies into a fresh private source root, transforms only admitted files and records complete before/after byte hashes.</summary>
         public static CompatibilityPreparationResult Prepare(string profileId, string sourceRoot, string freshPrivateDestination)
         {
+            try { return PrepareProfile(Select(profileId), sourceRoot, freshPrivateDestination, PackageInfo.FindForAssembly(typeof(CompatibilityPreflight).Assembly).resolvedPath); }
+            catch (Exception error) { return new CompatibilityPreparationResult { Findings = new[] { error.GetType().Name + ": " + error.Message } }; }
+        }
+
+        /// <summary>Prepares a captured profile using filesystem operations only, allowing automatic preparation off the Editor thread.</summary>
+        private static CompatibilityPreparationResult PrepareProfile(CompatibilityProfile profile, string sourceRoot, string freshPrivateDestination, string ownPackage, AutomaticManifestSnapshot manifestSnapshot = null)
+        {
             var result = new CompatibilityPreparationResult();
             try
             {
-                var profile = Select(profileId); result.RequiredNativeTarget = profile.requiredNativeTarget; result.NativeRequirementsChecked = false; string root = CheckedPath(sourceRoot); string destination = CheckedPath(freshPrivateDestination); result.OutputRoot = destination;
+                result.RequiredNativeTarget = profile.requiredNativeTarget; result.NativeRequirementsChecked = false; string root = CheckedPath(sourceRoot); string destination = CheckedPath(freshPrivateDestination); result.OutputRoot = destination;
                 RejectInstalled(root); RejectInstalled(destination);
-                string ownPackage = PackageInfo.FindForAssembly(typeof(CompatibilityPreflight).Assembly).resolvedPath;
+                if (!profile.privateLicensedSource && IsProtectedRenderingPackage(PackageIdentityFromProfile(profile))) throw new InvalidOperationException("Rendering packages must remain official Unity packages. Private rendering preparation is prohibited.");
                 if (destination.Equals(ownPackage, StringComparison.OrdinalIgnoreCase) || destination.StartsWith(ownPackage.TrimEnd(Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase)) throw new InvalidOperationException("Prepared vendor source must remain outside the Compatibility package/repository.");
                 if (destination.Equals(root, StringComparison.OrdinalIgnoreCase) || destination.StartsWith(root.TrimEnd(Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase)) throw new InvalidDataException("Output must be a separate fresh private source root, never inside the source.");
                 if (Directory.Exists(destination) || File.Exists(destination)) throw new IOException("Fresh destination required; existing bytes were preserved: " + destination);
                 string manifestPath = CheckedPath(destination + ".GeurtsCompatibilityPreparation.json");
                 if (File.Exists(manifestPath) || Directory.Exists(manifestPath)) throw new IOException("Existing preparation proof was preserved: " + manifestPath);
-                var admission = ValidateSource(profile, root);
+                var admission = ValidateSource(profile, root, false, manifestSnapshot);
                 if (!admission.Admitted) throw new InvalidDataException(string.Join("\n", admission.Findings));
                 var inventory = Inventory(root); var transformed = new Dictionary<string, byte[]>(StringComparer.OrdinalIgnoreCase);
                 foreach (var member in inventory) SourcePath(destination, member.path);
@@ -150,6 +169,17 @@ namespace Geurts.GameForge.Compatibility.Editor
                 {
                     byte[] original = File.ReadAllBytes(SourcePath(root, file.path));
                     string text = Decode(original, out bool bom, out string newline);
+                    if (file.path == "package.json" && AdmitPreparedManifest(file, text)) { transformed[file.path] = original; continue; }
+                    if (file.path == "package.json")
+                    {
+                        if (manifestSnapshot != null && Hash(original) == manifestSnapshot.RawHash) text = manifestSnapshot.AuthoredText;
+                        if (TryPrepareManifest(file, text, out string manifestOutput))
+                        {
+                            byte[] manifestBytes = StrictEncoding.GetBytes(manifestOutput.Replace("\n", newline));
+                            transformed[file.path] = bom ? new byte[] { 239, 187, 191 }.Concat(manifestBytes).ToArray() : manifestBytes;
+                            continue;
+                        }
+                    }
                     string digest = Hash(StrictEncoding.GetBytes(text)), expected = ExpectedOutputHash(file, digest);
                     if (digest == expected) { transformed[file.path] = original; continue; }
                     string output = Transform(text, file);
@@ -173,11 +203,11 @@ namespace Geurts.GameForge.Compatibility.Editor
                     if (!transformed.ContainsKey(member.path) && member.outputRawHash != member.inputRawHash) throw new IOException("Copy verification failed: " + member.path);
                 }
                 if (InventoryFingerprint(Inventory(root)) != admission.SourceFingerprint) throw new IOException("Source membership/bytes changed during preparation; inspect the partial private output.");
-                var manifest = new CompatibilityPreparationManifest { profileId = profileId, sourceRoot = root, outputRoot = destination,
+                var manifest = new CompatibilityPreparationManifest { profileId = profile.identifier, sourceRoot = root, outputRoot = destination,
                     sourceFingerprint = admission.SourceFingerprint, preparedUtc = DateTime.UtcNow.ToString("O"), privateLicensedSource = profile.privateLicensedSource, nativeRequirementsChecked = false, requiredNativeTarget = profile.requiredNativeTarget ?? "", files = inventory.ToArray() };
                 byte[] proof = StrictEncoding.GetBytes(JsonUtility.ToJson(manifest, true));
                 using (var stream = new FileStream(manifestPath, FileMode.CreateNew, FileAccess.Write, FileShare.None)) stream.Write(proof, 0, proof.Length);
-                var verified = ValidateSource(profile, destination);
+                var verified = ValidateSource(profile, destination, false);
                 if (!verified.Admitted || !verified.AlreadyCompatible) throw new InvalidDataException("Prepared output admission failed: " + string.Join("\n", verified.Findings));
                 result.Succeeded = true; result.ManifestPath = manifestPath;
                 result.Findings = new[] { "Prepared private source only. Original and installed/cache files were not changed.", "Required native target: " + (string.IsNullOrEmpty(profile.requiredNativeTarget) ? "none declared by this profile" : profile.requiredNativeTarget) + "; native requirements were NOT checked by source preparation.", "Import/select this source through its explicit licensed/vendor/UPM owner flow, then run full zero-warning compilation and required checks.", profile.notice };
@@ -228,12 +258,12 @@ namespace Geurts.GameForge.Compatibility.Editor
         {
             string current = PlayerSettings.GetApiCompatibilityLevel(NamedBuildTarget.Standalone).ToString();
             string editor = PlayerSettings.GetEditorAssembliesCompatibilityLevel().ToString();
-            bool supported = Application.unityVersion == "6000.6.3f1";
+            bool supported = Application.unityVersion == "6000.6.3f1" || Application.unityVersion == "6000.6.8f1";
             return new CompatibilityProjectReport { SupportedEditor = supported, CurrentProfile = current, RequiredProfile = ApiCompatibilityLevel.NET_Unity_4_8.ToString(),
                 CurrentEditorProfile = editor, RequiredEditorProfile = EditorAssembliesCompatibilityLevel.NET_Unity_4_8.ToString(),
                 RequiresChange = PlayerSettings.GetApiCompatibilityLevel(NamedBuildTarget.Standalone) != ApiCompatibilityLevel.NET_Unity_4_8 || PlayerSettings.GetEditorAssembliesCompatibilityLevel() != EditorAssembliesCompatibilityLevel.NET_Unity_4_8,
                 SuppressCommonWarnings = PlayerSettings.suppressCommonWarnings,
-                Reason = supported ? "Exact Unity 6000.6.3f1 reference-profile candidate. Both standalone and Editor references must be coherent; source admission is not compilation proof. Verify actual compiler responses and full dependency diagnostics after explicit changes."
+                Reason = supported ? "Reviewed Unity 6000.6.3f1/6000.6.8f1 reference profile. Both standalone and Editor references must be coherent; source admission is not compilation proof. Verify actual compiler responses and full dependency diagnostics after changes."
                     : "Editor may be eligible for the package, but this exact reference-graph profile is unverified here. No automatic profile migration is permitted." };
         }
 
@@ -279,6 +309,50 @@ namespace Geurts.GameForge.Compatibility.Editor
             if (!Path.GetFileName(root.TrimEnd('\\', '/')).Equals(expectedLeaf, StringComparison.OrdinalIgnoreCase)) return false;
             string authored = canonical.Substring(0, fingerprint.Index) + "}";
             return file.preparedManifestCanonicalHashes.Contains(Hash(StrictEncoding.GetBytes(authored)));
+        }
+
+        /// <summary>Accepts an exact reviewed authored prepared manifest without cache-generated metadata.</summary>
+        private static bool AdmitPreparedManifest(CompatibilityFileProfile file, string text)
+        {
+            return (file.preparedManifestCanonicalHashes ?? Array.Empty<string>()).Contains(Hash(StrictEncoding.GetBytes(CompatibilityManifest.Canonicalize(text))));
+        }
+
+        /// <summary>Admits formatting variants only when their complete transformed authored JSON equals an exact reviewed canonical output.</summary>
+        private static bool TryPrepareManifest(CompatibilityFileProfile file, string text, out string output)
+        {
+            output = null;
+            if ((file.preparedManifestCanonicalHashes ?? Array.Empty<string>()).Length == 0) return false;
+            try { output = Transform(text, file); return AdmitPreparedManifest(file, output); }
+            catch (InvalidDataException) { return false; }
+        }
+
+        /// <summary>Captures only verified native cache metadata on an otherwise exact reviewed authored manifest.</summary>
+        internal static AutomaticManifestSnapshot CaptureAutomaticManifest(CompatibilityProfile profile, PackageInfo package)
+        {
+            if (package.source != UnityEditor.PackageManager.PackageSource.Registry && package.source != UnityEditor.PackageManager.PackageSource.Git && package.source != UnityEditor.PackageManager.PackageSource.BuiltIn) return null;
+            var file = profile.files.SingleOrDefault(item => item.path == "package.json");
+            if (file == null || package.version != profile.sourceVersion) return null;
+            byte[] raw = File.ReadAllBytes(SourcePath(package.resolvedPath, file.path));
+            string text = Decode(raw, out _, out _);
+            var fingerprint = Regex.Match(text, ",\\n[ \\t]*\"_fingerprint\":\\s*\"(?<hash>[a-f0-9]{40})\"(?=\\s*}\\s*$)");
+            if (!fingerprint.Success || Path.GetFileName(package.resolvedPath.TrimEnd('\\', '/')) != package.name + "@" + fingerprint.Groups["hash"].Value.Substring(0, 12)) return null;
+            string authored = text.Remove(fingerprint.Index, fingerprint.Length);
+            if (!TryPrepareManifest(file, authored, out _)) return null;
+            return new AutomaticManifestSnapshot { RawHash = Hash(raw), AuthoredText = authored };
+        }
+
+        /// <summary>Protects Unity's rendering package family from private replacement or source transforms.</summary>
+        internal static bool IsProtectedRenderingPackage(string identity) => identity == "com.unity.render-pipelines.core" || identity == "com.unity.render-pipelines.universal" || identity == "com.unity.shadergraph";
+
+        /// <summary>Recognizes native built-in or official Unity-registry rendering distributions, excluding private replacements.</summary>
+        internal static bool IsOfficialRenderingPackage(PackageInfo package) => package.source == UnityEditor.PackageManager.PackageSource.BuiltIn || package.source == UnityEditor.PackageManager.PackageSource.Registry && package.registry != null && (package.registry.url ?? "").TrimEnd('/') == "https://packages.unity.com";
+
+        /// <summary>Reads only the exact package identity declared by a reviewed profile.</summary>
+        internal static string PackageIdentityFromProfile(CompatibilityProfile profile)
+        {
+            if (!string.IsNullOrEmpty(profile.optionalInstalledPackageIdentity)) return profile.optionalInstalledPackageIdentity;
+            var marker = Regex.Match(profile.versionMarkerContains ?? "", "\"name\":\\s*\"(?<identity>[^\"]+)\"");
+            return marker.Success ? marker.Groups["identity"].Value : "";
         }
 
         /// <summary>Resolves one admitted input to its exact metadata-preserving output, including already-prepared bytes.</summary>

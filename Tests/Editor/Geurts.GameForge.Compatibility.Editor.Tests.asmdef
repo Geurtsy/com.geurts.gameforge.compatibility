@@ -1,0 +1,9 @@
+{
+  "name": "Geurts.GameForge.Compatibility.Editor.Tests",
+  "references": ["Geurts.GameForge.Compatibility.Editor"],
+  "includePlatforms": ["Editor"],
+  "optionalUnityReferences": ["TestAssemblies"],
+  "autoReferenced": false,
+  "overrideReferences": true,
+  "precompiledReferences": ["nunit.framework.dll"]
+}

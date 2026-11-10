@@ -7,7 +7,7 @@ capabilities=json.loads((root/'ForgeCapabilities.json').read_text(encoding='utf-
 release=json.loads((root/'ReleaseDocumentation.json').read_text(encoding='utf-8'))
 assert package['name']==capabilities['packageId']==release['packageId']=='com.geurts.gameforge.compatibility'
 assert package['displayName']=='Geurts Game Forge Compatibility'
-assert package['version']==capabilities['packageVersion']==release['packageVersion']=='0.1.1'
+assert package['version']==capabilities['packageVersion']==release['packageVersion']=='0.2.0'
 assert not any('geurts' in name for name in package.get('dependencies',{})), 'Prerequisite cannot depend on God/peer bricks'
 asmdef=json.loads((root/'Editor/Geurts.GameForge.Compatibility.Editor.asmdef').read_text())
 assert asmdef['references']==[] and asmdef['precompiledReferences']==[] and asmdef['includePlatforms']==['Editor']
@@ -19,6 +19,10 @@ for path in root.rglob('*'):
     if '.git' in relative.parts or '__pycache__' in relative.parts or not path.is_file():continue
     assert len(str(path))<=259,str(path)
     raw=path.read_bytes()
+    if path.suffix.lower() in ('.jpg','.png'):
+        assert relative.parts[0]=='Documentation~',str(relative)+': binary exception is limited to documentation evidence'
+        assert raw.startswith(b'\xff\xd8') and raw.endswith(b'\xff\xd9') if path.suffix.lower()=='.jpg' else raw.startswith(b'\x89PNG\r\n\x1a\n'),str(relative)+': invalid image evidence'
+        continue
     assert b'\n' not in raw.replace(b'\r\n',b''),str(relative)+': LF/mixed authoring'
     text=raw.decode('utf-8')
     if path.suffix=='.cs' and relative.parts[0]=='Editor':
