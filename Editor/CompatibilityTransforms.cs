@@ -8,6 +8,29 @@ namespace Geurts.GameForge.Compatibility.Editor
     /// <summary>Independent public-API transformation algorithms; original vendor lines are captured only from the user's admitted private source.</summary>
     internal static class CompatibilityTransforms
     {
+        /// <summary>Recognizes the declared prepared context without consulting a content digest.</summary>
+        internal static bool IsApplied(string text, CompatibilityOperation operation)
+        {
+            string before = operation.before ?? "", after = operation.after ?? "";
+            switch (operation.kind)
+            {
+                case "replace": return after.Length > 0 && Regex.Matches(text, Regex.Escape(after)).Count == operation.expectedMatches;
+                case "guard_api_line":
+                case "prepend_unity66_branch": return text.Contains("#if UNITY_6000_6_OR_NEWER") && after.Length > 0 && text.Contains(after);
+                case "development_build_runtime": return text.Contains("if (Debug.isDebugBuild) {");
+                case "loaded_assembly_path": return text.Contains("AssemblyExtension.GetLoadedAssemblyPath(") && text.Contains("if (!string.IsNullOrEmpty(");
+                case "assembly_reference_block": return text.Contains("UnityEngine.Assemblies.CurrentAssemblies.GetLoadedAssemblies()");
+                case "guard_legacy_fields": return text.Contains("#if !TEXTCORE_1_0_OR_NEWER") && text.Contains(before) && text.Contains(after);
+                case "remove_unused_struct": return !Regex.IsMatch(text, @"\bstruct\s+" + Regex.Escape(before) + @"\b");
+                case "runtime_development_guard": return text.Contains("if (Application.isEditor || Debug.isDebugBuild)");
+                case "field_note":
+                case "field_note_first": return after.Length > 0 && text.Contains("// " + after);
+                case "steam_runtime_pinvoke": return text.Contains("private static class Native32") && text.Contains("private static class Native64") && text.Contains("if (IntPtr.Size == 8)");
+                case "steam_runtime_callbacks": return text.Contains("internal static class MatchmakingCallbackAbi");
+                default: return false;
+            }
+        }
+
         /// <summary>Applies one bounded, expected-count transformation to normalized source text.</summary>
         internal static string Apply(string text, CompatibilityOperation operation)
         {

@@ -28,11 +28,11 @@ namespace Geurts.GameForge.Compatibility.Editor
                 Fingerprint = report.SourceFingerprint, PreviousOutcome = true, Error = report.Admitted && report.AlreadyCompatible ? null : outcome };
         }
 
-        /// <summary>Binds automatic retry suppression to current reviewed member bytes, so source changes permit a fresh check.</summary>
+        /// <summary>Binds automatic retry suppression to current reviewed member file observations, so source changes permit a fresh check.</summary>
         internal static string AutomaticSourceKey(CompatibilityProfile profile, string root)
         {
-            string members = string.Join("\n", profile.files.Select(file => file.path + "|" + HashFile(SourcePath(root, file.path))));
-            return PackageVersion + "|" + profile.identifier + "|" + root + "|" + Hash(StrictEncoding.GetBytes(members));
+            string members = string.Join("\n", profile.files.Select(file => file.path + "|" + FileStamp(SourcePath(root, file.path))));
+            return PackageVersion + "|" + profile.identifier + "|" + root + "|" + members;
         }
 
         /// <summary>Admits and prepares one captured installed source; never writes to that source or a Unity cache.</summary>
@@ -58,15 +58,15 @@ namespace Geurts.GameForge.Compatibility.Editor
                     string source = SourcePath(root, member.path), destination = SourcePath(exported, member.path);
                     Directory.CreateDirectory(Path.GetDirectoryName(destination));
                     File.Copy(source, destination, false);
-                    if (HashFile(destination) != member.inputRawHash) throw new IOException("Source changed during export: " + member.path);
+                    if (FileStamp(destination) != member.inputStamp) throw new IOException("Source changed during export: " + member.path);
                 }
-                if (InventoryFingerprint(Inventory(root)) != result.Fingerprint) throw new IOException("Source changed during export; installed bytes were preserved.");
+                if (InventoryStamp(Inventory(root)) != result.Fingerprint) throw new IOException("Source changed during export; installed bytes were preserved.");
                 var preparation = PrepareProfile(profile, exported, prepared, ownPackage, manifestSnapshot);
                 if (!preparation.Succeeded) throw new InvalidDataException(string.Join(" ", preparation.Findings));
                 result.PreparedRoot = prepared;
                 result.OriginalRoot = exported;
                 result.ManifestPath = preparation.ManifestPath;
-                var preparedInventory = Inventory(prepared); result.PreparedFingerprint = InventoryFingerprint(preparedInventory);
+                var preparedInventory = Inventory(prepared); result.PreparedFingerprint = InventoryStamp(preparedInventory);
                 if (!profile.privateLicensedSource && !string.IsNullOrEmpty(projectRoot))
                 {
                     result.StagedRoot = CheckedPath(Path.Combine(projectRoot, "Temp", "GeurtsCompatibility", Guid.NewGuid().ToString("N").Substring(0, 12)));
@@ -76,19 +76,19 @@ namespace Geurts.GameForge.Compatibility.Editor
                         SourcePath(destinationRoot, member.path);
                         string destination = SourcePath(result.StagedRoot, member.path); Directory.CreateDirectory(Path.GetDirectoryName(destination)); File.Copy(SourcePath(prepared, member.path), destination, false);
                     }
-                    if (InventoryFingerprint(Inventory(result.StagedRoot)) != InventoryFingerprint(preparedInventory)) throw new IOException("Staged package copy differs from the reviewed private output.");
+                    if (InventoryStamp(Inventory(result.StagedRoot)) != InventoryStamp(preparedInventory)) throw new IOException("Staged package copy differs from the reviewed private output.");
                 }
-                if (InventoryFingerprint(Inventory(root)) != result.Fingerprint) throw new IOException("Source changed during preparation/staging; installed bytes were preserved.");
+                if (InventoryStamp(Inventory(root)) != result.Fingerprint) throw new IOException("Source changed during preparation/staging; installed bytes were preserved.");
             }
             catch (Exception error) { result.Error = error.GetType().Name + ": " + error.Message; }
             return result;
         }
 
-        /// <summary>Checks all reviewed members immediately before adoption without repeating whole-tree hashing on the Editor thread.</summary>
+        /// <summary>Checks all reviewed members immediately before adoption using file membership and observations.</summary>
         internal static void CheckAutomaticSourceUnchanged(AutomaticSourceResult result)
         {
             foreach (var file in result.Profile.files)
-                if (HashFile(SourcePath(result.InstalledRoot, file.path)) != HashFile(SourcePath(result.OriginalRoot, file.path)))
+                if (FileStamp(SourcePath(result.InstalledRoot, file.path)) != FileStamp(SourcePath(result.OriginalRoot, file.path)))
                     throw new IOException("Source changed before adoption: " + file.path + ". Original project bytes retained.");
             var prepared = ValidateSource(result.Profile, result.StagedRoot ?? result.PreparedRoot, false);
             if (!prepared.Admitted || !prepared.AlreadyCompatible || prepared.SourceFingerprint != result.PreparedFingerprint) throw new IOException("Prepared source changed before adoption.");
@@ -107,10 +107,10 @@ namespace Geurts.GameForge.Compatibility.Editor
                 foreach (var file in result.Profile.files)
                 {
                     string target = SourcePath(root, file.path), prepared = SourcePath(result.PreparedRoot, file.path);
-                    if (HashFile(target) == HashFile(prepared)) continue;
+                    if (FileStamp(target) == FileStamp(prepared)) continue;
                     if (!file.path.EndsWith(".cs", StringComparison.Ordinal)) throw new InvalidOperationException("Automatic licensed writes are restricted to reviewed C# files.");
                     string backup = SourcePath(result.OriginalRoot, file.path);
-                    if (HashFile(target) != HashFile(backup)) throw new IOException("Source changed before replacement: " + file.path);
+                    if (FileStamp(target) != FileStamp(backup)) throw new IOException("Source changed before replacement: " + file.path);
                     string temporary = CheckedPath(target + "." + Guid.NewGuid().ToString("N") + ".tmp");
                     string displaced = CheckedPath(Path.Combine(result.OriginalRoot, "displaced", file.path));
                     Directory.CreateDirectory(Path.GetDirectoryName(displaced));
@@ -119,7 +119,7 @@ namespace Geurts.GameForge.Compatibility.Editor
                         File.Copy(prepared, temporary, false);
                         File.Replace(temporary, target, displaced);
                         applied.Add(file.path);
-                        if (HashFile(displaced) != HashFile(backup)) throw new IOException("Concurrent edit retained in private displaced backup: " + file.path);
+                        if (FileStamp(displaced) != FileStamp(backup)) throw new IOException("Concurrent edit retained in private displaced backup: " + file.path);
                     }
                     finally { if (File.Exists(temporary)) File.Delete(temporary); }
                 }
@@ -130,7 +130,7 @@ namespace Geurts.GameForge.Compatibility.Editor
                 foreach (string member in applied.AsEnumerable().Reverse())
                 {
                     string target = SourcePath(root, member), prepared = SourcePath(result.PreparedRoot, member);
-                    if (HashFile(target) != HashFile(prepared)) continue;
+                    if (FileStamp(target) != FileStamp(prepared)) continue;
                     string displaced = CheckedPath(Path.Combine(result.OriginalRoot, "displaced", member));
                     File.Replace(displaced, target, null);
                 }
@@ -158,7 +158,7 @@ namespace Geurts.GameForge.Compatibility.Editor
     /// <summary>Native-thread admission of one exact raw cache manifest and its metadata-free reviewed authored content.</summary>
     internal sealed class AutomaticManifestSnapshot
     {
-        internal string RawHash;
+        internal string RawText;
         internal string AuthoredText;
     }
 }

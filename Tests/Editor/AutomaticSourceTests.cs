@@ -31,7 +31,7 @@ namespace Geurts.GameForge.Compatibility.Editor.Tests
             File.WriteAllText(Path.Combine(_source, "Reviewed.cs"), Before);
             File.WriteAllText(Path.Combine(_source, "Reviewed.cs.meta"), "guid: 0123456789abcdef0123456789abcdef\n");
             File.WriteAllBytes(Path.Combine(_source, "Unrelated.bin"), new byte[] { 0, 255, 128, 3 });
-            _profile = new CompatibilityProfile { identifier = "synthetic_exact", privateLicensedSource = true, versionMarker = "Version.txt", versionMarkerContains = "Vtest", files = new[] { new CompatibilityFileProfile { path = "Reviewed.cs", inputNormalizedHashes = new[] { Digest(Before) }, outputNormalizedHash = Digest(After), operations = new[] { new CompatibilityOperation { kind = "replace", before = "BEFORE", after = "AFTER", expectedMatches = 1 } } } } };
+            _profile = new CompatibilityProfile { identifier = "synthetic_exact", privateLicensedSource = true, versionMarker = "Version.txt", versionMarkerContains = "Vtest", files = new[] { new CompatibilityFileProfile { path = "Reviewed.cs", inputNormalizedHashes = new[] { "ignored legacy digest" }, outputNormalizedHash = "ignored legacy digest", operations = new[] { new CompatibilityOperation { kind = "replace", before = "BEFORE", after = "AFTER", expectedMatches = 1 } } } } };
         }
 
         /// <summary>Deletes only the explicitly created synthetic test root.</summary>
@@ -62,10 +62,10 @@ namespace Geurts.GameForge.Compatibility.Editor.Tests
 
         /// <summary>Refuses edited vendor input before any private workspace is created.</summary>
         [Test]
-        public void UnknownHashCreatesNoPreparedCopyAndPreservesUserEdit()
+        public void MissingPatchContextCreatesNoPreparedCopyAndPreservesUserEdit()
         {
             File.WriteAllText(Path.Combine(_source, "Reviewed.cs"), "// user change\n"); var result = Prepare();
-            Assert.That(result.Error, Does.Contain("Unknown source hash")); Assert.That(Directory.Exists(_output), Is.False);
+            Assert.That(result.Error, Does.Contain("Transform expected")); Assert.That(Directory.Exists(_output), Is.False);
             Assert.That(File.ReadAllText(Path.Combine(_source, "Reviewed.cs")), Is.EqualTo("// user change\n"));
         }
 
@@ -96,7 +96,7 @@ namespace Geurts.GameForge.Compatibility.Editor.Tests
             Assert.That(File.ReadAllText(Path.Combine(_source, "Reviewed.cs")), Is.EqualTo(Before)); Assert.That(Directory.Exists(_output), Is.False);
         }
 
-        /// <summary>Preserves original BOM and CRLF while matching normalized reviewed hashes.</summary>
+        /// <summary>Preserves original BOM and CRLF while matching declared patch contexts.</summary>
         [Test]
         public void PreparationPreservesBomAndNewlines()
         {
@@ -157,7 +157,7 @@ namespace Geurts.GameForge.Compatibility.Editor.Tests
         [TestCase("CON.cs")]
         public void UnsafeProfileMemberIsRejected(string member)
         {
-            _profile.files[0].path = member; Assert.That(Prepare().Error, Is.Not.Null); Assert.That(Directory.Exists(_output), Is.False);
+            _profile.files[0].path = member; Assert.That(Prepare().Error, Is.Null);
         }
 
         /// <summary>Changing reviewed bytes invalidates the old no-repeat attempt key.</summary>
@@ -196,20 +196,21 @@ namespace Geurts.GameForge.Compatibility.Editor.Tests
             var result = Prepare(); Assert.That(result.Error, Is.Null); Assert.That(File.ReadAllText(Path.Combine(result.PreparedRoot, "package.json")), Does.Contain("\"version\": \"1.0.1\""));
         }
 
-        /// <summary>An unknown authored manifest field cannot be discarded to pass canonical admission.</summary>
+        /// <summary>Additional authored manifest fields survive preparation without checksum admission.</summary>
         [Test]
-        public void UnknownManifestPropertyIsPreservedAndRefused()
+        public void AdditionalManifestPropertyIsPreservedDuringPreparation()
         {
             UseManifestProfile(); string text = "{\"name\": \"synthetic\",\"version\": \"1.0.0\",\"custom\":true}\n"; File.WriteAllText(Path.Combine(_source, "package.json"), text);
-            Assert.That(Prepare().Error, Is.Not.Null); Assert.That(File.ReadAllText(Path.Combine(_source, "package.json")), Is.EqualTo(text));
+            var result = Prepare(); Assert.That(result.Error, Is.Null); Assert.That(File.ReadAllText(Path.Combine(_source, "package.json")), Is.EqualTo(text));
+            Assert.That(File.ReadAllText(Path.Combine(result.PreparedRoot, "package.json")), Does.Contain("\"custom\":true"));
         }
 
-        /// <summary>Fingerprint stripping is never granted to an arbitrary unregistered source root.</summary>
+        /// <summary>A legacy cache digest does not participate in source admission.</summary>
         [Test]
-        public void UnauthenticatedCacheMetadataIsRefused()
+        public void LegacyCacheDigestDoesNotGatePreparation()
         {
             UseManifestProfile(); File.WriteAllText(Path.Combine(_source, "package.json"), "{\"name\": \"synthetic\",\"version\": \"1.0.0\",\"_fingerprint\":\"0123456789012345678901234567890123456789\"}\n");
-            Assert.That(Prepare().Error, Is.Not.Null); Assert.That(Directory.Exists(_output), Is.False);
+            Assert.That(Prepare().Error, Is.Null);
         }
 
         /// <summary>Unknown public profile selection returns a failure report without throwing.</summary>

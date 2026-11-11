@@ -81,16 +81,27 @@
       "validation": [
         "Native12/12initial +11/11additional scoped checks pass;19optional source profiles raw-golden27850members. Closed target/architecture/unknown/legacy matrix and first-install independence pass; no appearance/game/runtime claim."
       ]
+    },
+    {
+      "id": "reviewed_rendering_repairs",
+      "description": "Exact admitted URP/Core and required Shader Graph repairs through the independent native/host preparation owner, with managed local UPM adoption, retained originals and unchanged Unity metadata. No pipeline migration or feature exclusion.",
+      "implemented": true,
+      "maturity": "validation_pending",
+      "provider": "editor",
+      "operations": [],
+      "validation": [
+        "Current combined native automatic adoption, full default-diagnostic compiler closure and rendering/serialization acceptance pending; historical component receipts remain separately scoped."
+      ]
     }
   ],
   "operations": [],
   "validation": {
-    "unityVersion": "6000.6.8f1",
-    "scope": "Automatic 0.2.0: native 48/48 checks across reviewed Editors; 26 host tests; 32 complete native Csc assemblies, default diagnostics zero, inputs unchanged; real package/QC/reload workflow and native wide/narrow UI reviewed.",
+    "unityVersion": "6000.6.3f1",
+    "scope": "Candidate 0.3.0: twelve current host safety tests pass; all three exact official builtin rendering exports admitted/prepared. Native automatic adoption and combined current-source qualification pending. Prior 0.2.0 validation is historical, retained separately.",
     "unverified": [
-      "Live Dreadvault installation/adoption",
-      "Full game/player/shader/network/Steam/native-service acceptance",
-      "First installation while unrelated compiler errors prevent any new Editor domain from loading"
+      "Current native compiler/rendering/serialization/automatic adoption acceptance pending.",
+      "Unperformed native Steam, distribution, other platforms and unselected rendering modes remain unverified.",
+      "No live consumer adoption is authorized or claimed."
     ]
   }
 }

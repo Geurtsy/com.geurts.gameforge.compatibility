@@ -2,6 +2,8 @@
 
 ## 0.3.0
 
+- Remove source, prepared-output, manifest and release-evidence checksum gates. Retain package identity/version, patch contexts/counts, file observations, original retention, native/compiler and zero-warning acceptance. Legacy profile digests are ignored; preparation inventories advance to format 2.
+
 - Allows exact reviewed URP/Core and required Shader Graph source repairs through the existing native/host preparation owner.
 - Retains private originals, whole-source inventories, GUIDs, manual Forge release updates and the unchanged zero-warning gate.
 - Native compiler/rendering/serialization acceptance is recorded for the actual selected cohort; historical receipts retain their original scope.

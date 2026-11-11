@@ -60,7 +60,7 @@ def policy_path(record, value):
 
 
 def policy_inputs(record):
-    """Keep original policy inputs and literal ruleset includes hash-bound too."""
+    """Keep original policy inputs and literal ruleset includes observed for concurrent changes too."""
     found=set()
     def include(path):
         if path in found:return
@@ -117,13 +117,13 @@ def copied_lines(record, destination):
         policy=POLICY_INPUT.match(option)
         if policy:
             native=policy_path(record,option[policy.end():]);raw=native.read_bytes()
-            proof=dict(kind=policy[1].lower(),nativeArgument=line,nativePath=str(native),nativeSha256=core.sha(raw))
+            proof=dict(kind=policy[1].lower(),nativeArgument=line,nativePath=str(native),nativeStamp=core.stamp(native))
             if policy[1].lower()=='ruleset':
                 proof['action']='removed_ruleset_restore_defaults';policies.append(proof);continue
             target,changes=copied_analyzer_config(native,destination/('policy-'+str(len(policies))))
             proof.update(action='copied_global_config_restore_defaults' if target else 'retained_non_diagnostic_config',severityChanges=changes)
             if target:
-                proof.update(copiedPath=str(target),copiedSha256=core.sha(target.read_bytes()))
+                proof.update(copiedPath=str(target),copiedStamp=core.stamp(target))
                 line='-analyzerconfig:"'+str(target)+'"'
             policies.append(proof);result.append(line);continue
         match=OUTPUT.match(option)
@@ -155,7 +155,7 @@ def qualify(project_root, unity_editor, destination, timeout_seconds=1200):
     def add(path):
         path=core.checked(path if Path(path).is_absolute() else project/path)
         if not path.is_file():raise ValueError('Native input missing: '+str(path))
-        if str(path) not in inputs:inputs[str(path)]=core.sha(path.read_bytes())
+        if str(path) not in inputs:inputs[str(path)]=core.stamp(path)
         return str(path)
     add(dotnet);add(compiler)
     for record in records:
@@ -166,7 +166,7 @@ def qualify(project_root, unity_editor, destination, timeout_seconds=1200):
             if match:record['inputPaths'].append(add(argument_path(option[match.end():])))
         for path in policy_inputs(record):record['inputPaths'].append(add(path))
     output.mkdir(parents=True,exist_ok=False)
-    report=dict(formatVersion=1,diagnosticPolicyVersion=DIAGNOSTIC_POLICY_VERSION,startedUtc=datetime.now(timezone.utc).isoformat(),project=str(project),unityEditor=str(editor),compiler=str(compiler),scope='Every discovered source-bearing native Csc response, default compiler/analyzer diagnostic severity restored only in private copies; actual native flags/policy inputs remain unchanged',nativeResponseCount=len(records),nativeInvocationDefaults=['/noconfig','/nostdlib+'],inputs=inputs,assemblies=results,passed=False,inputsUnchanged=False,diagnosticPolicyCopiesUnchanged=False)
+    report=dict(formatVersion=2,inputObservation="file-size-and-mtime; no content-hash validation",diagnosticPolicyVersion=DIAGNOSTIC_POLICY_VERSION,startedUtc=datetime.now(timezone.utc).isoformat(),project=str(project),unityEditor=str(editor),compiler=str(compiler),scope='Every discovered source-bearing native Csc response, default compiler/analyzer diagnostic severity restored only in private copies; actual native flags/policy inputs remain unchanged',nativeResponseCount=len(records),nativeInvocationDefaults=['/noconfig','/nostdlib+'],inputs=inputs,assemblies=results,passed=False,inputsUnchanged=False,diagnosticPolicyCopiesUnchanged=False)
     try:
         for index,record in enumerate(records):
             folder=core.checked(output/(f'{index:04d}-'+record['path'].stem));folder.mkdir()
@@ -180,8 +180,8 @@ def qualify(project_root, unity_editor, destination, timeout_seconds=1200):
             (folder/'compiler.log').write_text(log,encoding='utf-8')
             diagnostics=re.findall(r'(?mi)^.*\b(?:warning|error)\s+[A-Z]+\d+\s*:',log)
             results.append(dict(assembly=record['path'].stem,nativeResponse=str(record['path']),nativeResponseFiles=[str(path) for path in record['responseFiles']],copiedResponse=str(copied),nativeWarningArguments=removed,diagnosticPolicy=record['diagnosticPolicy'],inputPaths=record['inputPaths'],exitCode=exit_code,diagnosticCount=len(diagnostics)))
-        report['inputsUnchanged']=all(Path(path).is_file() and core.sha(Path(path).read_bytes())==digest for path,digest in inputs.items())
-        report['diagnosticPolicyCopiesUnchanged']=all(Path(policy['copiedPath']).is_file() and core.sha(Path(policy['copiedPath']).read_bytes())==policy['copiedSha256'] for record in results for policy in record['diagnosticPolicy'] if 'copiedPath' in policy)
+        report['inputsUnchanged']=all(Path(path).is_file() and core.stamp(Path(path))==observed for path,observed in inputs.items())
+        report['diagnosticPolicyCopiesUnchanged']=all(Path(policy['copiedPath']).is_file() and core.stamp(Path(policy['copiedPath']))==policy['copiedStamp'] for record in results for policy in record['diagnosticPolicy'] if 'copiedPath' in policy)
         report['passed']=report['inputsUnchanged'] and report['diagnosticPolicyCopiesUnchanged'] and len(results)==len(records) and all(item['exitCode']==0 and item['diagnosticCount']==0 for item in results)
     finally:
         report['finishedUtc']=datetime.now(timezone.utc).isoformat()
