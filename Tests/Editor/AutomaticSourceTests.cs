@@ -157,7 +157,7 @@ namespace Geurts.GameForge.Compatibility.Editor.Tests
         [TestCase("CON.cs")]
         public void UnsafeProfileMemberIsRejected(string member)
         {
-            _profile.files[0].path = member; Assert.That(Prepare().Error, Is.Null);
+            _profile.files[0].path = member; Assert.That(Prepare().Error, Is.Not.Null); Assert.That(Directory.Exists(_output), Is.False);
         }
 
         /// <summary>Changing reviewed bytes invalidates the old no-repeat attempt key.</summary>
