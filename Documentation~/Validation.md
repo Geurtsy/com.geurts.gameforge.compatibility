@@ -1,5 +1,13 @@
 # Validation status
 
+## Unity Pipeline 0.4.1
+
+The optional Unity Pipeline 1.0.0-pre.1 profile changes only its Player-only verifier declaration and package version. All 778 source members and Unity metadata are preserved, with exactly those two changed files. Missing/duplicate declaration and wrong-version cases are refused; prepared output is readmitted. Both original and prepared Player conditional branches compile with the assigned Unity SDK and default diagnostics. This is not a native Player build or push/network behavior test.
+
+The existing native compiler adapter rebuilt the actual Merchant's Gambit/menu project at Unity 6000.6.8f1 with candidate `2351f29e74dacd87a18c4bfb54472139d8b1b64d`. All 106 actual C# assemblies passed complete default-diagnostic qualification with zero diagnostics and unchanged inputs/policy copies. The prior unmodified package failed exactly one CS0169 diagnostic; no warning filter or feature exclusion was added. The original compiler attempt remains retained privately. The existing native MainMenuVerification.Run also passed its navigation, Settings, input-policy and isolated save/load assertions with the prepared dependency.
+
+A separate newly authored native preparation helper launch was rejected by automatic approval review, including after explicit user confirmation, with only “blocked by policy.” That helper was not executed and no native C# Prepare parity pass is claimed for this profile. Actual project compiler and existing menu assertions provide separate acceptance through existing supported adapters; no rejected helper is substituted or reported as passed. Other platform, rendering, Player and physical/network feature scopes remain unverified.
+
 ## Automatic repair 0.3.0
 
 Current nonvisual qualification is recorded in Validation.json: 29 host checks, 28 native Core cases, actual native Core/URP Prepare with complete raw Python/C# parity and original preservation, supported relative UPM adoption, and the complete recorded default-diagnostic compiler closure. Core and URP outputs are17.6.2-geurts.1; Shader Graph remains17.6.1-geurts.1. The standalone build reports zero warnings/errors. Source admission uses versioned contexts/counts, not digests. Visual checks are not performed or required. Unperformed native Steam and other feature/platform scopes remain explicit. Earlier receipts below retain their original source/results; they do not certify current behavior.

@@ -96,11 +96,11 @@
   ],
   "operations": [],
   "validation": {
-    "unityVersion": "6000.6.3f1",
-    "scope": "18 focused nonvisual Unity checks, 21 host safety checks and complete 84-assembly default-diagnostic qualification passed across the recorded three-owner dependency cohort. Two native preparation profiles preserve all 2300 members. Native Steam remains unverified.",
+    "unityVersion": "6000.6.8f1",
+    "scope": "Pipeline 0.4.1: 778 members preserved, 3 context refusal cases, 2 original/prepared Player-branch compiler recipes, actual project 106-assembly default-diagnostic closure and existing native menu assertions passed. No rendered checks.",
     "unverified": [
-      "Real native Steam/FishySteamworks account/AppID/device acceptance, overlay and customer distribution; local/injected tests do not establish them.",
-      "Other scripting backends, platforms, editors or rendering features beyond the recorded source/native compilation and focused workflows."
+      "Custom native preparation helper launch blocked by automatic review; no native Prepare parity claim.",
+      "Player build, push/network and physical interaction remain unverified."
     ]
   }
 }

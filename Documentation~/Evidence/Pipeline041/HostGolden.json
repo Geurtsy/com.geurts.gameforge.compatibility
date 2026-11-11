@@ -1,0 +1,39 @@
+{
+  "members": 778,
+  "changed": [
+    "package.json",
+    "Runtime/PlayerSupport/RuntimePipelineDriver.cs"
+  ],
+  "metadataPreserved": true,
+  "allOtherMembersPreserved": true,
+  "playerBranch": [
+    {
+      "scope": "original",
+      "exit": 0,
+      "diagnostics": ""
+    },
+    {
+      "scope": "prepared",
+      "exit": 0,
+      "diagnostics": ""
+    }
+  ],
+  "nativeCustomPreparationProbe": "Not performed: launch rejected by automatic review. Existing native compiler and menu gates provide separate actual-project acceptance.",
+  "compiler": "C:\\Program Files\\Unity\\Hub\\Editor\\6000.6.8f1\\Editor\\Data\\DotNetSdk\\sdk\\8.0.318\\Roslyn\\bincore\\csc.dll",
+  "limits": "Player conditional-branch compilation using the existing runtime assembly response and assigned Unity SDK; not a native Player build or network/push behavior test.",
+  "negativeContexts": [
+    {
+      "case": "missing",
+      "rejected": true
+    },
+    {
+      "case": "duplicate",
+      "rejected": true
+    },
+    {
+      "case": "wrong_version",
+      "rejected": true
+    }
+  ],
+  "preparedReadmission": true
+}

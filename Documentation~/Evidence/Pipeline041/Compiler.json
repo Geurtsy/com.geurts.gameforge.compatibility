@@ -1,0 +1,12 @@
+{
+  "candidate": "2351f29e74dacd87a18c4bfb54472139d8b1b64d",
+  "compiler_qualification_sha256": "f3d0855ee08fd93fd611c2052ea2e443cd1a6286ff54e5e14d1c1bca98c42d75",
+  "errors": 0,
+  "full_log_sha256": "15c0a7e2acfb4347733590bda5b5afc9d8849aeaa9784cb805bd8620c864037c",
+  "full_script_rebuild": true,
+  "native_report_sha256": "c07cc07a64d4f2eaa0d4dd9a9eb16e52c45a6aac98198993498ba778161728a7",
+  "run": "pipeline-menu-qualification",
+  "skipped": 0,
+  "status": "passed",
+  "warnings": 0
+}
