@@ -140,6 +140,10 @@ def transform(text,profile_file,expected=None):
             if version!=manifest_value(declaration['before'],'version'):raise ValueError('Package version differs from declared patch context')
             replacement=manifest_value(declaration['after'],'version')
             return re.sub(r'("version"\s*:\s*")[^"]*(")',lambda m:m[1]+replacement+m[2],text,count=1)
+    # Normalize declared prepared stages in memory before replaying the bounded sequence.
+    for op in reversed(profile_file['operations']):
+        if op['kind']=='replace' and op.get('after') and is_applied(text,op):
+            text=text.replace(op['after'],op['before'])
     for op in profile_file['operations']:
         if not is_applied(text,op):text=operation(text,op)
     return text

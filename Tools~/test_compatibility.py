@@ -36,6 +36,11 @@ class PreparationSafetyTests(unittest.TestCase):
             self.assertEqual(core.transform(before,entry),after)
             self.assertEqual(core.transform(after,entry),after)
 
+    def test_sequential_replacement_contexts_remain_idempotent(self):
+        entry=dict(path='owned.cs',operations=[dict(kind='replace',before='OLD',after='MID',expectedMatches=1),dict(kind='replace',before='MID',after='NEW',expectedMatches=1)])
+        self.assertEqual(core.transform('OLD',entry),'NEW')
+        self.assertEqual(core.transform('NEW',entry),'NEW')
+
     def setUp(self):
         self.temp=tempfile.TemporaryDirectory(prefix='ggfc-')
         self.root=Path(self.temp.name); self.source=self.root/'source';self.source.mkdir()

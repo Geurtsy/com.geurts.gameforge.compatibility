@@ -89,6 +89,18 @@ namespace Geurts.GameForge.Compatibility.Editor.Tests
             Assert.That(prepared, Is.EqualTo(after)); Assert.That(CompatibilityTransforms.IsApplied(prepared, file.operations[0]), Is.True);
         }
 
+        /// <summary>Later reviewed replacements may refine an earlier output without failing the repeat check.</summary>
+        [Test]
+        public void SequentialReplacementContextsRemainIdempotent()
+        {
+            _profile.files[0].operations = new[] {
+                new CompatibilityOperation { kind = "replace", before = "BEFORE", after = "BETWEEN", expectedMatches = 1 },
+                new CompatibilityOperation { kind = "replace", before = "BETWEEN", after = "AFTER", expectedMatches = 1 } };
+            var result = Prepare(); Assert.That(result.Error, Is.Null);
+            Assert.That(File.ReadAllText(Path.Combine(result.PreparedRoot, "Reviewed.cs")), Is.EqualTo(After));
+            Assert.That(CompatibilityPreflight.RecheckAutomaticSource(_profile, result.PreparedRoot, null, "Earlier check").AlreadyCompatible, Is.True);
+        }
+
         /// <summary>A repaired source is idempotent and does not create another private copy.</summary>
         [Test]
         public void AlreadyCompatibleCreatesNoWorkspace()

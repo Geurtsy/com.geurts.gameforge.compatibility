@@ -335,6 +335,14 @@ namespace Geurts.GameForge.Compatibility.Editor
         private static string Transform(string text, CompatibilityFileProfile file)
         {
             if (file.operations == null) throw new InvalidDataException("Missing operations: " + file.path);
+            // Unwind known replacement stages only in memory so later patches may refine an earlier output.
+            // Replay verifies the complete declared sequence without digest admission or duplicate insertions.
+            for (int index = file.operations.Length - 1; index >= 0; index--)
+            {
+                var stage = file.operations[index];
+                if (stage.kind == "replace" && !string.IsNullOrEmpty(stage.after) && CompatibilityTransforms.IsApplied(text, stage))
+                    text = text.Replace(stage.after, stage.before);
+            }
             foreach (var operation in file.operations) if (!CompatibilityTransforms.IsApplied(text, operation)) text = CompatibilityTransforms.Apply(text, operation);
             return text;
         }
