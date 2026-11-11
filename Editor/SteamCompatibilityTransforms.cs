@@ -15,6 +15,9 @@ namespace Geurts.GameForge.Compatibility.Editor
         /// <summary>Retains every native signature and selects its Windows library by the actual process pointer size.</summary>
         internal static string Bindings(string source, int expectedMethods)
         {
+            // SDK 1.65 added a Unity 7 branch; retain its signatures and choose process width at runtime in both supported Unity cohorts.
+            const string sdk165Header = "#if UNITY_7000_0_OR_NEWER\n\t#if UNITY_EDITOR_64 || (UNITY_STANDALONE && !UNITY_EDITOR)\n\t\t#define STEAMWORKS_X64\n\t#elif UNITY_EDITOR_32 || (UNITY_STANDALONE && !UNITY_EDITOR)\n\t\t#define STEAMWORKS_X86\n\t#endif\n#else\n\t#if UNITY_EDITOR_64 || (UNITY_STANDALONE && !UNITY_EDITOR && UNITY_64)\n\t\t#define STEAMWORKS_X64\n\t#elif UNITY_EDITOR_32 || (UNITY_STANDALONE && !UNITY_EDITOR && !UNITY_64)\n\t\t#define STEAMWORKS_X86\n\t#endif\n#endif";
+            if (source.Contains("#if UNITY_7000_0_OR_NEWER")) source = Literal(source, sdk165Header, "#if UNITY_EDITOR_64\n    #define STEAMWORKS_X64\n#endif", 1);
             if (!source.EndsWith(Footer, StringComparison.Ordinal)) throw new InvalidDataException("Unrecognized native binding footer.");
             // Keep the admitted header and native declarations separate; only width selection moves to owned wrappers.
             int split = RequiredIndex(source, "#region");

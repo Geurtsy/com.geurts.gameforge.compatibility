@@ -1,6 +1,6 @@
 # Private source preparation
 
-## Normal automatic flow in 0.3.0
+## Normal automatic flow in 0.4.0
 
 Compatibility checks installed dependencies when Unity opens and packages change. Leave automatic repairs enabled; no executable selection, Python invocation, folder browsing or Apply button is needed. It runs only in idle Edit Mode on the exact reviewed Editor cohort. The Compatibility window shows status, pause and exceptional Retry.
 
@@ -24,7 +24,7 @@ python '<CompatibilityPackage>/Tools~/compatibility.py' prepare --profile qc_2_6
 3. Prepare requires a brand-new destination outside the source/core repository and installed/cache scopes. It preserves source BOM/newlines, unmodified members and original bytes; only exact admitted files change. Existing files, links, missing or ambiguous patch contexts, mixed newline styles, traversal and overlong paths are rejected. A late source race/write failure can leave a partial private output: originals remain intact. Inspect it and retry to a different fresh path; no automatic cleanup deletes it.
 4. Retain the neighboring `<destination>.GeurtsCompatibilityPreparation.json` inventory proof. This is a prepared source snapshot, not an automatically created Git commit. Keep license/copyright notices. In this advanced manual flow, use the dependency owner's explicit import/UPM source selection and immutable source workflow to adopt it. Manual Prepare does not edit installed sources or adopt its output. Automatic mode has only the narrow adoption authority described above.
 5. In the native Editor inspect and explicitly confirm the coherent Standalone/Editor reference profile and visible warnings if needed. The Python tool never changes Unity settings.
-6. Run complete unsuppressed compiler/shader qualification and required behavior tests. A green source admission report alone is insufficient. The reviewed private maintained FishNet owner is documented in [PrivateFishNetOwner](PrivateFishNetOwner.md); no automatic Core FishNet preparation profile is supplied. Other unknown dependencies remain outside declared profiles.
+6. Run complete unsuppressed compiler/shader qualification and required behavior tests. A green source admission report alone is insufficient. The reviewed private maintained FishNet owner is documented in [PrivateFishNetOwner](PrivateFishNetOwner.md); the new exact official FishNet tag 4.7.3 profile is available separately from the historical private source. Other unknown dependencies remain outside declared profiles.
 
 All source/catalogue updates are manual. Each teammate acquires licensed tools individually and explicitly prepares/adopts the same reviewed source cohort. Keep paid sources and proof containing private machine paths outside public repositories.
 
@@ -43,3 +43,9 @@ Global analyzerconfig severity overrides are removed in private copies while non
 Preserve qualification.json, private response/config copies and full compiler logs. No dependency feature or source/reference/analyzer input is excluded to obtain a pass. See [effective-policy evidence](Evidence/DiagnosticPolicyControls.json); earlier warning-flags-only results establish compiler and enabled-analyzer coverage, not removal of native analyzer severity suppression.
 
 Unity's immutable-package native warn0 policy is reported separately rather than patched. This compiler qualification supplements actual native behavior/shader/runtime acceptance; it never substitutes for them or certifies sources that changed after the input snapshot. Keep evidence private where dependency paths or sources are licensed.
+
+## Multiplayer dependency preparation
+
+The optional installed-package profiles `fishnet_4_7_3_unity66` and `steamworks_net_2025_165_0_unity66_windows_x64` support the installer-qualified dependency graph. FishNet's official tag 4.7.3 has UPM version 4.7.2 and prepares as 4.7.3-geurts.1; exact contexts come from commit 73f30cf2425dc808a4f463f0a233d386010810b3. Latest upstream 4.7.4 has missing Yak methods and is not admitted. Steamworks.NET 2025.165.0 (SDK 1.65) prepares as 2025.165.1-geurts.1, retaining native binaries/signatures, callback roots and all upstream members. The newest verified compatible source is selected by Multiplayer's release metadata, not by a floating version or this profile name.
+
+Prepare privately, retain originals/notices/GUIDs and adopt through the existing relative native UPM owner. Unknown or changed contexts remain blocks. No runtime/native Steam initialization or package acquisition is performed by these profiles. Compilation, actual native C# preparation and focused host/client checks are recorded in Validation.json; source admission alone is insufficient.

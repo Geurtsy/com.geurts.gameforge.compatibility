@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.0 - 2026-11-11
+
+- Add exact optional FishNet tag 4.7.3 and Steamworks.NET 2025.165.0 compiler compatibility profiles for the reviewed Multiplayer installation graph, with retained originals, notices and metadata. Preserve custom maintained sources and block unreviewed upstream versions.
+
 ## 0.3.0
 
 - Remove source, prepared-output, manifest and release-evidence checksum gates. Retain package identity/version, patch contexts/counts, file observations, original retention, native/compiler and zero-warning acceptance. Legacy profile digests are ignored; preparation inventories advance to format 2.
