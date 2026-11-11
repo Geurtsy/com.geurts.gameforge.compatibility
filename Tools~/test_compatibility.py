@@ -24,6 +24,12 @@ class PreparationSafetyTests(unittest.TestCase):
             self.assertFalse((self.root/'refused').exists())
             (self.source/'owned.cs').write_bytes(self.raw)
 
+    def test_mixed_patch_contexts_cannot_be_admitted_as_prepared(self):
+        (self.source/'owned.cs').write_text('API_OLD\nAPI_NEW\n')
+        with self.assertRaisesRegex(ValueError,'Mixed original/prepared'):
+            core.prepare('authored_test',self.source,self.root/'mixed')
+        self.assertFalse((self.root/'mixed').exists())
+
     def setUp(self):
         self.temp=tempfile.TemporaryDirectory(prefix='ggfc-')
         self.root=Path(self.temp.name); self.source=self.root/'source';self.source.mkdir()

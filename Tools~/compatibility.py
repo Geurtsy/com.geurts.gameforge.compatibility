@@ -108,7 +108,12 @@ def manifest_value(text,key):
 
 def is_applied(text,op):
     kind=op['kind'];before=op.get('before','');after=op.get('after','')
-    if kind=='replace':return bool(after) and text.count(after)==op.get('expectedMatches',1)
+    if op.get('expectedMatches',0)<1:raise ValueError('A positive expected match count is required')
+    if kind=='replace':
+        prepared=text.count(after) if after else 0
+        original=(text.replace(after,'') if after else text).count(before) if before else 0
+        if prepared and original:raise ValueError('Mixed original/prepared patch contexts are ambiguous; source was retained')
+        return prepared==op['expectedMatches'] and original==0
     if kind in ('guard_api_line','prepend_unity66_branch'):return '#if UNITY_6000_6_OR_NEWER' in text and bool(after) and after in text
     if kind=='development_build_runtime':return 'if (Debug.isDebugBuild) {' in text
     if kind=='loaded_assembly_path':return 'AssemblyExtension.GetLoadedAssemblyPath(' in text and 'if (!string.IsNullOrEmpty(' in text

@@ -11,10 +11,15 @@ namespace Geurts.GameForge.Compatibility.Editor
         /// <summary>Recognizes the declared prepared context without consulting a content digest.</summary>
         internal static bool IsApplied(string text, CompatibilityOperation operation)
         {
+            if (operation.expectedMatches < 1) throw new InvalidDataException("A positive expected match count is required.");
             string before = operation.before ?? "", after = operation.after ?? "";
             switch (operation.kind)
             {
-                case "replace": return after.Length > 0 && Regex.Matches(text, Regex.Escape(after)).Count == operation.expectedMatches;
+                case "replace":
+                    int prepared = after.Length > 0 ? Regex.Matches(text, Regex.Escape(after)).Count : 0;
+                    int original = before.Length > 0 ? Regex.Matches(after.Length > 0 ? text.Replace(after, "") : text, Regex.Escape(before)).Count : 0;
+                    if (prepared > 0 && original > 0) throw new InvalidDataException("Mixed original/prepared patch contexts are ambiguous; source was retained.");
+                    return prepared == operation.expectedMatches && original == 0;
                 case "guard_api_line":
                 case "prepend_unity66_branch": return text.Contains("#if UNITY_6000_6_OR_NEWER") && after.Length > 0 && text.Contains(after);
                 case "development_build_runtime": return text.Contains("if (Debug.isDebugBuild) {");

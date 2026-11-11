@@ -69,6 +69,15 @@ namespace Geurts.GameForge.Compatibility.Editor.Tests
             Assert.That(File.ReadAllText(Path.Combine(_source, "Reviewed.cs")), Is.EqualTo("// user change\n"));
         }
 
+        /// <summary>Removing digests never makes mixed original/prepared source a completed repair.</summary>
+        [Test]
+        public void MixedPatchContextsAreRefusedBeforeWriting()
+        {
+            File.WriteAllText(Path.Combine(_source, "Reviewed.cs"), Before + After);
+            Assert.That(Prepare().Error, Does.Contain("Mixed original/prepared"));
+            Assert.That(Directory.Exists(_output), Is.False);
+        }
+
         /// <summary>A repaired source is idempotent and does not create another private copy.</summary>
         [Test]
         public void AlreadyCompatibleCreatesNoWorkspace()
