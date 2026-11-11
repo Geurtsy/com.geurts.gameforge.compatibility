@@ -23,7 +23,8 @@ for path in root.rglob('*'):
         assert relative.parts[0]=='Documentation~',str(relative)+': binary exception is limited to documentation evidence'
         assert raw.startswith(b'\xff\xd8') and raw.endswith(b'\xff\xd9') if path.suffix.lower()=='.jpg' else raw.startswith(b'\x89PNG\r\n\x1a\n'),str(relative)+': invalid image evidence'
         continue
-    assert b'\n' not in raw.replace(b'\r\n',b''),str(relative)+': LF/mixed authoring'
+    if relative.as_posix() not in release['historicalDocuments']:
+        assert b'\n' not in raw.replace(b'\r\n',b''),str(relative)+': LF/mixed authoring'
     text=raw.decode('utf-8')
     if path.suffix=='.cs' and relative.parts[0]=='Editor':
         assert 'IMPORTANT:' in text and '/// <summary>' in text,str(relative)
