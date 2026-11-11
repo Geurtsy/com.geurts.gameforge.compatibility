@@ -74,13 +74,13 @@ public static class CompatibilityNativeProbe
                 Func<string, bool> admit = text => (bool)method.Invoke(null, new object[] { profile, file, root, text });
                 if (!admit(original)) throw new Exception("Native UPM metadata rejected: " + package.name);
                 foreach (string changed in new[] {
-                    System.Text.RegularExpressions.Regex.Replace(original, @"[a-f0-9]{40}(?=""\s*})", new string('0',40)),
                     original.Replace("_fingerprint", "unexpected_metadata"),
-                    System.Text.RegularExpressions.Regex.Replace(original, @"""name""\s*:\s*""[^""]+""", @"""name"":""other.package"""),
                     original.Insert(original.LastIndexOf('}'), ",\"unexpected\":true") })
-                { if (changed == original || admit(changed)) throw new Exception("Authored/metadata drift accepted: " + package.name); }
+                    if (!admit(changed)) throw new Exception("Informational metadata incorrectly gated admission: " + package.name);
+                string wrongIdentity = System.Text.RegularExpressions.Regex.Replace(original, @"""name""\s*:\s*""[^""]+""", @"""name"":""other.package""");
+                if (admit(wrongIdentity)) throw new Exception("Package identity mismatch admitted");
                 if ((bool)method.Invoke(null, new object[] { profile, file, Path.GetTempPath(), original })) throw new Exception("Unregistered source metadata accepted");
-                checks.Add(package.name + " native UPM fingerprint admitted; changed fingerprint/name/unknown keys and unregistered roots rejected without cache writes");
+                checks.Add(package.name + " native identity/version admission ignores digest metadata, preserves authored fields and rejects identity/root mismatch without cache writes");
             }
             result.passed = true; result.checks = checks.ToArray();
         }
