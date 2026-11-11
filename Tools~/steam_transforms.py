@@ -18,6 +18,10 @@ def split_arguments(parameters):
     return ', '.join(result)
 
 def bindings(source, expected_methods):
+    sdk165_header = '#if UNITY_7000_0_OR_NEWER\n\t#if UNITY_EDITOR_64 || (UNITY_STANDALONE && !UNITY_EDITOR)\n\t\t#define STEAMWORKS_X64\n\t#elif UNITY_EDITOR_32 || (UNITY_STANDALONE && !UNITY_EDITOR)\n\t\t#define STEAMWORKS_X86\n\t#endif\n#else\n\t#if UNITY_EDITOR_64 || (UNITY_STANDALONE && !UNITY_EDITOR && UNITY_64)\n\t\t#define STEAMWORKS_X64\n\t#elif UNITY_EDITOR_32 || (UNITY_STANDALONE && !UNITY_EDITOR && !UNITY_64)\n\t\t#define STEAMWORKS_X86\n\t#endif\n#endif'
+    if "#if UNITY_7000_0_OR_NEWER" in source:
+        if source.count(sdk165_header)!=1:raise ValueError("Unexpected SDK 1.65 pointer header")
+        source=source.replace(sdk165_header,'#if UNITY_EDITOR_64\n    #define STEAMWORKS_X64\n#endif',1)
     footer='\t}\n}\n\n#endif // !DISABLESTEAMWORKS\n'
     if not source.endswith(footer):raise ValueError('Unrecognized upstream binding footer')
     split=source.index('#region')

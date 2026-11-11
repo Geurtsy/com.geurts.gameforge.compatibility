@@ -1,6 +1,6 @@
 {
   "formatVersion": 1,
-  "packageVersion": "0.2.0",
+  "packageVersion": "0.4.0",
   "normalization": "Strict UTF-8; optional BOM stripped only for normalized hashes; CRLF/LF/CR to LF, no trimming; retain source BOM and consistent newline convention in private outputs.",
   "profiles": [
     {
@@ -2622,6 +2622,1556 @@
               "kind": "replace",
               "before": "  \"name\": \"com.unity.shadergraph\",\n  \"description\": \"The Shader Graph package adds a visual Shader editing tool to Unity. You can use this tool to create Shaders in a visual way instead of writing code. Specific render pipelines can implement specific graph features. Currently, both the High Definition Rendering Pipeline and the Universal Rendering Pipeline support Shader Graph.\",\n  \"version\": \"17.6.0\",\n  \"displayName\": \"Shader Graph\",\n  \"dependencies\": {\n",
               "after": "  \"name\": \"com.unity.shadergraph\",\n  \"description\": \"The Shader Graph package adds a visual Shader editing tool to Unity. You can use this tool to create Shaders in a visual way instead of writing code. Specific render pipelines can implement specific graph features. Currently, both the High Definition Rendering Pipeline and the Universal Rendering Pipeline support Shader Graph.\",\n  \"version\": \"17.6.1-geurts.1\",\n  \"displayName\": \"Shader Graph\",\n  \"dependencies\": {\n",
+              "expectedMatches": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identifier": "fishnet_4_7_3_unity66",
+      "name": "FishNet 4.7.3 / Unity 6.6 reviewed compiler compatibility",
+      "sourceVersion": "4.7.2",
+      "outputVersion": "4.7.3-geurts.1",
+      "versionMarker": "package.json",
+      "versionMarkerContains": "\"com.firstgeargames.fishnet\"",
+      "notice": "Exact official FishNet 4.7.3 commit 73f30cf2425dc808a4f463f0a233d386010810b3; its upstream UPM manifest says 4.7.2. Independently maintained API/default/serialization-intent repairs match the prior qualified private source changes for existing C# members. No vendor source is redistributed; notices, metadata and all other members are retained. Latest 4.7.4 has upstream Yak compiler errors and is not admitted. Source admission is not native/network/compiler acceptance.",
+      "privateLicensedSource": false,
+      "optionalInstalledPackageIdentity": "com.firstgeargames.fishnet",
+      "requiredNativeTarget": "",
+      "files": [
+        {
+          "path": "CodeGenerating/Helpers/GeneralHelper.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "        public TypeReference ActionT3_TypeRef;\n        public MethodReference ActionT2Constructor_MethodRef;\n        public MethodReference ActionT3Constructor_MethodRef;\n        public TypeReference ObjectCaches_TypeRef;\n        private Dictionary<Type, TypeReference> _importedTypeReferences = new();\n        private Dictionary<FieldDefinition, FieldReference> _importedFieldReferences = new();\n        private Dictionary<MethodReference, MethodDefinition> _methodReferenceResolves = new();\n",
+              "after": "        public TypeReference ActionT3_TypeRef;\n        public MethodReference ActionT2Constructor_MethodRef;\n        public MethodReference ActionT3Constructor_MethodRef;\n        public TypeReference ObjectCaches_TypeRef = default;\n        private Dictionary<Type, TypeReference> _importedTypeReferences = new();\n        private Dictionary<FieldDefinition, FieldReference> _importedFieldReferences = new();\n        private Dictionary<MethodReference, MethodDefinition> _methodReferenceResolves = new();\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "CodeGenerating/Helpers/ReaderImports.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "        public TypeReference PooledReader_TypeRef;\n        public TypeReference Reader_TypeRef;\n        public TypeReference NetworkConnection_TypeRef;\n        public MethodReference PooledReader_ReadNetworkBehaviour_MethodRef;\n        public MethodReference Reader_ReadPackedWhole_MethodRef;\n        public MethodReference Reader_ReadDictionary_MethodRef;\n        public MethodReference Reader_ReadList_MethodRef;\n",
+              "after": "        public TypeReference PooledReader_TypeRef;\n        public TypeReference Reader_TypeRef;\n        public TypeReference NetworkConnection_TypeRef;\n        public MethodReference PooledReader_ReadNetworkBehaviour_MethodRef = default;\n        public MethodReference Reader_ReadPackedWhole_MethodRef;\n        public MethodReference Reader_ReadDictionary_MethodRef;\n        public MethodReference Reader_ReadList_MethodRef;\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "CodeGenerating/Helpers/WriterImports.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "        #region Reflection references.\n        public MethodReference WriterPool_GetWriter_MethodRef;\n        public MethodReference WriterPool_GetWriterLength_MethodRef;\n        public MethodReference Writer_WritePackedWhole_Signed_MethodRef;\n        public MethodReference Writer_WritePackedWhole_Unsigned_MethodRef;\n        public TypeReference PooledWriter_TypeRef;\n        public TypeReference Writer_TypeRef;\n        public MethodReference PooledWriter_Dispose_MethodRef;\n",
+              "after": "        #region Reflection references.\n        public MethodReference WriterPool_GetWriter_MethodRef;\n        public MethodReference WriterPool_GetWriterLength_MethodRef;\n        public MethodReference Writer_WritePackedWhole_Signed_MethodRef = default;\n        public MethodReference Writer_WritePackedWhole_Unsigned_MethodRef = default;\n        public TypeReference PooledWriter_TypeRef;\n        public TypeReference Writer_TypeRef;\n        public MethodReference PooledWriter_Dispose_MethodRef;\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "CodeGenerating/Processing/Rpc/CreatedRpc.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "        public MethodDefinition WriterMethodDef;\n        public MethodDefinition ReaderMethodDef;\n        public MethodDefinition LogicMethodDef;\n        public MethodDefinition RedirectMethodDef;\n        public bool RunLocally;\n        public RpcType RpcType => AttributeData.RpcType;\n        public CustomAttribute Attribute => AttributeData.Attribute;\n",
+              "after": "        public MethodDefinition WriterMethodDef;\n        public MethodDefinition ReaderMethodDef;\n        public MethodDefinition LogicMethodDef;\n        public MethodDefinition RedirectMethodDef = default;\n        public bool RunLocally;\n        public RpcType RpcType => AttributeData.RpcType;\n        public CustomAttribute Attribute => AttributeData.Attribute;\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Demos/Benchmarks/NetworkTransform/Scripts/MoveRandomlyNonPhysics.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "        {\n            public Vector3 Position;\n            public Vector3 Eulers;\n        }\n\n        [SerializeField]\n        private bool _isActive = true;\n        [SerializeField]\n        private bool _is2d;\n        [Header(\"Changes\")]\n        [SerializeField]\n        [Range(0, 3)]\n",
+              "after": "        {\n            public Vector3 Position;\n            public Vector3 Eulers;\n            /// <summary>Creates a complete authored movement goal while retaining zero defaults for serialized/default values.</summary>\n            public GoalData(Vector3 position, Vector3 eulers) { Position = position; Eulers = eulers; }\n        }\n\n        [SerializeField]\n        private bool _isActive = true;\n        [SerializeField]\n        private bool _is2d = default;\n        [Header(\"Changes\")]\n        [SerializeField]\n        [Range(0, 3)]\n",
+              "expectedMatches": 1
+            },
+            {
+              "kind": "replace",
+              "before": "        private float _delayBetweenMovements = 1.5f;\n        [SerializeField]\n        private float _yOffsetPerInstance = 0f;\n        [SerializeField]\n        private bool _randomMovement = true;\n        [SerializeField]\n",
+              "after": "        private float _delayBetweenMovements = 1.5f;\n        [SerializeField]\n        private float _yOffsetPerInstance = 0f;\n        /// <summary>Gets the stored vertical offset setting; this baseline does not apply it to movement.</summary>\n        public float ConfiguredYOffsetPerInstance => _yOffsetPerInstance;\n        [SerializeField]\n        private bool _randomMovement = true;\n        [SerializeField]\n",
+              "expectedMatches": 1
+            },
+            {
+              "kind": "replace",
+              "before": "        private Vector3 _goalPosition;\n        // Rotation to move towards.\n        private Quaternion _goalRotation;\n        private Quaternion _lastRot;\n        private int _nextGoalDataIndex = 0;\n        private float _nextMoveTime = float.MinValue;\n\n",
+              "after": "        private Vector3 _goalPosition;\n        // Rotation to move towards.\n        private Quaternion _goalRotation;\n        private int _nextGoalDataIndex = 0;\n        private float _nextMoveTime = float.MinValue;\n\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Demos/Benchmarks/NetworkTransform/Scripts/PrefabSpawner.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "    {\n        [Header(\"General\")]\n        [SerializeField]\n        private NetworkObject _prefab;\n        [Header(\"Spawning\")]\n        [SerializeField]\n        private int _count = 500;\n        [Header(\"Display\")]\n        [SerializeField]\n        private Text _displayText;\n\n        // [SerializeField]\n        // private float _xyRange = 15f;\n",
+              "after": "    {\n        [Header(\"General\")]\n        [SerializeField]\n        private NetworkObject _prefab = default;\n        [Header(\"Spawning\")]\n        [SerializeField]\n        private int _count = 500;\n        [Header(\"Display\")]\n        [SerializeField]\n        private Text _displayText = default;\n\n        // [SerializeField]\n        // private float _xyRange = 15f;\n",
+              "expectedMatches": 1
+            },
+            {
+              "kind": "replace",
+              "before": "            if (_resetBandwidthTime != float.NegativeInfinity && Time.time >= _resetBandwidthTime)\n            {\n                _resetBandwidthTime = float.NegativeInfinity;\n                BandwidthDisplay bd = FindObjectOfType<BandwidthDisplay>();\n                if (bd != null)\n                {\n                    bd.ResetAverages();\n",
+              "after": "            if (_resetBandwidthTime != float.NegativeInfinity && Time.time >= _resetBandwidthTime)\n            {\n                _resetBandwidthTime = float.NegativeInfinity;\n                BandwidthDisplay bd = FindAnyObjectByType<BandwidthDisplay>();\n                if (bd != null)\n                {\n                    bd.ResetAverages();\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Demos/ColliderRollback/Scripts/Rollback Visualization/RollbackVisualizer.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "    public class RollbackVisualizer : NetworkBehaviour\n    {\n        [SerializeField]\n        private GameObject _originalPrefab;\n        [SerializeField]\n        private GameObject _rollbackPrefab;\n        [SerializeField]\n        private TextCanvas _textCanvasPrefab;\n\n        /// <summary>\n        /// Shows difference between where object was when client shot it, and where it was after rollback.\n",
+              "after": "    public class RollbackVisualizer : NetworkBehaviour\n    {\n        [SerializeField]\n        private GameObject _originalPrefab = default;\n        [SerializeField]\n        private GameObject _rollbackPrefab = default;\n        [SerializeField]\n        private TextCanvas _textCanvasPrefab = default;\n\n        /// <summary>\n        /// Shows difference between where object was when client shot it, and where it was after rollback.\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Demos/ColliderRollback/Scripts/Rollback Visualization/TextCanvas.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "    public class TextCanvas : MonoBehaviour\n    {\n        [SerializeField]\n        private Text _text;\n        private static TextCanvas _instance;\n\n        private void Awake()\n",
+              "after": "    public class TextCanvas : MonoBehaviour\n    {\n        [SerializeField]\n        private Text _text = default;\n        private static TextCanvas _instance;\n\n        private void Awake()\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Demos/HashGrid/Scripts/GridSpawner.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "    public class GridSpawner : NetworkBehaviour\n    {\n        [SerializeField]\n        private NetworkObject _staticPrefab;\n        [SerializeField]\n        private NetworkObject _movingPrefab;\n        [SerializeField]\n        private int _movingCount = 100;\n        [SerializeField]\n",
+              "after": "    public class GridSpawner : NetworkBehaviour\n    {\n        [SerializeField]\n        private NetworkObject _staticPrefab = default;\n        [SerializeField]\n        private NetworkObject _movingPrefab = default;\n        [SerializeField]\n        private int _movingCount = 100;\n        [SerializeField]\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Demos/HashGrid/Scripts/MoveRandomly.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "    {\n        // Colors green for client.\n        [SerializeField]\n        private Renderer _renderer;\n\n        // How quickly to move over 1s.\n        private float _moveRate = 0.5f;\n",
+              "after": "    {\n        // Colors green for client.\n        [SerializeField]\n        private Renderer _renderer = default;\n\n        // How quickly to move over 1s.\n        private float _moveRate = 0.5f;\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Demos/Prediction/Rigidbody/Scripts/RigidbodyPrediction.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "        #endregion\n\n        [SerializeField]\n        private Rigidbody _frontWheelRigidbody;\n        [SerializeField]\n        private Rigidbody _rearWheelRigidbody;\n        [SerializeField]\n        private float _boostDuration = 1f;\n        [SerializeField]\n",
+              "after": "        #endregion\n\n        [SerializeField]\n        private Rigidbody _frontWheelRigidbody = default;\n        [SerializeField]\n        private Rigidbody _rearWheelRigidbody = default;\n        [SerializeField]\n        private float _boostDuration = 1f;\n        [SerializeField]\n",
+              "expectedMatches": 1
+            },
+            {
+              "kind": "replace",
+              "before": "        /// <summary>\n        /// Next tick the controller is allowed to predicted fire.\n        /// </summary>\n        private uint _nextAllowedFireTick;\n\n        private void Awake()\n        {\n",
+              "after": "        /// <summary>\n        /// Next tick the controller is allowed to predicted fire.\n        /// </summary>\n\n        private void Awake()\n        {\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Demos/SceneManager (Old Examples)/Scripts/PlayerController.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "    public class PlayerController : NetworkBehaviour\n    {\n        [SerializeField]\n        private GameObject _camera;\n        [SerializeField]\n        private float _moveRate = 4f;\n        [SerializeField]\n",
+              "after": "    public class PlayerController : NetworkBehaviour\n    {\n        [SerializeField]\n        private GameObject _camera = default;\n        [SerializeField]\n        private float _moveRate = 4f;\n        [SerializeField]\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Demos/SceneManager (Old Examples)/Scripts/SceneLoaderExample.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "        /// </summary>\n        [Tooltip(\"True to move all connection objects (clients).\")]\n        [SerializeField]\n        private bool _moveAllObjects;\n        /// <summary>\n        /// True to replace current scenes with new scenes. First scene loaded will become active scene.\n        /// </summary>\n",
+              "after": "        /// </summary>\n        [Tooltip(\"True to move all connection objects (clients).\")]\n        [SerializeField]\n        private bool _moveAllObjects = default;\n        /// <summary>\n        /// True to replace current scenes with new scenes. First scene loaded will become active scene.\n        /// </summary>\n",
+              "expectedMatches": 1
+            },
+            {
+              "kind": "replace",
+              "before": "        /// </summary>\n        [Tooltip(\"True to only unload for the connectioning causing the trigger.\")]\n        [SerializeField]\n        private bool _connectionOnly;\n        /// <summary>\n        /// True to automatically unload the loaded scenes when no more connections are using them.\n        /// </summary>\n",
+              "after": "        /// </summary>\n        [Tooltip(\"True to only unload for the connectioning causing the trigger.\")]\n        [SerializeField]\n        private bool _connectionOnly = default;\n        /// <summary>\n        /// True to automatically unload the loaded scenes when no more connections are using them.\n        /// </summary>\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Demos/SceneManager (Old Examples)/Scripts/SceneUnloaderExample.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "        /// </summary>\n        [Tooltip(\"True to only unload for the connectioning causing the trigger.\")]\n        [SerializeField]\n        private bool _connectionOnly;\n        /// <summary>\n        /// True to unload unused scenes.\n        /// </summary>\n",
+              "after": "        /// </summary>\n        [Tooltip(\"True to only unload for the connectioning causing the trigger.\")]\n        [SerializeField]\n        private bool _connectionOnly = default;\n        /// <summary>\n        /// True to unload unused scenes.\n        /// </summary>\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Demos/SceneManager/Additive Scenes/Scripts/Player.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "    public class Player : NetworkBehaviour\n    {\n        [SerializeField]\n        private Transform _ownerObjects;\n        [SerializeField]\n        private float _moveRate = 2f;\n        private List<Waypoint> _wayPoints = new();\n",
+              "after": "    public class Player : NetworkBehaviour\n    {\n        [SerializeField]\n        private Transform _ownerObjects = default;\n        [SerializeField]\n        private float _moveRate = 2f;\n        private List<Waypoint> _wayPoints = new();\n",
+              "expectedMatches": 1
+            },
+            {
+              "kind": "replace",
+              "before": "            if (!IsServerStarted)\n                return false;\n            \n            _wayPoints = FindObjectsOfType<Waypoint>().ToList();\n            /* There are expected 4 waypoints in this test -- if only\n             * one is found then the other scenes did not load yet. */\n            if (_wayPoints.Count != 4)\n",
+              "after": "            if (!IsServerStarted)\n                return false;\n            \n            _wayPoints = FindObjectsByType<Waypoint>().ToList();\n            /* There are expected 4 waypoints in this test -- if only\n             * one is found then the other scenes did not load yet. */\n            if (_wayPoints.Count != 4)\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Demos/Scripts/NetworkHudCanvases.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "        /// </summary>\n        [Tooltip(\"Color when socket is stopped.\")]\n        [SerializeField]\n        private Color _stoppedColor;\n        /// <summary>\n        /// Color when socket is changing.\n        /// </summary>\n        [Tooltip(\"Color when socket is changing.\")]\n        [SerializeField]\n        private Color _changingColor;\n        /// <summary>\n        /// Color when socket is started.\n        /// </summary>\n        [Tooltip(\"Color when socket is started.\")]\n        [SerializeField]\n        private Color _startedColor;\n        [Header(\"Indicators\")]\n        /// <summary>\n        /// Indicator for server state.\n",
+              "after": "        /// </summary>\n        [Tooltip(\"Color when socket is stopped.\")]\n        [SerializeField]\n        private Color _stoppedColor = default;\n        /// <summary>\n        /// Color when socket is changing.\n        /// </summary>\n        [Tooltip(\"Color when socket is changing.\")]\n        [SerializeField]\n        private Color _changingColor = default;\n        /// <summary>\n        /// Color when socket is started.\n        /// </summary>\n        [Tooltip(\"Color when socket is started.\")]\n        [SerializeField]\n        private Color _startedColor = default;\n        [Header(\"Indicators\")]\n        /// <summary>\n        /// Indicator for server state.\n",
+              "expectedMatches": 1
+            },
+            {
+              "kind": "replace",
+              "before": "        {\n#if !ENABLE_INPUT_SYSTEM\n            SetEventSystem();\n            BaseInputModule inputModule = FindObjectOfType<BaseInputModule>();\n            if (inputModule == null)\n                gameObject.AddComponent<StandaloneInputModule>();\n#else\n",
+              "after": "        {\n#if !ENABLE_INPUT_SYSTEM\n            SetEventSystem();\n            BaseInputModule inputModule = FindAnyObjectByType<BaseInputModule>();\n            if (inputModule == null)\n                gameObject.AddComponent<StandaloneInputModule>();\n#else\n",
+              "expectedMatches": 1
+            },
+            {
+              "kind": "replace",
+              "before": "            _clientIndicator.transform.gameObject.SetActive(false);\n#endif\n\n            _networkManager = FindObjectOfType<NetworkManager>();\n            if (_networkManager == null)\n            {\n                Debug.LogError(\"NetworkManager not found, HUD will not function.\");\n",
+              "after": "            _clientIndicator.transform.gameObject.SetActive(false);\n#endif\n\n            _networkManager = FindAnyObjectByType<NetworkManager>();\n            if (_networkManager == null)\n            {\n                Debug.LogError(\"NetworkManager not found, HUD will not function.\");\n",
+              "expectedMatches": 1
+            },
+            {
+              "kind": "replace",
+              "before": "#if !ENABLE_INPUT_SYSTEM\n            if (_eventSystem != null)\n                return;\n            _eventSystem = FindObjectOfType<EventSystem>();\n            if (_eventSystem == null)\n                _eventSystem = gameObject.AddComponent<EventSystem>();\n#endif\n",
+              "after": "#if !ENABLE_INPUT_SYSTEM\n            if (_eventSystem != null)\n                return;\n            _eventSystem = FindAnyObjectByType<EventSystem>();\n            if (_eventSystem == null)\n                _eventSystem = gameObject.AddComponent<EventSystem>();\n#endif\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Runtime/Connection/NetworkConnection.Prediction.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "#if UNITY_EDITOR || DEVELOPMENT_BUILD\n#define DEVELOPMENT\n#endif\nusing FishNet.Managing;\n",
+              "after": "#if UNITY_EDITOR || UNITY_ENABLE_CHECKS || UNITY_INCLUDE_INSTRUMENTATION\n#define DEVELOPMENT\n#endif\nusing FishNet.Managing;\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Runtime/Generated/Component/NetworkAnimator/NetworkAnimator.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "#if UNITY_EDITOR || DEVELOPMENT_BUILD\n#define DEVELOPMENT\n#endif\nusing FishNet.Component.Transforming;\n",
+              "after": "#if UNITY_EDITOR || UNITY_ENABLE_CHECKS || UNITY_INCLUDE_INSTRUMENTATION\n#define DEVELOPMENT\n#endif\nusing FishNet.Component.Transforming;\n",
+              "expectedMatches": 1
+            },
+            {
+              "kind": "replace",
+              "before": "        /// </summary>\n        [Tooltip(\"True to synchronize changes even when the animator component is disabled.\")]\n        [SerializeField]\n        private bool _synchronizeWhenDisabled;\n        /// <summary>\n        /// True to smooth float value changes for spectators.\n        /// </summary>\n",
+              "after": "        /// </summary>\n        [Tooltip(\"True to synchronize changes even when the animator component is disabled.\")]\n        [SerializeField]\n        private bool _synchronizeWhenDisabled = default;\n        /// <summary>\n        /// True to smooth float value changes for spectators.\n        /// </summary>\n",
+              "expectedMatches": 1
+            },
+            {
+              "kind": "replace",
+              "before": "        /// </summary>\n        [Tooltip(\"True to synchronize server results back to owner. Typically used when you are changing animations on the server and are relying on the server response to update the clients animations.\")]\n        [SerializeField]\n        private bool _sendToOwner;\n        /// <summary>\n        /// Channel for continuous parameter updates (floats, layer weights, speed). State changes and triggers always send reliably regardless of this setting.\n        /// </summary>\n",
+              "after": "        /// </summary>\n        [Tooltip(\"True to synchronize server results back to owner. Typically used when you are changing animations on the server and are relying on the server response to update the clients animations.\")]\n        [SerializeField]\n        private bool _sendToOwner = default;\n        /// <summary>\n        /// Channel for continuous parameter updates (floats, layer weights, speed). State changes and triggers always send reliably regardless of this setting.\n        /// </summary>\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Runtime/Generated/Component/NetworkTransform/NetworkTransform.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "#if UNITY_EDITOR || DEVELOPMENT_BUILD\n#define DEVELOPMENT\n#endif\nusing FishNet.Connection;\n",
+              "after": "#if UNITY_EDITOR || UNITY_ENABLE_CHECKS || UNITY_INCLUDE_INSTRUMENTATION\n#define DEVELOPMENT\n#endif\nusing FishNet.Connection;\n",
+              "expectedMatches": 1
+            },
+            {
+              "kind": "replace",
+              "before": "        /// </summary>\n        [Tooltip(\"True to enable teleport threshhold.\")]\n        [SerializeField]\n        private bool _enableTeleport;\n        /// <summary>\n        /// How far the transform must travel in a single update to cause a teleport rather than smoothing. Using 0f will teleport every update.\n        /// </summary>\n",
+              "after": "        /// </summary>\n        [Tooltip(\"True to enable teleport threshhold.\")]\n        [SerializeField]\n        private bool _enableTeleport = default;\n        /// <summary>\n        /// How far the transform must travel in a single update to cause a teleport rather than smoothing. Using 0f will teleport every update.\n        /// </summary>\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Runtime/Generated/Component/Prediction/NetworkColliderBase.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "        /// True if colliders have been searched for at least once.\n        /// We cannot check the null state on _colliders because Unity has a habit of initializing collections on it's own.\n        /// </summary>\n        private bool _collidersFound;\n        /// <summary>\n        /// Last layer of the gameObject.\n        /// </summary>\n",
+              "after": "        /// True if colliders have been searched for at least once.\n        /// We cannot check the null state on _colliders because Unity has a habit of initializing collections on it's own.\n        /// </summary>\n        private bool _collidersFound = default;\n        /// <summary>\n        /// Last layer of the gameObject.\n        /// </summary>\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Runtime/Generated/Component/Prediction/OfflineRigidbody.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "        /// </summary>\n        [Tooltip(\"Type of prediction movement which is being used.\")]\n        [SerializeField]\n        private RigidbodyType _rigidbodyType;\n        /// <summary>\n        /// True to also get rigidbody components within children.\n        /// </summary>\n        [Tooltip(\"True to also get rigidbody components within children.\")]\n        [SerializeField]\n        private bool _getInChildren;\n        #endregion\n\n        #region Private.\n",
+              "after": "        /// </summary>\n        [Tooltip(\"Type of prediction movement which is being used.\")]\n        [SerializeField]\n        private RigidbodyType _rigidbodyType = default;\n        /// <summary>\n        /// True to also get rigidbody components within children.\n        /// </summary>\n        [Tooltip(\"True to also get rigidbody components within children.\")]\n        [SerializeField]\n        private bool _getInChildren = default;\n        #endregion\n\n        #region Private.\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Runtime/Generated/Component/Utility/BandwidthDisplay.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "        /// </summary>\n        [Tooltip(\"True to operate while in release. This may cause allocations and impact performance.\")]\n        [SerializeField]\n        private bool _runInRelease;\n        [Header(\"Timing\")]\n        /// <summary>\n        /// Number of seconds used to gather data per second. Lower values will show more up to date usage per second while higher values provide a better over-all estimate.\n",
+              "after": "        /// </summary>\n        [Tooltip(\"True to operate while in release. This may cause allocations and impact performance.\")]\n        [SerializeField]\n        private bool _runInRelease = default;\n        /// <summary>Exposes the retained release-build statistics preference in every execution context.</summary>\n        public bool ConfiguredRunInRelease => _runInRelease;\n        [Header(\"Timing\")]\n        /// <summary>\n        /// Number of seconds used to gather data per second. Lower values will show more up to date usage per second while higher values provide a better over-all estimate.\n",
+              "expectedMatches": 1
+            },
+            {
+              "kind": "replace",
+              "before": "            return;\n            #endif\n            // If release build, check if able to run in release.\n            #if !DEVELOPMENT_BUILD && !UNITY_EDITOR\n            if (!_runInRelease)\n                return;\n            #endif\n\n",
+              "after": "            return;\n            #endif\n            // If release build, check if able to run in release.\n            #if !UNITY_INCLUDE_INSTRUMENTATION && !UNITY_EDITOR\n            if (!ConfiguredRunInRelease)\n                return;\n            #endif\n\n",
+              "expectedMatches": 1
+            },
+            {
+              "kind": "replace",
+              "before": "        }\n        #endif\n    }\n}",
+              "after": "        }\n        #endif\n    }\n}\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Runtime/Generated/Component/Utility/DefaultScene.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "        /// </summary>\n        [Tooltip(\"True to replace all scenes with the offline scene immediately.\")]\n        [SerializeField]\n        private bool _startInOffline;\n        /// <summary>\n        /// </summary>\n        [Tooltip(\"Scene to load when disconnected. Server and client will load this scene.\")]\n",
+              "after": "        /// </summary>\n        [Tooltip(\"True to replace all scenes with the offline scene immediately.\")]\n        [SerializeField]\n        private bool _startInOffline = default;\n        /// <summary>\n        /// </summary>\n        [Tooltip(\"Scene to load when disconnected. Server and client will load this scene.\")]\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Runtime/Generated/Component/Utility/DetachableNetworkTickSmoother.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "        /// </summary>\n        [Tooltip(\"Object to follow, and smooth towards.\")]\n        [SerializeField]\n        private Transform _followObject;\n        /// <summary>\n        /// How many ticks to interpolate over.\n        /// </summary>\n",
+              "after": "        /// </summary>\n        [Tooltip(\"Object to follow, and smooth towards.\")]\n        [SerializeField]\n        private Transform _followObject = default;\n        /// <summary>\n        /// How many ticks to interpolate over.\n        /// </summary>\n",
+              "expectedMatches": 1
+            },
+            {
+              "kind": "replace",
+              "before": "        /// </summary>\n        [Tooltip(\"True to enable teleport threshold.\")]\n        [SerializeField]\n        private bool _enableTeleport;\n        /// <summary>\n        /// How far the object must move between ticks to teleport rather than smooth.\n        /// </summary>\n        [Tooltip(\"How far the object must move between ticks to teleport rather than smooth.\")]\n        [Range(0f, ushort.MaxValue)]\n        [SerializeField]\n        private float _teleportThreshold;\n        /// <summary>\n        /// True to synchronize the position of the followObject.\n        /// </summary>\n",
+              "after": "        /// </summary>\n        [Tooltip(\"True to enable teleport threshold.\")]\n        [SerializeField]\n        private bool _enableTeleport = default;\n        /// <summary>\n        /// How far the object must move between ticks to teleport rather than smooth.\n        /// </summary>\n        [Tooltip(\"How far the object must move between ticks to teleport rather than smooth.\")]\n        [Range(0f, ushort.MaxValue)]\n        [SerializeField]\n        private float _teleportThreshold = default;\n        /// <summary>\n        /// True to synchronize the position of the followObject.\n        /// </summary>\n",
+              "expectedMatches": 1
+            },
+            {
+              "kind": "replace",
+              "before": "        /// </summary>\n        [Tooltip(\"True to synchronize the rotation of the followObject.\")]\n        [SerializeField]\n        private bool _synchronizeRotation;\n        /// <summary>\n        /// True to synchronize the scale of the followObject.\n        /// </summary>\n        [Tooltip(\"True to synchronize the scale of the followObject.\")]\n        [SerializeField]\n        private bool _synchronizeScale;\n        #endregion\n\n        #region Private.\n",
+              "after": "        /// </summary>\n        [Tooltip(\"True to synchronize the rotation of the followObject.\")]\n        [SerializeField]\n        private bool _synchronizeRotation = default;\n        /// <summary>\n        /// True to synchronize the scale of the followObject.\n        /// </summary>\n        [Tooltip(\"True to synchronize the scale of the followObject.\")]\n        [SerializeField]\n        private bool _synchronizeScale = default;\n        #endregion\n\n        #region Private.\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Runtime/Generated/Component/Utility/MonoTickSmoother.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "        /// </summary>\n        [Tooltip(\"GraphicalObject you wish to smooth.\")]\n        [SerializeField]\n        private Transform _graphicalObject;\n        /// <summary>\n        /// True to enable teleport threshhold.\n        /// </summary>\n        [Tooltip(\"True to enable teleport threshold.\")]\n        [SerializeField]\n        private bool _enableTeleport;\n        /// <summary>\n        /// How far the object must move between ticks to teleport rather than smooth.\n        /// </summary>\n        [Tooltip(\"How far the object must move between ticks to teleport rather than smooth.\")]\n        [Range(0f, ushort.MaxValue)]\n        [SerializeField]\n        private float _teleportThreshold;\n        #endregion\n\n        #region Private.\n",
+              "after": "        /// </summary>\n        [Tooltip(\"GraphicalObject you wish to smooth.\")]\n        [SerializeField]\n        private Transform _graphicalObject = default;\n        /// <summary>\n        /// True to enable teleport threshhold.\n        /// </summary>\n        [Tooltip(\"True to enable teleport threshold.\")]\n        [SerializeField]\n        private bool _enableTeleport = default;\n        /// <summary>\n        /// How far the object must move between ticks to teleport rather than smooth.\n        /// </summary>\n        [Tooltip(\"How far the object must move between ticks to teleport rather than smooth.\")]\n        [Range(0f, ushort.MaxValue)]\n        [SerializeField]\n        private float _teleportThreshold = default;\n        #endregion\n\n        #region Private.\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Runtime/Managing/Client/ClientManager.Broadcast.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "#if UNITY_EDITOR || DEVELOPMENT_BUILD\n#define DEVELOPMENT\n#endif\nusing FishNet.Broadcast;\n",
+              "after": "#if UNITY_EDITOR || UNITY_ENABLE_CHECKS || UNITY_INCLUDE_INSTRUMENTATION\n#define DEVELOPMENT\n#endif\nusing FishNet.Broadcast;\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Runtime/Managing/Client/ClientManager.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "#if UNITY_EDITOR || DEVELOPMENT_BUILD\n#define DEVELOPMENT\n#endif\nusing FishNet.Connection;\n",
+              "after": "#if UNITY_EDITOR || UNITY_ENABLE_CHECKS || UNITY_INCLUDE_INSTRUMENTATION\n#define DEVELOPMENT\n#endif\nusing FishNet.Connection;\n",
+              "expectedMatches": 1
+            },
+            {
+              "kind": "replace",
+              "before": "        /// <summary>\n        /// NetworkConnection the local client is using to send data to the server.\n        /// </summary>\n        public NetworkConnection Connection = NetworkManager.EmptyConnection;\n        /// <summary>\n        /// Handling and information for objects known to the local client.\n",
+              "after": "        /// <summary>\n        /// NetworkConnection the local client is using to send data to the server.\n        /// </summary>\n        [System.NonSerialized]\n        public NetworkConnection Connection = NetworkManager.EmptyConnection;\n        /// <summary>\n        /// Handling and information for objects known to the local client.\n",
+              "expectedMatches": 1
+            },
+            {
+              "kind": "replace",
+              "before": "        /// <summary>\n        /// All currently connected clients. This field only contains data while ServerManager.ShareIds is enabled.\n        /// </summary>\n        public Dictionary<int, NetworkConnection> Clients = new();\n        /// <summary>\n        /// NetworkManager for client.\n",
+              "after": "        /// <summary>\n        /// All currently connected clients. This field only contains data while ServerManager.ShareIds is enabled.\n        /// </summary>\n        [System.NonSerialized]\n        public Dictionary<int, NetworkConnection> Clients = new();\n        /// <summary>\n        /// NetworkManager for client.\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Runtime/Managing/Client/Object/ClientObjects.RpcLinks.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "#if UNITY_EDITOR || DEVELOPMENT_BUILD\n#define DEVELOPMENT\n#endif\nusing FishNet.Managing.Object;\n",
+              "after": "#if UNITY_EDITOR || UNITY_ENABLE_CHECKS || UNITY_INCLUDE_INSTRUMENTATION\n#define DEVELOPMENT\n#endif\nusing FishNet.Managing.Object;\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Runtime/Managing/Client/Object/ClientObjects.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "#if UNITY_EDITOR || DEVELOPMENT_BUILD\n#define DEVELOPMENT\n#endif\nusing FishNet.Connection;\n",
+              "after": "#if UNITY_EDITOR || UNITY_ENABLE_CHECKS || UNITY_INCLUDE_INSTRUMENTATION\n#define DEVELOPMENT\n#endif\nusing FishNet.Connection;\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Runtime/Managing/Debugging/PacketIdHistory.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "#if UNITY_EDITOR || DEVELOPMENT_BUILD\n#define DEVELOPMENT\n#endif\n#if DEVELOPMENT\n",
+              "after": "#if UNITY_EDITOR || UNITY_ENABLE_CHECKS || UNITY_INCLUDE_INSTRUMENTATION\n#define DEVELOPMENT\n#endif\n#if DEVELOPMENT\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Runtime/Managing/Logging/LevelLoggingConfiguration.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "#if UNITY_EDITOR || DEVELOPMENT_BUILD\n#define DEVELOPMENT\n#endif\nusing FishNet.Documenting;\n",
+              "after": "#if UNITY_EDITOR || UNITY_ENABLE_CHECKS || UNITY_INCLUDE_INSTRUMENTATION\n#define DEVELOPMENT\n#endif\nusing FishNet.Documenting;\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Runtime/Managing/NetworkManager.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "#if UNITY_EDITOR || DEVELOPMENT_BUILD\n#define DEVELOPMENT\n#endif\n#if UNITY_EDITOR\n",
+              "after": "#if UNITY_EDITOR || UNITY_ENABLE_CHECKS || UNITY_INCLUDE_INSTRUMENTATION\n#define DEVELOPMENT\n#endif\n#if UNITY_EDITOR\n",
+              "expectedMatches": 1
+            },
+            {
+              "kind": "replace",
+              "before": "        /// <summary>\n        /// Version of this release.\n        /// </summary>\n        public const string FISHNET_VERSION = \"4.7.2\";\n        /// <summary>\n        /// Maximum framerate allowed.\n        /// </summary>\n",
+              "after": "        /// <summary>\n        /// Version of this release.\n        /// </summary>\n        public const string FISHNET_VERSION = \"5.0.0-dreadvault.1\";\n        /// <summary>\n        /// Maximum framerate allowed.\n        /// </summary>\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Runtime/Managing/Object/ManagedObjects.Spawning.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "#if UNITY_EDITOR || DEVELOPMENT_BUILD\n#define DEVELOPMENT\n#endif\nusing System;\n",
+              "after": "#if UNITY_EDITOR || UNITY_ENABLE_CHECKS || UNITY_INCLUDE_INSTRUMENTATION\n#define DEVELOPMENT\n#endif\nusing System;\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Runtime/Managing/Object/ManagedObjects.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "#if UNITY_EDITOR || DEVELOPMENT_BUILD\n#define DEVELOPMENT\n#endif\nusing FishNet.Component.Observing;\n",
+              "after": "#if UNITY_EDITOR || UNITY_ENABLE_CHECKS || UNITY_INCLUDE_INSTRUMENTATION\n#define DEVELOPMENT\n#endif\nusing FishNet.Component.Observing;\n",
+              "expectedMatches": 1
+            },
+            {
+              "kind": "replace",
+              "before": "\n                /* Default logging for server is errors only. Use error on client and warning\n                 * on servers to reduce chances of allocation attacks. */\n                #if DEVELOPMENT_BUILD || UNITY_EDITOR || !UNITY_SERVER\n                NetworkManager.LogError(msg);\n                #else\n                NetworkManager.LogWarning(msg);\n",
+              "after": "\n                /* Default logging for server is errors only. Use error on client and warning\n                 * on servers to reduce chances of allocation attacks. */\n                #if UNITY_INCLUDE_INSTRUMENTATION || UNITY_EDITOR || !UNITY_SERVER\n                NetworkManager.LogError(msg);\n                #else\n                NetworkManager.LogWarning(msg);\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Runtime/Managing/Observing/ObserverManager.LevelOfDetail.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "        [Range(MINIMUM_LEVEL_OF_DETAIL_SEND_INTERVAL, MAXIMUM_LEVEL_OF_DETAIL_SEND_INTERVAL)]\n        [SerializeField]\n        private float _maximumLevelOfDetailInterval = 2f;\n        /// <summary>\n        /// The time it will take to calculate new level of detail values. \n        /// </summary>\n",
+              "after": "        [Range(MINIMUM_LEVEL_OF_DETAIL_SEND_INTERVAL, MAXIMUM_LEVEL_OF_DETAIL_SEND_INTERVAL)]\n        [SerializeField]\n        private float _maximumLevelOfDetailInterval = 2f;\n        /// <summary>Gets the authored maximum send interval without enabling the optional level-of-detail implementation.</summary>\n        public float ConfiguredMaximumLevelOfDetailInterval => _maximumLevelOfDetailInterval;\n        /// <summary>\n        /// The time it will take to calculate new level of detail values. \n        /// </summary>\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Runtime/Managing/Prediction/PredictionManager.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "#if UNITY_EDITOR || DEVELOPMENT_BUILD\n#define DEVELOPMENT\n#endif\nusing FishNet.Connection;\n",
+              "after": "#if UNITY_EDITOR || UNITY_ENABLE_CHECKS || UNITY_INCLUDE_INSTRUMENTATION\n#define DEVELOPMENT\n#endif\nusing FishNet.Connection;\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Runtime/Managing/Scened/SceneManager.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "        /// which are to be moved will not receive a second respawn message, as they are never destroyed on server, only on client.\n        /// While on server only this scene contains objects being moved temporarily, before being moved to the new scene.\n        /// </summary>\n        private Scene _movedObjectsScene;\n        /// <summary>\n        /// Scene containing objects awaiting to be destroyed by the client-host.\n        /// This is required when unloading scenes where the client-host has visibility.\n        /// Otherwise the objects would become destroyed when the scene unloads on the server\n        /// which would cause missing networkobjects on clients when receiving despawn messages.\n        /// </summary>\n        private Scene _delayedDestroyScene;\n        /// <summary>\n        /// A scene to be set as the active scene where there are no global scenes.\n        /// This is used to prevent connection scenes and MovedObjectsScene from becoming the active scene.\n        /// </summary>\n        private Scene _fallbackActiveScene;\n        /// <summary>\n        /// Becomes true when when a scene first successfully begins to load or unload. Value is reset to false when the scene queue is emptied.\n        /// </summary>\n",
+              "after": "        /// which are to be moved will not receive a second respawn message, as they are never destroyed on server, only on client.\n        /// While on server only this scene contains objects being moved temporarily, before being moved to the new scene.\n        /// </summary>\n        private Scene _movedObjectsScene = default;\n        /// <summary>\n        /// Scene containing objects awaiting to be destroyed by the client-host.\n        /// This is required when unloading scenes where the client-host has visibility.\n        /// Otherwise the objects would become destroyed when the scene unloads on the server\n        /// which would cause missing networkobjects on clients when receiving despawn messages.\n        /// </summary>\n        /// <summary>\n        /// A scene to be set as the active scene where there are no global scenes.\n        /// This is used to prevent connection scenes and MovedObjectsScene from becoming the active scene.\n        /// </summary>\n        /// <summary>\n        /// Becomes true when when a scene first successfully begins to load or unload. Value is reset to false when the scene queue is emptied.\n        /// </summary>\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Runtime/Managing/Server/Object/ServerObjects.Observers.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "#if UNITY_EDITOR || DEVELOPMENT_BUILD\n#define DEVELOPMENT\n#endif\nusing FishNet.Connection;\n",
+              "after": "#if UNITY_EDITOR || UNITY_ENABLE_CHECKS || UNITY_INCLUDE_INSTRUMENTATION\n#define DEVELOPMENT\n#endif\nusing FishNet.Connection;\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Runtime/Managing/Server/Object/ServerObjects.Parsing.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "#if UNITY_EDITOR || DEVELOPMENT_BUILD\n#define DEVELOPMENT\n#endif\nusing FishNet.Connection;\n",
+              "after": "#if UNITY_EDITOR || UNITY_ENABLE_CHECKS || UNITY_INCLUDE_INSTRUMENTATION\n#define DEVELOPMENT\n#endif\nusing FishNet.Connection;\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Runtime/Managing/Server/Object/ServerObjects.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "#if UNITY_EDITOR || DEVELOPMENT_BUILD\n#define DEVELOPMENT\n#endif\nusing FishNet.Connection;\n",
+              "after": "#if UNITY_EDITOR || UNITY_ENABLE_CHECKS || UNITY_INCLUDE_INSTRUMENTATION\n#define DEVELOPMENT\n#endif\nusing FishNet.Connection;\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Runtime/Managing/Server/ServerManager.Broadcast.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "#if UNITY_EDITOR || DEVELOPMENT_BUILD\n#define DEVELOPMENT\n#endif\nusing FishNet.Broadcast;\n",
+              "after": "#if UNITY_EDITOR || UNITY_ENABLE_CHECKS || UNITY_INCLUDE_INSTRUMENTATION\n#define DEVELOPMENT\n#endif\nusing FishNet.Broadcast;\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Runtime/Managing/Server/ServerManager.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "#if UNITY_EDITOR || DEVELOPMENT_BUILD\n#define DEVELOPMENT\n#endif\nusing FishNet.Authenticating;\n",
+              "after": "#if UNITY_EDITOR || UNITY_ENABLE_CHECKS || UNITY_INCLUDE_INSTRUMENTATION\n#define DEVELOPMENT\n#endif\nusing FishNet.Authenticating;\n",
+              "expectedMatches": 1
+            },
+            {
+              "kind": "replace",
+              "before": "        /// Authenticated and non-authenticated connected clients.\n        /// </summary>\n        [HideInInspector]\n        public Dictionary<int, NetworkConnection> Clients = new();\n        /// <summary>\n        /// Clients dictionary as a list, containing only values.\n",
+              "after": "        /// Authenticated and non-authenticated connected clients.\n        /// </summary>\n        [HideInInspector]\n        [System.NonSerialized]\n        public Dictionary<int, NetworkConnection> Clients = new();\n        /// <summary>\n        /// Clients dictionary as a list, containing only values.\n",
+              "expectedMatches": 1
+            },
+            {
+              "kind": "replace",
+              "before": "                /* Send to client if server is in development build or not.\n                 * This is to allow the client to utilize some features/information\n                 * received from the server only when it's in dev mode. */\n                bool isDevelopmentBuild;\n                #if DEVELOPMENT\n                isDevelopmentBuild = true;\n                #else\n                isDevelopmentBuild = false;\n                #endif\n                PooledWriter writer = WriterPool.Retrieve();\n                writer.WritePacketIdUnpacked(PacketId.Version);\n                writer.WriteBoolean(isDevelopmentBuild);\n",
+              "after": "                /* Send to client if server is in development build or not.\n                 * This is to allow the client to utilize some features/information\n                 * received from the server only when it's in dev mode. */\n                bool isDevelopmentBuild = Debug.isDebugBuild;\n                PooledWriter writer = WriterPool.Retrieve();\n                writer.WritePacketIdUnpacked(PacketId.Version);\n                writer.WriteBoolean(isDevelopmentBuild);\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Runtime/Managing/Statistic/NetworkTrafficStatistics.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "#if UNITY_EDITOR || DEVELOPMENT_BUILD\n#define DEVELOPMENT\n#endif\nusing System;\n",
+              "after": "#if UNITY_EDITOR || UNITY_ENABLE_CHECKS || UNITY_INCLUDE_INSTRUMENTATION\n#define DEVELOPMENT\n#endif\nusing System;\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Runtime/Managing/Statistic/StatisticsManager.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "        /// </summary>\n        [Tooltip(\"True to operate while in release. This may cause allocations and impact performance.\")]\n        [SerializeField]\n        private bool _runInRelease;\n        /// <summary>\n        /// Statistics for NetworkTraffic.\n        /// </summary>\n",
+              "after": "        /// </summary>\n        [Tooltip(\"True to operate while in release. This may cause allocations and impact performance.\")]\n        [SerializeField]\n        private bool _runInRelease = default;\n        /// <summary>Exposes the retained release-build statistics preference in every execution context.</summary>\n        public bool ConfiguredRunInRelease => _runInRelease;\n        /// <summary>\n        /// Statistics for NetworkTraffic.\n        /// </summary>\n",
+              "expectedMatches": 1
+            },
+            {
+              "kind": "replace",
+              "before": "            statistics = null;\n\n            /* Cannot run in the current build type. */\n            #if (!UNITY_EDITOR && !DEVELOPMENT_BUILD) || UNITY_SERVER\n            if (!_runInRelease)\n            {\n                _networkTraffic = null;\n                return false;\n",
+              "after": "            statistics = null;\n\n            /* Cannot run in the current build type. */\n            #if (!UNITY_EDITOR && !UNITY_INCLUDE_INSTRUMENTATION) || UNITY_SERVER\n            if (!ConfiguredRunInRelease)\n            {\n                _networkTraffic = null;\n                return false;\n",
+              "expectedMatches": 1
+            },
+            {
+              "kind": "replace",
+              "before": "            return statistics != null;\n        }\n    }\n}",
+              "after": "            return statistics != null;\n        }\n    }\n}\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Runtime/Managing/Timing/TimeManager.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "#if UNITY_EDITOR || DEVELOPMENT_BUILD\n#define DEVELOPMENT\n#endif\nusing FishNet.Connection;\n",
+              "after": "#if UNITY_EDITOR || UNITY_ENABLE_CHECKS || UNITY_INCLUDE_INSTRUMENTATION\n#define DEVELOPMENT\n#endif\nusing FishNet.Connection;\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Runtime/Managing/Transporting/TransportManager.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "#if UNITY_EDITOR || DEVELOPMENT_BUILD\n#define DEVELOPMENT\n#endif\nusing FishNet.Connection;\n",
+              "after": "#if UNITY_EDITOR || UNITY_ENABLE_CHECKS || UNITY_INCLUDE_INSTRUMENTATION\n#define DEVELOPMENT\n#endif\nusing FishNet.Connection;\n",
+              "expectedMatches": 1
+            },
+            {
+              "kind": "replace",
+              "before": "        /// </summary>\n        [Tooltip(\"Layer used to modify data before it is sent or received.\")]\n        [SerializeField]\n        private IntermediateLayer _intermediateLayer;\n        /// <summary>\n        /// </summary>\n        [Tooltip(\"Latency simulation settings.\")]\n",
+              "after": "        /// </summary>\n        [Tooltip(\"Layer used to modify data before it is sent or received.\")]\n        [SerializeField]\n        private IntermediateLayer _intermediateLayer = default;\n        /// <summary>\n        /// </summary>\n        [Tooltip(\"Latency simulation settings.\")]\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Runtime/Object/NetworkBehaviour/NetworkBehaviour.Prediction.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "#if UNITY_EDITOR || DEVELOPMENT_BUILD\n#define DEVELOPMENT\n#endif\nusing FishNet.CodeGenerating;\n",
+              "after": "#if UNITY_EDITOR || UNITY_ENABLE_CHECKS || UNITY_INCLUDE_INSTRUMENTATION\n#define DEVELOPMENT\n#endif\nusing FishNet.CodeGenerating;\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Runtime/Object/NetworkBehaviour/NetworkBehaviour.RPCLinks.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "#if UNITY_EDITOR || DEVELOPMENT_BUILD\n#define DEVELOPMENT\n#endif\nusing FishNet.Managing.Server;\n",
+              "after": "#if UNITY_EDITOR || UNITY_ENABLE_CHECKS || UNITY_INCLUDE_INSTRUMENTATION\n#define DEVELOPMENT\n#endif\nusing FishNet.Managing.Server;\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Runtime/Object/NetworkBehaviour/NetworkBehaviour.RPCs.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "#if UNITY_EDITOR || DEVELOPMENT_BUILD\n#define DEVELOPMENT\n#endif\nusing System;\n",
+              "after": "#if UNITY_EDITOR || UNITY_ENABLE_CHECKS || UNITY_INCLUDE_INSTRUMENTATION\n#define DEVELOPMENT\n#endif\nusing System;\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Runtime/Object/NetworkBehaviour/NetworkBehaviour.SyncTypes.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "#if UNITY_EDITOR || DEVELOPMENT_BUILD\n#define DEVELOPMENT\n#endif\nusing FishNet.CodeGenerating;\n",
+              "after": "#if UNITY_EDITOR || UNITY_ENABLE_CHECKS || UNITY_INCLUDE_INSTRUMENTATION\n#define DEVELOPMENT\n#endif\nusing FishNet.CodeGenerating;\n",
+              "expectedMatches": 1
+            },
+            {
+              "kind": "replace",
+              "before": "        /// All ReadPermission values.\n        /// This is used to build SyncTypeWriters on initialization.\n        /// </summary>\n        private static List<ReadPermission> _readPermissions;\n        #endregion\n\n        #region Consts.\n",
+              "after": "        /// All ReadPermission values.\n        /// This is used to build SyncTypeWriters on initialization.\n        /// </summary>\n        #endregion\n\n        #region Consts.\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Runtime/Object/NetworkBehaviour/NetworkBehaviour.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "#if UNITY_EDITOR || DEVELOPMENT_BUILD\n#define DEVELOPMENT\n#endif\nusing FishNet.CodeGenerating;\n",
+              "after": "#if UNITY_EDITOR || UNITY_ENABLE_CHECKS || UNITY_INCLUDE_INSTRUMENTATION\n#define DEVELOPMENT\n#endif\nusing FishNet.CodeGenerating;\n",
+              "expectedMatches": 1
+            },
+            {
+              "kind": "replace",
+              "before": "        #if !UNITY_SERVER\n        /// <summary>\n        /// </summary>\n        private NetworkTrafficStatistics _networkTrafficStatistics;\n        /// <summary>\n        /// Name of this NetworkBehaviour.\n        /// </summary>\n",
+              "after": "        #if !UNITY_SERVER\n        /// <summary>\n        /// </summary>\n        private NetworkTrafficStatistics _networkTrafficStatistics = default;\n        /// <summary>\n        /// Name of this NetworkBehaviour.\n        /// </summary>\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Runtime/Object/NetworkObject/NetworkObject.LevelOfDetail.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "        [Tooltip(\"True to use the same level of detail as the topmost parent NetworkObject. False to use a separate level of detail if nested.\")]\n        [SerializeField]\n        private bool _useRootLevelOfDetail = true;\n        /// <summary>\n        /// Default level of detail index for new observers.\n        /// </summary>\n",
+              "after": "        [Tooltip(\"True to use the same level of detail as the topmost parent NetworkObject. False to use a separate level of detail if nested.\")]\n        [SerializeField]\n        private bool _useRootLevelOfDetail = true;\n        /// <summary>Gets the authored root-level-of-detail setting without enabling the optional implementation.</summary>\n        public bool ConfiguredUseRootLevelOfDetail => _useRootLevelOfDetail;\n        /// <summary>\n        /// Default level of detail index for new observers.\n        /// </summary>\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Runtime/Object/NetworkObject/NetworkObject.Observers.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "        /// Clients which can see and get messages from this NetworkObject.\n        /// </summary>\n        [HideInInspector]\n        public HashSet<NetworkConnection> Observers = new();\n        #endregion\n\n",
+              "after": "        /// Clients which can see and get messages from this NetworkObject.\n        /// </summary>\n        [HideInInspector]\n        [System.NonSerialized]\n        public HashSet<NetworkConnection> Observers = new();\n        #endregion\n\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Runtime/Object/NetworkObject/NetworkObject.Prediction.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "        public bool EnablePrediction => _enablePrediction;\n        [Tooltip(\"True if this object uses prediction methods.\")]\n        [SerializeField]\n        private bool _enablePrediction;\n        /// <summary>\n        /// What type of component is being used for prediction? If not using rigidbodies set to other.\n        /// </summary>\n",
+              "after": "        public bool EnablePrediction => _enablePrediction;\n        [Tooltip(\"True if this object uses prediction methods.\")]\n        [SerializeField]\n        private bool _enablePrediction = default;\n        /// <summary>\n        /// What type of component is being used for prediction? If not using rigidbodies set to other.\n        /// </summary>\n",
+              "expectedMatches": 1
+            },
+            {
+              "kind": "replace",
+              "before": "        /// </summary>\n        [Tooltip(\"True to detach and re-attach the graphical object at runtime when the client initializes/deinitializes the item. This can resolve camera jitter or be helpful objects child of the graphical which do not handle reconiliation well, such as certain animation rigs. Transform is detached after OnStartClient, and reattached before OnStopClient.\")]\n        [SerializeField]\n        private bool _detachGraphicalObject;\n        /// <summary>\n        /// True to forward replicate and reconcile states to all clients. This is ideal with games where you want all clients and server to run the same inputs. False to only use prediction on the owner, and synchronize to spectators using other means such as a NetworkTransform.\n        /// </summary>\n",
+              "after": "        /// </summary>\n        [Tooltip(\"True to detach and re-attach the graphical object at runtime when the client initializes/deinitializes the item. This can resolve camera jitter or be helpful objects child of the graphical which do not handle reconiliation well, such as certain animation rigs. Transform is detached after OnStartClient, and reattached before OnStopClient.\")]\n        [SerializeField]\n        private bool _detachGraphicalObject = default;\n        /// <summary>\n        /// True to forward replicate and reconcile states to all clients. This is ideal with games where you want all clients and server to run the same inputs. False to only use prediction on the owner, and synchronize to spectators using other means such as a NetworkTransform.\n        /// </summary>\n",
+              "expectedMatches": 1
+            },
+            {
+              "kind": "replace",
+              "before": "        /// </summary>\n        [Tooltip(\"NetworkTransform to configure for prediction. Specifying this is optional.\")]\n        [SerializeField]\n        private NetworkTransform _networkTransform;\n        internal NetworkTransform PredictionNetworkTransform => _networkTransform;\n        /// <summary>\n        /// How many ticks to interpolate graphics on objects owned by the client. Typically low as 1 can be used to smooth over the frames between ticks.\n",
+              "after": "        /// </summary>\n        [Tooltip(\"NetworkTransform to configure for prediction. Specifying this is optional.\")]\n        [SerializeField]\n        private NetworkTransform _networkTransform = default;\n        internal NetworkTransform PredictionNetworkTransform => _networkTransform;\n        /// <summary>\n        /// How many ticks to interpolate graphics on objects owned by the client. Typically low as 1 can be used to smooth over the frames between ticks.\n",
+              "expectedMatches": 1
+            },
+            {
+              "kind": "replace",
+              "before": "        /// </summary>\n        [Tooltip(\"True to enable teleport threshhold.\")]\n        [SerializeField]\n        private bool _enableTeleport;\n        /// <summary>\n        /// Distance the graphical object must move between ticks to teleport the transform properties.\n        /// </summary>\n",
+              "after": "        /// </summary>\n        [Tooltip(\"True to enable teleport threshhold.\")]\n        [SerializeField]\n        private bool _enableTeleport = default;\n        /// <summary>\n        /// Distance the graphical object must move between ticks to teleport the transform properties.\n        /// </summary>\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Runtime/Object/NetworkObject/NetworkObject.Serialized.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "        /// <summary>\n        /// Last time sceneIds were built automatically.\n        /// </summary>\n        [NonSerialized]\n        private static double _lastSceneIdAutomaticRebuildTime;\n        #endregion\n\n        /// <summary>\n",
+              "after": "        /// <summary>\n        /// Last time sceneIds were built automatically.\n        /// </summary>\n        #if UNITY_EDITOR\n        [NonSerialized]\n        private static double _lastSceneIdAutomaticRebuildTime;\n        #endif\n        #endregion\n\n        /// <summary>\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Runtime/Object/NetworkObject/NetworkObject.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "        internal bool PreventDespawnOnDisconnect => _preventDespawnOnDisconnect;\n        [Tooltip(\"True to keep this object spawned when the owner disconnects.\")]\n        [SerializeField]\n        private bool _preventDespawnOnDisconnect;\n        /// <summary>\n        /// How to handle this object when it despawns. Scene objects are never destroyed when despawning.\n        /// </summary>\n",
+              "after": "        internal bool PreventDespawnOnDisconnect => _preventDespawnOnDisconnect;\n        [Tooltip(\"True to keep this object spawned when the owner disconnects.\")]\n        [SerializeField]\n        private bool _preventDespawnOnDisconnect = default;\n        /// <summary>\n        /// How to handle this object when it despawns. Scene objects are never destroyed when despawning.\n        /// </summary>\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Runtime/Object/Synchronizing/SyncBase.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "\nnamespace FishNet.Object.Synchronizing.Internal\n{\n    public class SyncBase\n    {\n        #region Public.\n",
+              "after": "\nnamespace FishNet.Object.Synchronizing.Internal\n{\n    [Serializable]\n    public class SyncBase\n    {\n        #region Public.\n",
+              "expectedMatches": 1
+            },
+            {
+              "kind": "replace",
+              "before": "        /// The settings for this SyncVar.\n        /// </summary>\n        [MakePublic]\n        internal SyncTypeSettings Settings;\n        /// <summary>\n        /// How often updates may send.\n",
+              "after": "        /// The settings for this SyncVar.\n        /// </summary>\n        [MakePublic]\n        [NonSerialized]\n        internal SyncTypeSettings Settings;\n        /// <summary>\n        /// How often updates may send.\n",
+              "expectedMatches": 1
+            },
+            {
+              "kind": "replace",
+              "before": "        /// <summary>\n        /// NetworkManager this uses.\n        /// </summary>\n        public NetworkManager NetworkManager = null;\n        /// <summary>\n        /// NetworkBehaviour this SyncVar belongs to.\n        /// </summary>\n        public NetworkBehaviour NetworkBehaviour = null;\n        /// <summary>\n        /// True if the server side has initialized this SyncType.\n",
+              "after": "        /// <summary>\n        /// NetworkManager this uses.\n        /// </summary>\n        [NonSerialized]\n        public NetworkManager NetworkManager = null;\n        /// <summary>\n        /// NetworkBehaviour this SyncVar belongs to.\n        /// </summary>\n        [NonSerialized]\n        public NetworkBehaviour NetworkBehaviour = null;\n        /// <summary>\n        /// True if the server side has initialized this SyncType.\n",
+              "expectedMatches": 1
+            },
+            {
+              "kind": "replace",
+              "before": "        /// This is also the next time a client may send to the server when using client-authoritative SyncTypes.\n        /// </summary>\n        [MakePublic]\n        internal uint NextSyncTick = 0;\n        /// <summary>\n        /// Index within the sync collection.\n",
+              "after": "        /// This is also the next time a client may send to the server when using client-authoritative SyncTypes.\n        /// </summary>\n        [MakePublic]\n        [NonSerialized]\n        internal uint NextSyncTick = 0;\n        /// <summary>\n        /// Index within the sync collection.\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Runtime/Object/Synchronizing/SyncDictionary.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "        /// <summary>\n        /// Collection of objects.\n        /// </summary>\n        public Dictionary<TKey, TValue> Collection;\n        /// <summary>\n        /// Number of objects in the collection.\n",
+              "after": "        /// <summary>\n        /// Collection of objects.\n        /// </summary>\n        [System.NonSerialized]\n        public Dictionary<TKey, TValue> Collection;\n        /// <summary>\n        /// Number of objects in the collection.\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Runtime/Object/Synchronizing/SyncHashSet.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "        /// <summary>\n        /// Collection of objects.\n        /// </summary>\n        public HashSet<T> Collection;\n        /// <summary>\n        /// Number of objects in the collection.\n",
+              "after": "        /// <summary>\n        /// Collection of objects.\n        /// </summary>\n        [System.NonSerialized]\n        public HashSet<T> Collection;\n        /// <summary>\n        /// Number of objects in the collection.\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Runtime/Observing/ObserverCondition.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "        [Tooltip(\"Order in which conditions are added to the NetworkObserver. Lower values will added first, resulting in the condition being checked first. Timed conditions will never check before non-timed conditions.\")]\n        [SerializeField]\n        [Range(sbyte.MinValue, sbyte.MaxValue)]\n        private sbyte _addOrder;\n        /// <summary>\n        /// Setting this to true can save performance on conditions which do change settings or store data at runtime.\n        /// This feature does not function yet, but you may set values now for future implementation.\n",
+              "after": "        [Tooltip(\"Order in which conditions are added to the NetworkObserver. Lower values will added first, resulting in the condition being checked first. Timed conditions will never check before non-timed conditions.\")]\n        [SerializeField]\n        [Range(sbyte.MinValue, sbyte.MaxValue)]\n        private sbyte _addOrder = default;\n        /// <summary>\n        /// Setting this to true can save performance on conditions which do change settings or store data at runtime.\n        /// This feature does not function yet, but you may set values now for future implementation.\n",
+              "expectedMatches": 1
+            },
+            {
+              "kind": "replace",
+              "before": "        public bool IsConstant => _isConstant;\n        [Tooltip(\"Setting this to true can save performance on conditions which do change settings or store data at runtime. This feature does not function yet but you may set values now for future implementation.\")]\n        [SerializeField]\n        private bool _isConstant;\n        #endregion\n\n        #region Private.\n",
+              "after": "        public bool IsConstant => _isConstant;\n        [Tooltip(\"Setting this to true can save performance on conditions which do change settings or store data at runtime. This feature does not function yet but you may set values now for future implementation.\")]\n        [SerializeField]\n        private bool _isConstant = default;\n        #endregion\n\n        #region Private.\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Runtime/Plugins/GameKit/Dependencies/Utilities/Types/ObjectPooling/Demo/Scripts/Projectile.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "            // Used as our pretend overhead.\n            for (int i = 0; i < 30; i++)\n            {\n                _spawner = FindObjectOfType<ProjectileSpawner>();\n                _renderers = GetComponentsInChildren<MeshRenderer>();\n            }\n        }\n",
+              "after": "            // Used as our pretend overhead.\n            for (int i = 0; i < 30; i++)\n            {\n                _spawner = FindAnyObjectByType<ProjectileSpawner>();\n                _renderers = GetComponentsInChildren<MeshRenderer>();\n            }\n        }\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Runtime/Plugins/GameKit/Dependencies/Utilities/Types/ResettableRingBuffer.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "\n            public void Initialize(ResettableRingBuffer<T> c)\n            {\n                // if none are written then return.\n                if (c.Count == 0)\n                    return;\n",
+              "after": "\n            public void Initialize(ResettableRingBuffer<T> c)\n            {\n                _read = default; // Retain the existing cursor default explicitly; iteration behavior is unchanged.\n                // if none are written then return.\n                if (c.Count == 0)\n                    return;\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Runtime/Plugins/Yak/Core/ClientSocket.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "        /// <summary>\n        /// Socket for the server.\n        /// </summary>\n        private ServerSocket _server;\n        /// <summary>\n        /// Incomimg data.\n        /// </summary>\n",
+              "after": "        /// <summary>\n        /// Socket for the server.\n        /// </summary>\n        /// <summary>\n        /// Incomimg data.\n        /// </summary>\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Runtime/Plugins/Yak/Core/ServerSocket.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "        /// <summary>\n        /// Socket for client.\n        /// </summary>\n        private ClientSocket _client;\n        #endregion\n\n\n",
+              "after": "        /// <summary>\n        /// Socket for client.\n        /// </summary>\n        private ClientSocket _client = default;\n        #endregion\n\n\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Runtime/Plugins/Yak/Yak.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "        /// <summary>\n        /// Client when acting as host.\n        /// </summary>\n        private Client.ClientSocket _client;\n        /// <summary>\n        /// Server for the transport.\n        /// </summary>\n        private Server.ServerSocket _server;\n        #endregion\n\n        #region Const.\n",
+              "after": "        /// <summary>\n        /// Client when acting as host.\n        /// </summary>\n        /// <summary>\n        /// Server for the transport.\n        /// </summary>\n        private Server.ServerSocket _server = default;\n        #endregion\n\n        #region Const.\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Runtime/Serializing/Reader.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "#if UNITY_EDITOR || DEVELOPMENT_BUILD\n#define DEVELOPMENT\n#endif\nusing FishNet.CodeGenerating;\n",
+              "after": "#if UNITY_EDITOR || UNITY_ENABLE_CHECKS || UNITY_INCLUDE_INSTRUMENTATION\n#define DEVELOPMENT\n#endif\nusing FishNet.CodeGenerating;\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Runtime/Transporting/Transports/Multipass/Multipass.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "#if UNITY_EDITOR || DEVELOPMENT_BUILD\n#define DEVELOPMENT\n#endif\nusing FishNet.Connection;\n",
+              "after": "#if UNITY_EDITOR || UNITY_ENABLE_CHECKS || UNITY_INCLUDE_INSTRUMENTATION\n#define DEVELOPMENT\n#endif\nusing FishNet.Connection;\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Runtime/Transporting/Transports/Synapse/Core/ClientSocket.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "using SynapseSocket.Connections;\nusing SynapseSocket.Core;\nusing SynapseSocket.Core.Configuration;\n",
+              "after": "#nullable enable annotations\nusing SynapseSocket.Connections;\nusing SynapseSocket.Core;\nusing SynapseSocket.Core.Configuration;\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Runtime/Transporting/Transports/Synapse/Core/ServerSocket.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "using FishNet.Connection;\nusing SynapseSocket.Connections;\nusing SynapseSocket.Core;\n",
+              "after": "#nullable enable annotations\nusing FishNet.Connection;\nusing SynapseSocket.Connections;\nusing SynapseSocket.Core;\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Runtime/Transporting/Transports/Synapse/Synapse.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "        /// <summary>\n        /// Server socket. Exposed for advanced use; access with caution outside this class.\n        /// </summary>\n        public Server.ServerSocket ServerSocket = new();\n\n        /// <summary>\n        /// Client socket. Exposed for advanced use; access with caution outside this class.\n        /// </summary>\n        public Client.ClientSocket ClientSocket = new();\n\n        /// <summary>\n",
+              "after": "        /// <summary>\n        /// Server socket. Exposed for advanced use; access with caution outside this class.\n        /// </summary>\n        [System.NonSerialized]\n        public Server.ServerSocket ServerSocket = new();\n\n        /// <summary>\n        /// Client socket. Exposed for advanced use; access with caution outside this class.\n        /// </summary>\n        [System.NonSerialized]\n        public Client.ClientSocket ClientSocket = new();\n\n        /// <summary>\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Runtime/Transporting/Transports/Synapse/SynapseSocket/CodeBoost/Environment/IDEApplicationState.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "        /// Called when the application focus state changes.\n        /// </summary>\n        /// <remarks>Event never invokes for this type.</remarks>\n        public event IApplicationState.FocusChangeEventHandler FocusChanged;\n\n        /// <summary>\n        /// Returns the value of System.Environment.HasShutdownStarted. \n",
+              "after": "        /// Called when the application focus state changes.\n        /// </summary>\n        /// <remarks>Event never invokes for this type.</remarks>\n        public event IApplicationState.FocusChangeEventHandler FocusChanged\n        {\n            add { }\n            remove { }\n        }\n\n        /// <summary>\n        /// Returns the value of System.Environment.HasShutdownStarted. \n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Runtime/Transporting/Transports/Synapse/SynapseSocket/CodeBoost/Extensions/ArraySegmentExtensions.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "using System;\nusing System.Buffers;\n\n",
+              "after": "#nullable enable annotations\nusing System;\nusing System.Buffers;\n\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Runtime/Transporting/Transports/Synapse/SynapseSocket/CodeBoost/Logging/ConsoleLogger.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "#pragma warning disable CS8632 // The annotation for nullable reference types should only be used in code within a '#nullable' annotations context.\nusing System;\n\nnamespace CodeBoost.Logging\n",
+              "after": "#nullable enable annotations\nusing System;\n\nnamespace CodeBoost.Logging\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Runtime/Transporting/Transports/Synapse/SynapseSocket/CodeBoost/Logging/Logger.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "using System.Diagnostics;\nusing System.Runtime.CompilerServices;\nusing CodeBoost.Environment;\nusing CodeBoost.Extensions;\nusing System;\n\n#pragma warning disable CS8632 // The annotation for nullable reference types should only be used in code within a '#nullable' annotations context.\n#pragma warning disable CS0067 // Event is never used\n\nnamespace CodeBoost.Logging\n{\n",
+              "after": "#nullable enable annotations\nusing System.Diagnostics;\nusing System.Runtime.CompilerServices;\nusing CodeBoost.Environment;\nusing CodeBoost.Extensions;\nusing System;\n\n\nnamespace CodeBoost.Logging\n{\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Runtime/Transporting/Transports/Synapse/SynapseSocket/CodeBoost/Logging/LoggingService.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "using System.Diagnostics;\nusing CodeBoost.Environment;\nusing CodeBoost.Extensions;\nusing System;\n\n#pragma warning disable CS8632 // The annotation for nullable reference types should only be used in code within a '#nullable' annotations context.\n#pragma warning disable CS0067 // Event is never used\n\nnamespace CodeBoost.Logging\n{\n",
+              "after": "#nullable enable annotations\nusing System.Diagnostics;\nusing CodeBoost.Environment;\nusing CodeBoost.Extensions;\nusing System;\n\n\nnamespace CodeBoost.Logging\n{\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Runtime/Transporting/Transports/Synapse/SynapseSocket/CodeBoost/Performance/BoostedQueuePool.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "using System.Collections.Generic;\nusing System.Threading;\nusing CodeBoost.Extensions;\n",
+              "after": "#nullable enable annotations\nusing System.Collections.Generic;\nusing System.Threading;\nusing CodeBoost.Extensions;\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Runtime/Transporting/Transports/Synapse/SynapseSocket/CodeBoost/Performance/HashSetPool.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "using System.Collections.Generic;\nusing System.Threading;\nusing CodeBoost.Extensions;\n",
+              "after": "#nullable enable annotations\nusing System.Collections.Generic;\nusing System.Threading;\nusing CodeBoost.Extensions;\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Runtime/Transporting/Transports/Synapse/SynapseSocket/CodeBoost/Performance/ListPool.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "using System.Collections.Generic;\nusing System.Threading;\nusing CodeBoost.Extensions;\n",
+              "after": "#nullable enable annotations\nusing System.Collections.Generic;\nusing System.Threading;\nusing CodeBoost.Extensions;\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Runtime/Transporting/Transports/Synapse/SynapseSocket/CodeBoost/Performance/ObjectPool.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "using System.Collections.Generic;\nusing System.Threading;\nusing CodeBoost.Extensions;\n",
+              "after": "#nullable enable annotations\nusing System.Collections.Generic;\nusing System.Threading;\nusing CodeBoost.Extensions;\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Runtime/Transporting/Transports/Synapse/SynapseSocket/CodeBoost/Performance/QueuePool.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "using System.Collections.Generic;\nusing System.Threading;\nusing CodeBoost.Extensions;\n",
+              "after": "#nullable enable annotations\nusing System.Collections.Generic;\nusing System.Threading;\nusing CodeBoost.Extensions;\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Runtime/Transporting/Transports/Synapse/SynapseSocket/CodeBoost/Performance/ResettableBoostedQueuePool.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "using CodeBoost.Types;\n\nnamespace CodeBoost.Performance\n",
+              "after": "#nullable enable annotations\nusing CodeBoost.Types;\n\nnamespace CodeBoost.Performance\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Runtime/Transporting/Transports/Synapse/SynapseSocket/CodeBoost/Performance/ResettableHashSetPool.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "using System.Collections.Generic;\n\nnamespace CodeBoost.Performance\n",
+              "after": "#nullable enable annotations\nusing System.Collections.Generic;\n\nnamespace CodeBoost.Performance\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Runtime/Transporting/Transports/Synapse/SynapseSocket/CodeBoost/Performance/ResettableListPool.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "using System.Collections.Generic;\n\nnamespace CodeBoost.Performance\n",
+              "after": "#nullable enable annotations\nusing System.Collections.Generic;\n\nnamespace CodeBoost.Performance\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Runtime/Transporting/Transports/Synapse/SynapseSocket/CodeBoost/Performance/ResettableObjectPool.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "\nnamespace CodeBoost.Performance\n{\n",
+              "after": "#nullable enable annotations\n\nnamespace CodeBoost.Performance\n{\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Runtime/Transporting/Transports/Synapse/SynapseSocket/CodeBoost/Performance/ResettableQueuePool.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "using System.Collections.Generic;\n\nnamespace CodeBoost.Performance\n",
+              "after": "#nullable enable annotations\nusing System.Collections.Generic;\n\nnamespace CodeBoost.Performance\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Runtime/Transporting/Transports/Synapse/SynapseSocket/CodeBoost/Performance/ResettableRingBufferPool.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "using CodeBoost.Types;\n\nnamespace CodeBoost.Performance\n",
+              "after": "#nullable enable annotations\nusing CodeBoost.Types;\n\nnamespace CodeBoost.Performance\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Runtime/Transporting/Transports/Synapse/SynapseSocket/CodeBoost/Performance/ResettableT0DictionaryPool.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "using System.Collections.Generic;\n\nnamespace CodeBoost.Performance\n",
+              "after": "#nullable enable annotations\nusing System.Collections.Generic;\n\nnamespace CodeBoost.Performance\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Runtime/Transporting/Transports/Synapse/SynapseSocket/CodeBoost/Performance/ResettableT0SortedListPool.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "using System.Collections.Generic;\n\nnamespace CodeBoost.Performance\n",
+              "after": "#nullable enable annotations\nusing System.Collections.Generic;\n\nnamespace CodeBoost.Performance\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Runtime/Transporting/Transports/Synapse/SynapseSocket/CodeBoost/Performance/ResettableT0T1DictionaryPool.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "using System.Collections.Generic;\n\nnamespace CodeBoost.Performance\n",
+              "after": "#nullable enable annotations\nusing System.Collections.Generic;\n\nnamespace CodeBoost.Performance\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Runtime/Transporting/Transports/Synapse/SynapseSocket/CodeBoost/Performance/ResettableT0T1SortedListPool.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "using System.Collections.Generic;\n\nnamespace CodeBoost.Performance\n",
+              "after": "#nullable enable annotations\nusing System.Collections.Generic;\n\nnamespace CodeBoost.Performance\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Runtime/Transporting/Transports/Synapse/SynapseSocket/CodeBoost/Performance/RingBufferPool.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "using System.Collections.Generic;\nusing System.Threading;\nusing CodeBoost.Extensions;\n",
+              "after": "#nullable enable annotations\nusing System.Collections.Generic;\nusing System.Threading;\nusing CodeBoost.Extensions;\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Runtime/Transporting/Transports/Synapse/SynapseSocket/CodeBoost/Performance/SortedListPool.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "using System.Collections.Generic;\nusing System.Threading;\nusing CodeBoost.Extensions;\n",
+              "after": "#nullable enable annotations\nusing System.Collections.Generic;\nusing System.Threading;\nusing CodeBoost.Extensions;\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Runtime/Transporting/Transports/Synapse/SynapseSocket/Connections/ConnectionManager.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "using System;\nusing System.Collections.Concurrent;\nusing System.Collections.Generic;\n",
+              "after": "#nullable enable annotations\nusing System;\nusing System.Collections.Concurrent;\nusing System.Collections.Generic;\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Runtime/Transporting/Transports/Synapse/SynapseSocket/Connections/SynapseConnection.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "using System;\nusing System.Buffers;\nusing System.Collections.Concurrent;\n",
+              "after": "#nullable enable annotations\nusing System;\nusing System.Buffers;\nusing System.Collections.Concurrent;\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Runtime/Transporting/Transports/Synapse/SynapseSocket/Core/Configuration/SecurityConfig.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "using FishNet.Transporting.Synapse;\nusing SynapseSocket.Security;\n\n",
+              "after": "#nullable enable annotations\nusing FishNet.Transporting.Synapse;\nusing SynapseSocket.Security;\n\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Runtime/Transporting/Transports/Synapse/SynapseSocket/Core/Events/ConnectionFailedEventArgs.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "using System;\nusing System.Net;\nusing CodeBoost.CodeAnalysis;\n",
+              "after": "#nullable enable annotations\nusing System;\nusing System.Net;\nusing CodeBoost.CodeAnalysis;\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Runtime/Transporting/Transports/Synapse/SynapseSocket/Core/Events/IngressCallbackDelegates.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "using System;\nusing System.Net;\nusing SynapseSocket.Connections;\n",
+              "after": "#nullable enable annotations\nusing System;\nusing System.Net;\nusing SynapseSocket.Connections;\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Runtime/Transporting/Transports/Synapse/SynapseSocket/Core/Events/ViolationEventArgs.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "using System;\nusing System.Net;\nusing CodeBoost.CodeAnalysis;\n",
+              "after": "#nullable enable annotations\nusing System;\nusing System.Net;\nusing CodeBoost.CodeAnalysis;\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Runtime/Transporting/Transports/Synapse/SynapseSocket/Core/IPEndPointComparer.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "using System.Collections.Generic;\nusing System.Net;\nusing System.Diagnostics.CodeAnalysis;\n",
+              "after": "#nullable enable annotations\nusing System.Collections.Generic;\nusing System.Net;\nusing System.Diagnostics.CodeAnalysis;\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Runtime/Transporting/Transports/Synapse/SynapseSocket/Core/SynapseManager.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "using System;\nusing System.Buffers;\nusing System.Collections.Generic;\n",
+              "after": "#nullable enable annotations\nusing System;\nusing System.Buffers;\nusing System.Collections.Generic;\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Runtime/Transporting/Transports/Synapse/SynapseSocket/Diagnostics/LatencySimulator.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "using System;\nusing System.Net;\nusing System.Threading;\n",
+              "after": "#nullable enable annotations\nusing System;\nusing System.Net;\nusing System.Threading;\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Runtime/Transporting/Transports/Synapse/SynapseSocket/Packets/PacketReassembler.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "using System;\nusing System.Buffers;\nusing System.Collections.Generic;\n",
+              "after": "#nullable enable annotations\nusing System;\nusing System.Buffers;\nusing System.Collections.Generic;\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Runtime/Transporting/Transports/Synapse/SynapseSocket/Transport/IngressEngine.Nat.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "using System;\nusing System.Net;\nusing System.Security.Cryptography;\n",
+              "after": "#nullable enable annotations\nusing System;\nusing System.Net;\nusing System.Security.Cryptography;\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Runtime/Transporting/Transports/Synapse/SynapseSocket/Transport/IngressEngine.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "using System;\nusing System.Buffers;\nusing System.Collections.Concurrent;\n",
+              "after": "#nullable enable annotations\nusing System;\nusing System.Buffers;\nusing System.Collections.Concurrent;\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Runtime/Transporting/Transports/Synapse/SynapseSocket/Transport/TransmissionEngine.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "using System;\nusing System.Buffers;\nusing System.Collections.Generic;\n",
+              "after": "#nullable enable annotations\nusing System;\nusing System.Buffers;\nusing System.Collections.Generic;\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Runtime/Transporting/Transports/Tugboat/Core/CommonSocket.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "            if (NetManager == null)\n                return;\n\n            const bool threaded = false;\n            // bool threaded;\n            // if (Transport is Tugboat tb)\n            //     threaded = tb.StopSocketsOnThread;\n            // else\n            //     threaded = false;\n\n            //If using a thread.\n            if (threaded)\n            {\n                Task.Run(() =>\n                {\n                    lock (_stopLock)\n                    {\n                        NetManager?.Stop();\n                        NetManager = null;\n                    }\n\n                    //If not stopped yet also enqueue stop.\n                    if (GetConnectionState() != LocalConnectionState.Stopped)\n                        LocalConnectionStates.Enqueue(LocalConnectionState.Stopped);\n                });\n            }\n            //Not using a thread.\n            else\n            {\n                NetManager?.Stop();\n                NetManager = null;\n                //If not stopped yet also enqueue stop.\n                if (GetConnectionState() != LocalConnectionState.Stopped)\n                    LocalConnectionStates.Enqueue(LocalConnectionState.Stopped);\n            }\n        }\n\n        /// <summary>\n",
+              "after": "            if (NetManager == null)\n                return;\n\n            NetManager?.Stop();\n            NetManager = null;\n            // Match the existing synchronous stop path and enqueue the terminal state once.\n            if (GetConnectionState() != LocalConnectionState.Stopped)\n                LocalConnectionStates.Enqueue(LocalConnectionState.Stopped);\n        }\n\n        /// <summary>\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Runtime/Transporting/Transports/Tugboat/Tugboat.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "        internal bool DontRoute => _dontRoute;\n        [Tooltip(\"While true, forces sockets to send data directly to interface without routing.\")]\n        [SerializeField]\n        private bool _dontRoute;\n        /// <summary>\n        /// Allows the same address and port to be used multiple times by the server. This can be useful if you wish to launch multiple builds or server instances on the same machine using the same configuration.\n        /// </summary>\n        internal bool ReuseAddress => _reuseAddress;\n        [Tooltip(\"Allows the same address and port to be used multiple times by the server. This can be useful if you wish to launch multiple builds or server instances on the same machine using the same configuration.\")]\n        [SerializeField]\n        private bool _reuseAddress;\n        /* Server. */\n        /// <summary>\n        /// IPv4 address to bind server to.\n",
+              "after": "        internal bool DontRoute => _dontRoute;\n        [Tooltip(\"While true, forces sockets to send data directly to interface without routing.\")]\n        [SerializeField]\n        private bool _dontRoute = default;\n        /// <summary>\n        /// Allows the same address and port to be used multiple times by the server. This can be useful if you wish to launch multiple builds or server instances on the same machine using the same configuration.\n        /// </summary>\n        internal bool ReuseAddress => _reuseAddress;\n        [Tooltip(\"Allows the same address and port to be used multiple times by the server. This can be useful if you wish to launch multiple builds or server instances on the same machine using the same configuration.\")]\n        [SerializeField]\n        private bool _reuseAddress = default;\n        /* Server. */\n        /// <summary>\n        /// IPv4 address to bind server to.\n",
+              "expectedMatches": 1
+            },
+            {
+              "kind": "replace",
+              "before": "        /// <summary>\n        /// Server socket and handler. This field is exposed for advanced-use. Use caution when accessing this outside of this class.\n        /// </summary>\n        public Server.ServerSocket ServerSocket = new();\n        /// <summary>\n        /// Client socket and handler. This field is exposed for advanced-use. Use caution when accessing this outside of this class.\n        /// </summary>\n        public Client.ClientSocket ClientSocket = new();\n        /// <summary>\n        /// Current timeout for the client.\n",
+              "after": "        /// <summary>\n        /// Server socket and handler. This field is exposed for advanced-use. Use caution when accessing this outside of this class.\n        /// </summary>\n        [System.NonSerialized]\n        public Server.ServerSocket ServerSocket = new();\n        /// <summary>\n        /// Client socket and handler. This field is exposed for advanced-use. Use caution when accessing this outside of this class.\n        /// </summary>\n        [System.NonSerialized]\n        public Client.ClientSocket ClientSocket = new();\n        /// <summary>\n        /// Current timeout for the client.\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Runtime/UnityCompatibility.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "        public static ulong GetObjectRuntimeId(UnityEngine.Object obj)\n        {\n#if UNITY_6000_5_OR_NEWER\n            return obj.GetEntityId().GetRawData();\n#else\n            return unchecked((uint)obj.GetInstanceID());\n#endif\n",
+              "after": "        public static ulong GetObjectRuntimeId(UnityEngine.Object obj)\n        {\n#if UNITY_6000_5_OR_NEWER\n            return UnityEngine.EntityId.ToULong(obj.GetEntityId());\n#else\n            return unchecked((uint)obj.GetInstanceID());\n#endif\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Upgrading/UpgradeFromMirrorMenu.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "        [MenuItem(\"Tools/Fish-Networking/Utility/Upgrading/From Mirror/Remove Defines\", false, 2)]\n        private static void RemoveDefines()\n        {\n            string currentDefines = PlayerSettings.GetScriptingDefineSymbolsForGroup(EditorUserBuildSettings.selectedBuildTargetGroup);\n            /* Convert current defines into a hashset. This is so we can\n             * determine if any of our defines were added. Only save playersettings\n             * when a define is added. */\n",
+              "after": "        [MenuItem(\"Tools/Fish-Networking/Utility/Upgrading/From Mirror/Remove Defines\", false, 2)]\n        private static void RemoveDefines()\n        {\n            string currentDefines = PlayerSettings.GetScriptingDefineSymbols(UnityEditor.Build.NamedBuildTarget.FromBuildTargetGroup(EditorUserBuildSettings.selectedBuildTargetGroup));\n            /* Convert current defines into a hashset. This is so we can\n             * determine if any of our defines were added. Only save playersettings\n             * when a define is added. */\n",
+              "expectedMatches": 1
+            },
+            {
+              "kind": "replace",
+              "before": "            {\n                Debug.Log(\"Removed Mirror defines to player settings.\");\n                string changedDefines = string.Join(\";\", definesHs);\n                PlayerSettings.SetScriptingDefineSymbolsForGroup(EditorUserBuildSettings.selectedBuildTargetGroup, changedDefines);\n            }\n        }\n    }\n",
+              "after": "            {\n                Debug.Log(\"Removed Mirror defines to player settings.\");\n                string changedDefines = string.Join(\";\", definesHs);\n                PlayerSettings.SetScriptingDefineSymbols(UnityEditor.Build.NamedBuildTarget.FromBuildTargetGroup(EditorUserBuildSettings.selectedBuildTargetGroup), changedDefines);\n            }\n        }\n    }\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "package.json",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "\"version\": \"4.7.2\"",
+              "after": "\"version\": \"4.7.3-geurts.1\"",
+              "expectedMatches": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identifier": "steamworks_net_2025_165_0_unity66_windows_x64",
+      "name": "Steamworks.NET 2025.165.0 / Unity 6.6 Windows x64",
+      "sourceVersion": "2025.165.0",
+      "outputVersion": "2025.165.1-geurts.1",
+      "versionMarker": "package.json",
+      "versionMarkerContains": "\"com.rlabrecque.steamworks.net\"",
+      "notice": "Exact official Steamworks.NET 2025.165.0; SDK 1.65 and native binaries preserved. Reviewed runtime process-width dispatch and explicit nonserialized union fields. No Steam/native activation during preparation. Windows x64 only; real Steam remains unverified.",
+      "privateLicensedSource": false,
+      "optionalInstalledPackageIdentity": "com.rlabrecque.steamworks.net",
+      "requiredNativeTarget": "windows_x64",
+      "files": [
+        {
+          "path": "Runtime/ISteamMatchmakingResponses.cs",
+          "operations": [
+            {
+              "kind": "steam_runtime_callbacks",
+              "before": "",
+              "after": "",
+              "expectedMatches": 5
+            }
+          ]
+        },
+        {
+          "path": "Runtime/autogen/NativeMethods.cs",
+          "operations": [
+            {
+              "kind": "steam_runtime_pinvoke",
+              "before": "",
+              "after": "",
+              "expectedMatches": 946
+            }
+          ]
+        },
+        {
+          "path": "Runtime/types/SteamInput/SteamInputActionEvent_t.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "\t\t\t\tpublic InputAnalogActionData_t analogActionData;",
+              "after": "\t\t\t\t[System.NonSerialized]\n\t\t\t\tpublic InputAnalogActionData_t analogActionData;",
+              "expectedMatches": 1
+            },
+            {
+              "kind": "replace",
+              "before": "\t\t\t\tpublic InputDigitalActionData_t digitalActionData;",
+              "after": "\t\t\t\t[System.NonSerialized]\n\t\t\t\tpublic InputDigitalActionData_t digitalActionData;",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Runtime/types/SteamNetworkingTypes/SteamNetworkingConfigValue_t.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "\t\tpublic OptionValue m_val;",
+              "after": "\t\t[System.NonSerialized]\n\t\tpublic OptionValue m_val;",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Runtime/types/SteamRemotePlay/RemotePlayInput_t.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "\t\tpublic OptionValue m_val;",
+              "after": "\t\t[System.NonSerialized]\n\t\tpublic OptionValue m_val;",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "package.json",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "\"displayName\": \"Steamworks.NET\"",
+              "after": "\"displayName\": \"Steamworks.NET (Geurts Unity6.6 compatibility)\"",
+              "expectedMatches": 1
+            },
+            {
+              "kind": "replace",
+              "before": "\"version\": \"2025.165.0\"",
+              "after": "\"version\": \"2025.165.1-geurts.1\"",
+              "expectedMatches": 1
+            },
+            {
+              "kind": "replace",
+              "before": "\"unity\": \"2019.4\"",
+              "after": "\"unity\": \"6000.6\"",
+              "expectedMatches": 1
+            },
+            {
+              "kind": "replace",
+              "before": "\"description\": \"Steamworks.NET is a C# Wrapper for Valve's Steamworks API.\"",
+              "after": "\"description\": \"Steamworks.NET is a C# Wrapper for Valve's Steamworks API. Maintained minimum Unity6.6 Windows x64 compiler repair on upstream2025.165.0, preserving its SDK and native libraries; not an upstream release.\"",
+              "expectedMatches": 1
+            },
+            {
+              "kind": "replace",
+              "before": "\"description\": \"Steamworks.NET is a C# Wrapper for Valve's Steamworks API. Maintained minimum Unity6.6 Windows x64 compiler repair on upstream2025.165.0, preserving its SDK and native libraries; not an upstream release.\"\n}",
+              "after": "\"description\": \"Steamworks.NET is a C# Wrapper for Valve's Steamworks API. Maintained minimum Unity6.6 Windows x64 compiler repair on upstream2025.165.0, preserving its SDK and native libraries; not an upstream release.\",\n  \"unityRelease\": \"3f1\"\n}",
               "expectedMatches": 1
             }
           ]

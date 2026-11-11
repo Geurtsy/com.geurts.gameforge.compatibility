@@ -1,4 +1,4 @@
-# Compatibility 0.3.0 consumer API
+# Compatibility 0.4.0 consumer API
 
 `CompatibilityAutomaticRepair` is independent of God and licensed assemblies. Its InitializeOnLoad service queues checks on Editor startup, registered package changes and compilation completion, coalescing work until idle Edit Mode. It is enabled by default per project. `Enabled` pauses/resumes new work; `Status` reports bounded progress or a specific block; `IsBlocked` supplies semantic error presentation; `QueueCheck()` requests a deferred local check; `Retry()` explicitly clears interrupted/failed attempt guards when no preparation or package request is running. Neither source admission nor this status certifies full compilation or runtime readiness.
 
