@@ -286,7 +286,7 @@ namespace Geurts.GameForge.Compatibility.Editor
         /// <summary>Checks registered package identity/version; native UPM fingerprint metadata is informational only.</summary>
         private static bool AdmitInstalledManifest(CompatibilityProfile profile, CompatibilityFileProfile file, string root, string text)
         {
-            var package = PackageInfo.GetAllRegisteredPackages().SingleOrDefault(item => Path.GetFullPath(item.resolvedPath).TrimEnd('\', '/') == Path.GetFullPath(root).TrimEnd('\', '/'));
+            var package = PackageInfo.GetAllRegisteredPackages().SingleOrDefault(item => Path.GetFullPath(item.resolvedPath).TrimEnd('\\', '/') == Path.GetFullPath(root).TrimEnd('\\', '/'));
             return package != null && package.name == PackageIdentityFromProfile(profile) && package.version == profile.outputVersion && AdmitPreparedManifest(file, text);
         }
 
