@@ -1,6 +1,6 @@
 {
   "formatVersion": 1,
-  "packageVersion": "0.4.0",
+  "packageVersion": "0.4.1",
   "normalization": "Strict UTF-8; optional BOM stripped only for normalized hashes; CRLF/LF/CR to LF, no trimming; retain source BOM and consistent newline convention in private outputs.",
   "profiles": [
     {
@@ -214,7 +214,7 @@
             },
             {
               "kind": "replace",
-              "before": "\u200b",
+              "before": "​",
               "after": "\\u200b",
               "expectedMatches": 1
             }
@@ -4172,6 +4172,41 @@
               "kind": "replace",
               "before": "\"description\": \"Steamworks.NET is a C# Wrapper for Valve's Steamworks API. Maintained minimum Unity6.6 Windows x64 compiler repair on upstream2025.165.0, preserving its SDK and native libraries; not an upstream release.\"\n}",
               "after": "\"description\": \"Steamworks.NET is a C# Wrapper for Valve's Steamworks API. Maintained minimum Unity6.6 Windows x64 compiler repair on upstream2025.165.0, preserving its SDK and native libraries; not an upstream release.\",\n  \"unityRelease\": \"3f1\"\n}",
+              "expectedMatches": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identifier": "unity_pipeline_1_0_0_pre_1_editor_field",
+      "name": "Unity Pipeline 1.0.0-pre.1 / Editor conditional verifier declaration",
+      "sourceVersion": "1.0.0-pre.1",
+      "outputVersion": "1.0.0-pre.1-geurts.1",
+      "versionMarker": "package.json",
+      "versionMarkerContains": "\"com.unity.pipeline\"",
+      "optionalInstalledPackageIdentity": "com.unity.pipeline",
+      "notice": "Preserve all source and notices. The push verifier exists only in the Player branch where it is constructed and consumed; Editor push behavior remains unchanged. No warning suppression or feature removal.",
+      "privateLicensedSource": false,
+      "files": [
+        {
+          "path": "Runtime/PlayerSupport/RuntimePipelineDriver.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "        private PushVerifier m_PushVerifier;\n",
+              "after": "#if !UNITY_EDITOR\n        private PushVerifier m_PushVerifier;\n#endif\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "package.json",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "\"version\": \"1.0.0-pre.1\"",
+              "after": "\"version\": \"1.0.0-pre.1-geurts.1\"",
               "expectedMatches": 1
             }
           ]

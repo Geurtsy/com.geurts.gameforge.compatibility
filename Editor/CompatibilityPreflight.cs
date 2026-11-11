@@ -16,7 +16,7 @@ namespace Geurts.GameForge.Compatibility.Editor
     public static partial class CompatibilityPreflight
     {
         public const string PackageIdentity = "com.geurts.gameforge.compatibility";
-        public const string PackageVersion = "0.4.0";
+        public const string PackageVersion = "0.4.1";
         private static readonly UTF8Encoding StrictEncoding = new UTF8Encoding(false, true);
 
         /// <summary>Reads the package-owned compatibility catalogue without source/project changes.</summary>

@@ -1,87 +1,56 @@
 {
   "schemaVersion": "1.0.0",
   "packageId": "com.geurts.gameforge.compatibility",
-  "packageVersion": "0.4.0",
+  "packageVersion": "0.4.1",
   "publicationReady": true,
-  "recordedUtc": "2026-11-11T14:33:19.587569+00:00",
-  "documentationAuthorityCommit": "3c0c8bfa79da2c1d15ef5b34472bcb2230fde309",
-  "unityVersion": "6000.6.3f1",
-  "testedSourceCommit": "0d23722d5f079fb7c592d72c5339392fe339433a",
-  "testedPackageSources": {
-    "com.geurts.gameforge.compatibility": "https://github.com/Geurtsy/com.geurts.gameforge.compatibility.git#0d23722d5f079fb7c592d72c5339392fe339433a",
-    "com.geurts.gameforge.god": "https://github.com/Geurtsy/com.geurts.gameforge.god.git#b821550344bc3635f162fb0ab0fd82834a4c307d",
-    "com.geurts.gameforge.multiplayer": "https://github.com/Geurtsy/GeurtsGameForge.git?path=Packages/com.geurts.gameforge.multiplayer#cb16f272532472db8393ddbc7eb0bdb197d337b5"
-  },
-  "passed": 2,
+  "recordedUtc": "2026-11-11T16:37:21.308784+00:00",
+  "documentationAuthorityCommit": "5bdc0abf3a881a97edd0981a7868ad6e8082f2ae",
+  "unityVersion": "6000.6.8f1",
+  "testedSourceCommit": "2351f29e74dacd87a18c4bfb54472139d8b1b64d",
+  "scope": "Optional Pipeline field guard and version constant; existing compiler/menu adapters. No new API, diagnostic filter or feature removal.",
+  "passed": 1,
   "failed": 0,
   "skipped": 0,
-  "passedTests": [],
+  "passedTests": [
+    "Existing MainMenuVerification.Run navigation/settings/persistence assertions"
+  ],
   "examplesCompiled": false,
   "integrationRecipes": [],
   "compilerQualification": {
     "diagnosticPolicyVersion": "native-default-diagnostics-v1",
-    "inputsUnchanged": true,
-    "diagnosticPolicyCopiesUnchanged": true,
-    "scope": "Every discovered source-bearing native Csc response, default compiler/analyzer diagnostic severity restored only in private copies; actual native flags/policy inputs remain unchanged",
-    "inputObservation": "file-size-and-mtime; no content-hash validation",
+    "assemblies": 106,
     "diagnostics": 0,
-    "assemblies": 84,
-    "inputs": 5101,
-    "privateFullReport": "Task-owned compiler-qualification/qualification.json; private source inventories are not distributed."
+    "inputsUnchanged": true,
+    "diagnosticPolicyCopiesUnchanged": true
+  },
+  "sourcePreparation": {
+    "members": 778,
+    "changedFiles": 2,
+    "metadataPreserved": true,
+    "negativeCasesRejected": 3,
+    "playerBranchCompilerRecipes": 2
   },
   "visualChecks": {
     "required": false,
     "performed": false
   },
-  "unverified": [
-    "Real native Steam/account/AppID/device/overlay and distribution behavior.",
-    "Windows player builds, IL2CPP and other Editors were not rerun for this dependency-installation change.",
-    "A physical click through the God window was not performed; nonvisual tests execute the same controller with frozen metadata and controlled dispatch."
-  ],
-  "dependencies": {
-    "fishNet": {
-      "release": "4.7.3",
-      "upmVersion": "4.7.2",
-      "commit": "73f30cf2425dc808a4f463f0a233d386010810b3",
-      "preparedVersion": "4.7.3-geurts.1"
-    },
-    "fishySteamworks": {
-      "release": "4.1.1",
-      "commit": "21e858249249e2c322365fe9fefbe865f290b0d9",
-      "included": true
-    },
-    "steamworksNet": {
-      "release": "2025.165.0",
-      "sdk": "1.65",
-      "commit": "ea51b029a5dbcb47a99d3c1fac930b811672ed32",
-      "preparedVersion": "2025.165.1-geurts.1"
-    }
-  },
-  "selectionPolicy": "Newest verified compatible stable releases; unqualified newer upstream versions are reported and not installed.",
-  "rejectedLatest": {
-    "fishNet": "4.7.4",
-    "reason": "Official Yak transport references missing IterateIncoming, SendToServer, SendToClient and OnLocalServerConnectionState members; actual native import failed."
-  },
-  "nativePreparation": {
-    "profiles": 2,
-    "fishNetMembers": 2016,
-    "steamworksMembers": 284,
-    "rawHostNativeParity": true,
-    "originalFileObservationsUnchanged": true,
-    "existingOutputPreserved": true
-  },
-  "hostTests": {
-    "passed": 21,
-    "failed": 0
-  },
-  "profileInventory": {
-    "profiles": 25,
-    "members": 307
-  },
   "evidence": [
     {
-      "path": "Documentation~/Evidence/LatestDependencies0.4.0.json",
-      "scope": "Exact native preparation and compiler/source profile summary"
+      "path": "Documentation~/Evidence/Pipeline041/HostGolden.json"
+    },
+    {
+      "path": "Documentation~/Evidence/Pipeline041/Compiler.json"
+    },
+    {
+      "path": "Documentation~/Evidence/Pipeline041/CompilerQualification.json"
+    },
+    {
+      "path": "Documentation~/Evidence/Pipeline041/MenuFunctional.json"
     }
+  ],
+  "unverified": [
+    "New custom native C# preparation helper was not executed: automatic review blocked its launch. No native Prepare parity pass is claimed.",
+    "Player branch response probes are not native Player builds or push/network/security behavior acceptance.",
+    "Earlier release receipts retain their original platform/API/feature scope; no new whole-rendering or physical-input acceptance."
   ]
 }

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.1 — 2026-11-12
+
+- Add the optional exact Unity Pipeline 1.0.0-pre.1 profile. Guard the Player-only push-verifier field with the same Editor condition as its construction and use. Preserve all Player behavior, sources and metadata; no diagnostic suppression.
+
 ## 0.4.0 - 2026-11-11
 
 - Add exact optional FishNet tag 4.7.3 and Steamworks.NET 2025.165.0 compiler compatibility profiles for the reviewed Multiplayer installation graph, with retained originals, notices and metadata. Preserve custom maintained sources and block unreviewed upstream versions.

@@ -1,6 +1,6 @@
 # Geurts Game Forge Compatibility
 
-Version **0.4.0** automatically applies reviewed local compatibility fixes when Unity opens and packages change. No Python, executable picker or source-folder selection is needed in the normal flow. Minimum Unity: 6000.6.3f1; automatic repairs are reviewed for Unity 6000.6.3f1 and 6000.6.8f1.
+Version **0.4.1** automatically applies reviewed local compatibility fixes when Unity opens and packages change. No Python, executable picker or source-folder selection is needed in the normal flow. Minimum Unity: 6000.6.3f1; automatic repairs are reviewed for Unity 6000.6.3f1 and 6000.6.8f1.
 
 Open **Tools > Geurts Game Forge > Compatibility** to see progress, reasons for blocked repairs, or pause automation for this project. Work waits for idle Edit Mode. Repeated events are coalesced and interrupted adoption is journaled instead of blindly repeated. Retry is an exceptional recovery action after resolving a block.
 
@@ -13,6 +13,8 @@ The exact reviewed Standalone/Editor API profile and visible compiler warnings a
 Source repairs do not certify full project compilation, rendering or runtime behavior. See the [API](Documentation~/API.md), [validation](Documentation~/Validation.md) and [profile provenance](Documentation~/Profiles.md). Owning [source and releases](https://github.com/Geurtsy/com.geurts.gameforge.compatibility) are private; consumer installation remains separate.
 
 ## Changes
+
+- **0.4.1:** Optional Unity Pipeline 1.0.0-pre.1 preparation guards a Player-only verifier declaration; all Player behavior and metadata remain intact. See the current scoped validation record.
 
 - **0.3.0:** Reactivates exact reviewed URP/Core and required Shader Graph preparation through the normal independent automatic repair owner, with source-preserving native UPM adoption and explicit qualification limits.
 
