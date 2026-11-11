@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0
+
+- Allows exact reviewed URP/Core and required Shader Graph source repairs through the existing native/host preparation owner.
+- Retains private originals, whole-source inventories, GUIDs, manual Forge release updates and the unchanged zero-warning gate.
+- Native compiler/rendering/serialization acceptance is recorded for the actual selected cohort; historical receipts retain their original scope.
+
+
 ## 0.1.1 - 2026-11-10
 
 - Correct the reviewed uGUI manifest Unicode token used during explicit preparation.

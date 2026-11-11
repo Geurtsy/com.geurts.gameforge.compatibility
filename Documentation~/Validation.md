@@ -1,8 +1,8 @@
 # Validation status
 
-## Automatic repair 0.2.0
+## Automatic repair 0.3.0
 
-Current source-bound evidence is listed in Validation.json. Native filesystem tests cover exact preparation, unknown source refusal, BOM/newline/binary preservation, retained originals and metadata, concurrent edits, modified prepared copies, project containment, unsafe paths, retry identity and protected rendering packages. The native lifecycle probe exercises real imports, package events, local UPM adoption, pause/resume, repeated baselines and domain reloads. Full actual compiler response qualification is separate from these behavior checks.
+Current source-bound evidence is listed in Validation.json; 0.3.0 native acceptance is pending until that record is complete. The source-bound 0.2.0 record is retained unchanged in Validation.0.2.0.json. Native filesystem tests cover exact preparation, unknown source refusal, BOM/newline/binary preservation, retained originals and metadata, concurrent edits, modified prepared copies, project containment, unsafe paths, retry identity and rendering unknown-source refusal. The native lifecycle probe exercises real imports, package events, local UPM adoption, pause/resume, repeated baselines and domain reloads. Full actual compiler response qualification is separate from these behavior checks.
 
 The first-install negative control confirmed that neither newly installed source nor a precompiled Editor assembly initializes when unrelated compilation errors prevent the first domain load. Automatic repair requires its independent assembly to load first; the normal flow requires no Python or executable selection. Historical receipts and appearance waivers below remain bound to their original sources/releases and are not current automatic-feature acceptance.
 

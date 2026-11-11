@@ -1,6 +1,6 @@
 # Optional Unity package source cohorts
 
-These seven package profiles apply only to actually selected/installed packages. They add no mandatory installation and no automatic updates or repairs. Core remains the independent prerequisite. Use its explicit private Prepare flow; licensed/vendor source and all original notices remain private with their owner.
+These seven package profiles apply only to actually selected/installed packages. They add no mandatory installation or Forge release updates. Core remains the independent prerequisite. Its automatic known-source repair flow applies to actually installed admitted sources; use explicit private Prepare for exceptional bootstrap recovery; licensed/vendor source and all original notices remain private with their owner.
 
 | Profile | Original source | Prepared source |
 |---|---|---|

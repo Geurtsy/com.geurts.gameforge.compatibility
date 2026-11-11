@@ -190,13 +190,6 @@ namespace Geurts.GameForge.Compatibility.Editor
             var profiles = CompatibilityPreflight.Profiles();
             foreach (var package in packages)
             {
-                if (CompatibilityPreflight.IsProtectedRenderingPackage(package.name))
-                {
-                    bool official = CompatibilityPreflight.IsOfficialRenderingPackage(package);
-                    _state.blocked |= !official;
-                    Findings.Add(package.name + (official ? ": official Unity rendering package retained." : ": unsupported rendering source retained. Review migration to the official Unity package manually."));
-                    continue;
-                }
                 var matching = profiles.Where(profile => !profile.privateLicensedSource && CompatibilityPreflight.PackageIdentityFromProfile(profile) == package.name).ToArray();
                 if (matching.Length == 0) continue;
                 var exact = matching.Where(profile => package.version == profile.sourceVersion || package.version == profile.outputVersion).ToArray();

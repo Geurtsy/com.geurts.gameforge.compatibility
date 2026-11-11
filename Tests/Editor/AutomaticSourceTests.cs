@@ -169,15 +169,15 @@ namespace Geurts.GameForge.Compatibility.Editor.Tests
             Assert.That(CompatibilityPreflight.AutomaticSourceKey(_profile, _source), Is.Not.EqualTo(first));
         }
 
-        /// <summary>Current Unity rendering packages cannot be prepared into custom forks.</summary>
+        /// <summary>Rendering profiles retain exact admission and refuse missing or unfamiliar exported sources.</summary>
         [TestCase("unity_render_pipelines_core_17_6_0_unity66")]
         [TestCase("unity_render_pipelines_universal_17_6_0_unity66")]
         [TestCase("unity_shadergraph_17_6_0_unity66")]
-        public void RenderingPackagesRemainProtected(string identifier)
+        public void RenderingPackagesRejectUnreviewedExports(string identifier)
         {
             string exported = Path.Combine(_root, "export"); Directory.CreateDirectory(exported);
             var report = CompatibilityPreflight.Prepare(identifier, exported, _output);
-            Assert.That(report.Succeeded, Is.False); Assert.That(string.Join(" ", report.Findings), Does.Contain("Rendering packages must remain official"));
+            Assert.That(report.Succeeded, Is.False); Assert.That(report.Findings, Is.Not.Empty);
             Assert.That(Directory.Exists(_output), Is.False);
         }
 

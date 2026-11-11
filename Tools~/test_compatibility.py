@@ -10,12 +10,19 @@ core=importlib.util.module_from_spec(spec);spec.loader.exec_module(core)
 
 
 class PreparationSafetyTests(unittest.TestCase):
-    def test_private_rendering_preparation_is_prohibited(self):
+    def test_rendering_preparation_keeps_exact_source_admission(self):
         for identity in ('com.unity.render-pipelines.core', 'com.unity.render-pipelines.universal', 'com.unity.shadergraph'):
             self.profile['optionalInstalledPackageIdentity']=identity
-            with self.assertRaisesRegex(ValueError,'official Unity packages'):
-                core.prepare('authored_test',self.source,self.root/'output')
-            self.assertFalse((self.root/'output').exists())
+            destination=self.root/identity
+            original=core.inventory(self.source)
+            result=core.prepare('authored_test',self.source,destination)
+            self.assertEqual(original,core.inventory(self.source))
+            self.assertTrue((destination/'owned.cs').exists())
+            (self.source/'owned.cs').write_bytes(b'unknown modified source')
+            with self.assertRaisesRegex(ValueError,'Unknown source hash'):
+                core.prepare('authored_test',self.source,self.root/'refused')
+            self.assertFalse((self.root/'refused').exists())
+            (self.source/'owned.cs').write_bytes(self.raw)
 
     def setUp(self):
         self.temp=tempfile.TemporaryDirectory(prefix='ggfc-')

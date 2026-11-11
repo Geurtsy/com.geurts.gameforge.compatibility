@@ -17,7 +17,7 @@ namespace Geurts.GameForge.Compatibility.Editor
     public static partial class CompatibilityPreflight
     {
         public const string PackageIdentity = "com.geurts.gameforge.compatibility";
-        public const string PackageVersion = "0.2.0";
+        public const string PackageVersion = "0.3.0";
         private static readonly UTF8Encoding StrictEncoding = new UTF8Encoding(false, true);
 
         /// <summary>Reads the package-owned compatibility catalogue without source/project changes.</summary>
@@ -61,13 +61,6 @@ namespace Geurts.GameForge.Compatibility.Editor
                 {
                     var package = packages.FirstOrDefault(item => item.name == group.Key);
                     if (package == null) continue;
-                    if (IsProtectedRenderingPackage(package.name))
-                    {
-                        bool official = IsOfficialRenderingPackage(package);
-                        admitted &= official;
-                        findings.Add(package.name + (official ? ": official Unity rendering source retained; compilation Not checked." : ": unsupported rendering source. Select an official Unity package through a reviewed migration; automatic replacement is prohibited."));
-                        continue;
-                    }
                     var candidates = group.Where(item => package.version == item.sourceVersion || package.version == item.outputVersion).ToArray();
                     if (candidates.Length != 1) { admitted = false; findings.Add("Installed optional source has no unique reviewed version profile: " + package.name + " " + package.version + ". No source is changed."); continue; }
                     var profile = candidates[0];
@@ -155,7 +148,6 @@ namespace Geurts.GameForge.Compatibility.Editor
             {
                 result.RequiredNativeTarget = profile.requiredNativeTarget; result.NativeRequirementsChecked = false; string root = CheckedPath(sourceRoot); string destination = CheckedPath(freshPrivateDestination); result.OutputRoot = destination;
                 RejectInstalled(root); RejectInstalled(destination);
-                if (!profile.privateLicensedSource && IsProtectedRenderingPackage(PackageIdentityFromProfile(profile))) throw new InvalidOperationException("Rendering packages must remain official Unity packages. Private rendering preparation is prohibited.");
                 if (destination.Equals(ownPackage, StringComparison.OrdinalIgnoreCase) || destination.StartsWith(ownPackage.TrimEnd(Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase)) throw new InvalidOperationException("Prepared vendor source must remain outside the Compatibility package/repository.");
                 if (destination.Equals(root, StringComparison.OrdinalIgnoreCase) || destination.StartsWith(root.TrimEnd(Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase)) throw new InvalidDataException("Output must be a separate fresh private source root, never inside the source.");
                 if (Directory.Exists(destination) || File.Exists(destination)) throw new IOException("Fresh destination required; existing bytes were preserved: " + destination);
@@ -340,12 +332,6 @@ namespace Geurts.GameForge.Compatibility.Editor
             if (!TryPrepareManifest(file, authored, out _)) return null;
             return new AutomaticManifestSnapshot { RawHash = Hash(raw), AuthoredText = authored };
         }
-
-        /// <summary>Protects Unity's rendering package family from private replacement or source transforms.</summary>
-        internal static bool IsProtectedRenderingPackage(string identity) => identity == "com.unity.render-pipelines.core" || identity == "com.unity.render-pipelines.universal" || identity == "com.unity.shadergraph";
-
-        /// <summary>Recognizes native built-in or official Unity-registry rendering distributions, excluding private replacements.</summary>
-        internal static bool IsOfficialRenderingPackage(PackageInfo package) => package.source == UnityEditor.PackageManager.PackageSource.BuiltIn || package.source == UnityEditor.PackageManager.PackageSource.Registry && package.registry != null && (package.registry.url ?? "").TrimEnd('/') == "https://packages.unity.com";
 
         /// <summary>Reads only the exact package identity declared by a reviewed profile.</summary>
         internal static string PackageIdentityFromProfile(CompatibilityProfile profile)
