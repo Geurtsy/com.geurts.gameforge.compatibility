@@ -78,6 +78,17 @@ namespace Geurts.GameForge.Compatibility.Editor.Tests
             Assert.That(Directory.Exists(_output), Is.False);
         }
 
+        /// <summary>Recognizes complete removal/insertion contexts rather than mistaking a shared suffix for a finished patch.</summary>
+        [TestCase("OLD_KEEP", "KEEP")]
+        [TestCase("KEEP", "NEW_KEEP")]
+        public void OverlappingPatchContextsRemainIdempotent(string before, string after)
+        {
+            var file = new CompatibilityFileProfile { operations = new[] { new CompatibilityOperation { kind = "replace", before = before, after = after, expectedMatches = 1 } } };
+            Assert.That(CompatibilityTransforms.IsApplied(before, file.operations[0]), Is.False);
+            string prepared = CompatibilityTransforms.Apply(before, file.operations[0]);
+            Assert.That(prepared, Is.EqualTo(after)); Assert.That(CompatibilityTransforms.IsApplied(prepared, file.operations[0]), Is.True);
+        }
+
         /// <summary>A repaired source is idempotent and does not create another private copy.</summary>
         [Test]
         public void AlreadyCompatibleCreatesNoWorkspace()

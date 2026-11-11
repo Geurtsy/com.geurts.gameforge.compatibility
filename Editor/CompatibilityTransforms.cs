@@ -16,10 +16,15 @@ namespace Geurts.GameForge.Compatibility.Editor
             switch (operation.kind)
             {
                 case "replace":
-                    int prepared = after.Length > 0 ? Regex.Matches(text, Regex.Escape(after)).Count : 0;
-                    int original = before.Length > 0 ? Regex.Matches(after.Length > 0 ? text.Replace(after, "") : text, Regex.Escape(before)).Count : 0;
+                    if (before.Length == 0) throw new InvalidDataException("A nonempty public-API token is required.");
+                    // Match the longer context first: removals may contain the entire prepared suffix,
+                    // while insertions may contain the entire original token.
+                    bool insertion = after.Length > before.Length && after.Contains(before);
+                    int prepared = after.Length > 0 ? Regex.Matches(insertion ? text : text.Replace(before, ""), Regex.Escape(after)).Count : 0;
+                    int original = Regex.Matches(insertion ? text.Replace(after, "") : text, Regex.Escape(before)).Count;
                     if (prepared > 0 && original > 0) throw new InvalidDataException("Mixed original/prepared patch contexts are ambiguous; source was retained.");
-                    return prepared == operation.expectedMatches && original == 0;
+                    if (original > 0) return false;
+                    return after.Length == 0 || prepared == operation.expectedMatches;
                 case "guard_api_line":
                 case "prepend_unity66_branch": return text.Contains("#if UNITY_6000_6_OR_NEWER") && after.Length > 0 && text.Contains(after);
                 case "development_build_runtime": return text.Contains("if (Debug.isDebugBuild) {");

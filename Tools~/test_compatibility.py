@@ -30,6 +30,12 @@ class PreparationSafetyTests(unittest.TestCase):
             core.prepare('authored_test',self.source,self.root/'mixed')
         self.assertFalse((self.root/'mixed').exists())
 
+    def test_overlapping_contexts_prepare_and_repeat_without_hashes(self):
+        for before,after in [('OLD_KEEP','KEEP'),('KEEP','NEW_KEEP')]:
+            entry=dict(path='owned.cs',operations=[dict(kind='replace',before=before,after=after,expectedMatches=1)])
+            self.assertEqual(core.transform(before,entry),after)
+            self.assertEqual(core.transform(after,entry),after)
+
     def setUp(self):
         self.temp=tempfile.TemporaryDirectory(prefix='ggfc-')
         self.root=Path(self.temp.name); self.source=self.root/'source';self.source.mkdir()
