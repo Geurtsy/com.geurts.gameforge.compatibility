@@ -1,0 +1,37 @@
+{
+  "packageVersion": "0.3.0",
+  "sourceFiles": [
+    {
+      "path": "Editor/CompatibilityAutomaticRepair.cs"
+    },
+    {
+      "path": "Editor/CompatibilityAutomaticSources.cs"
+    },
+    {
+      "path": "Editor/CompatibilityContracts.cs"
+    },
+    {
+      "path": "Editor/CompatibilityPreflight.cs"
+    },
+    {
+      "path": "Editor/CompatibilityTransforms.cs"
+    },
+    {
+      "path": "Editor/CompatibilityWindow.cs"
+    },
+    {
+      "path": "Editor/SteamCompatibilityTransforms.cs"
+    }
+  ],
+  "compilerQualification": {
+    "diagnosticPolicyVersion": "native-default-diagnostics-v1",
+    "diagnostics": 0,
+    "assemblies": 156,
+    "inputs": 5495,
+    "inputsUnchanged": true,
+    "diagnosticPolicyCopiesUnchanged": true,
+    "inputObservation": "file-size-and-mtime; no content-hash validation",
+    "scope": "Every discovered source-bearing native Csc response, default compiler/analyzer diagnostic severity restored only in private copies; actual native flags/policy inputs remain unchanged",
+    "privateFullReport": "Task evidence strict-current-minimum/qualification.json; private paths and licensed input inventories are not redistributed."
+  }
+}

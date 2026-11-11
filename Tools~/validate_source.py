@@ -45,6 +45,6 @@ for profile in catalogue['profiles']:
 validation=json.loads((root/'Documentation~/Validation.json').read_text())
 for item in validation['evidence']:
     assert (root/item['path']).is_file(),item['path']+': evidence missing'
-for item in json.loads((root/'Documentation~/Evidence/OwnSourceCompile.json').read_text())['sourceFiles']:
+for item in json.loads((root/'Documentation~/Evidence/OwnSourceCompile0.3.0.json').read_text())['sourceFiles']:
     assert (root/item['path']).is_file(),item['path']+': compiled source missing'
 print(json.dumps(dict(package=package['name'],version=package['version'],profiles=23,exactFiles=191,sourceChecks='passed')))

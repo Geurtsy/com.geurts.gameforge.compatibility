@@ -13,7 +13,7 @@
       "provider": "editor",
       "operations": [],
       "validation": [
-        "See current native automatic-repair evidence; full project/runtime acceptance remains separate."
+        "See current owning validation record for tested source pins, functional scope and compiler qualification."
       ]
     },
     {
@@ -24,7 +24,7 @@
       "provider": "editor",
       "operations": [],
       "validation": [
-        "See Documentation~/Validation.md; source admission is not full compilation acceptance."
+        "See current owning validation record for tested source pins, functional scope and compiler qualification."
       ]
     },
     {
@@ -35,7 +35,7 @@
       "provider": "editor",
       "operations": [],
       "validation": [
-        "See Documentation~/Validation.md; source admission is not full compilation acceptance."
+        "See current owning validation record for tested source pins, functional scope and compiler qualification."
       ]
     },
     {
@@ -46,7 +46,7 @@
       "provider": "editor",
       "operations": [],
       "validation": [
-        "See Documentation~/Validation.md; source admission is not full compilation acceptance."
+        "See current owning validation record for tested source pins, functional scope and compiler qualification."
       ]
     },
     {
@@ -57,7 +57,7 @@
       "provider": "none",
       "operations": [],
       "validation": [
-        "See Documentation~/Validation.md; source admission is not full compilation acceptance."
+        "See current owning validation record for tested source pins, functional scope and compiler qualification."
       ]
     },
     {
@@ -68,7 +68,7 @@
       "provider": "none",
       "operations": [],
       "validation": [
-        "Complete core-only two-assembly replay passes with zero C#diagnostics, all inputs unchanged; native behavior checks separate."
+        "See current owning validation record for tested source pins, functional scope and compiler qualification."
       ]
     },
     {
@@ -79,29 +79,28 @@
       "provider": "editor",
       "operations": [],
       "validation": [
-        "Native12/12initial +11/11additional scoped checks pass;19optional source profiles raw-golden27850members. Closed target/architecture/unknown/legacy matrix and first-install independence pass; no appearance/game/runtime claim."
+        "See current owning validation record for tested source pins, functional scope and compiler qualification."
       ]
     },
     {
       "id": "reviewed_rendering_repairs",
       "description": "Exact admitted URP/Core and required Shader Graph repairs through the independent native/host preparation owner, with managed local UPM adoption, retained originals and unchanged Unity metadata. No pipeline migration or feature exclusion.",
       "implemented": true,
-      "maturity": "validation_pending",
+      "maturity": "pre_release",
       "provider": "editor",
       "operations": [],
       "validation": [
-        "Current combined native automatic adoption, full default-diagnostic compiler closure and rendering/serialization acceptance pending; historical component receipts remain separately scoped."
+        "See current owning validation record for tested source pins, functional scope and compiler qualification."
       ]
     }
   ],
   "operations": [],
   "validation": {
     "unityVersion": "6000.6.3f1",
-    "scope": "Candidate 0.3.0: twelve current host safety tests pass; all three exact official builtin rendering exports admitted/prepared. Native automatic adoption and combined current-source qualification pending. Prior 0.2.0 validation is historical, retained separately.",
+    "scope": "Recorded focused nonvisual native tests and complete default-diagnostic compiler qualification passed; native Steam remains unverified.",
     "unverified": [
-      "Current native compiler/rendering/serialization/automatic adoption acceptance pending.",
-      "Unperformed native Steam, distribution, other platforms and unselected rendering modes remain unverified.",
-      "No live consumer adoption is authorized or claimed."
+      "Real native Steam/FishySteamworks account/AppID/device acceptance, overlay and customer distribution; local/injected tests do not establish them.",
+      "Other scripting backends, platforms, editors or rendering features beyond the recorded source/native compilation and focused workflows."
     ]
   }
 }
