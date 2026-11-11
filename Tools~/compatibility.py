@@ -101,23 +101,53 @@ def operation(text, op):
     raise ValueError('Unknown transform: ' + kind)
 
 
-def transform(text, profile_file, expected=None):
+def manifest_value(text,key):
+    match=re.search(r'"'+re.escape(key)+r'"\s*:\s*"([^"]*)"',text)
+    return match[1] if match else ''
+
+
+def is_applied(text,op):
+    kind=op['kind'];before=op.get('before','');after=op.get('after','')
+    if op.get('expectedMatches',0)<1:raise ValueError('A positive expected match count is required')
+    if kind=='replace':
+        if not before:raise ValueError('A nonempty public-API token is required')
+        insertion=len(after)>len(before) and before in after
+        prepared=(text if insertion else text.replace(before,'')).count(after) if after else 0
+        original=(text.replace(after,'') if insertion else text).count(before)
+        if prepared and original:raise ValueError('Mixed original/prepared patch contexts are ambiguous; source was retained')
+        if original:return False
+        return not after or prepared==op['expectedMatches']
+    if kind in ('guard_api_line','prepend_unity66_branch'):return '#if UNITY_6000_6_OR_NEWER' in text and bool(after) and after in text
+    if kind=='development_build_runtime':return 'if (Debug.isDebugBuild) {' in text
+    if kind=='loaded_assembly_path':return 'AssemblyExtension.GetLoadedAssemblyPath(' in text and 'if (!string.IsNullOrEmpty(' in text
+    if kind=='assembly_reference_block':return 'UnityEngine.Assemblies.CurrentAssemblies.GetLoadedAssemblies()' in text
+    if kind=='guard_legacy_fields':return '#if !TEXTCORE_1_0_OR_NEWER' in text and before in text and after in text
+    if kind=='remove_unused_struct':return not re.search(r'\bstruct\s+'+re.escape(before)+r'\b',text)
+    if kind=='runtime_development_guard':return 'if (Application.isEditor || Debug.isDebugBuild)' in text
+    if kind in ('field_note','field_note_first'):return bool(after) and '// '+after in text
+    if kind=='steam_runtime_pinvoke':return 'private static class Native32' in text and 'private static class Native64' in text and 'if (IntPtr.Size == 8)' in text
+    if kind=='steam_runtime_callbacks':return 'internal static class MatchmakingCallbackAbi' in text
+    return False
+
+
+def transform(text,profile_file,expected=None):
+    if profile_file['path']=='package.json':
+        declaration=next((op for op in profile_file['operations'] if op['kind']=='replace' and manifest_value(op.get('after',''),'version')),None)
+        if declaration:
+            name=manifest_value(text,'name');version=manifest_value(text,'version')
+            if manifest_value(declaration['after'],'name') and name!=manifest_value(declaration['after'],'name'):raise ValueError('Package identity differs from declared patch context')
+            if version==manifest_value(declaration['after'],'version'):return text
+            if version!=manifest_value(declaration['before'],'version'):raise ValueError('Package version differs from declared patch context')
+            replacement=manifest_value(declaration['after'],'version')
+            return re.sub(r'("version"\s*:\s*")[^"]*(")',lambda m:m[1]+replacement+m[2],text,count=1)
+    # Normalize declared prepared stages in memory before replaying the bounded sequence.
+    for op in reversed(profile_file['operations']):
+        if op['kind']=='replace' and op.get('after') and is_applied(text,op):
+            text=text.replace(op['after'],op['before'])
     for op in profile_file['operations']:
-        text = operation(text, op)
-    if sha(text.encode('utf-8')) != (expected or profile_file['outputNormalizedHash']):
-        raise ValueError('Exact transformed hash mismatch: ' + profile_file['path'])
+        if not is_applied(text,op):text=operation(text,op)
     return text
 
-
-def expected_output(entry, digest):
-    if digest == entry['outputNormalizedHash'] or any(digest == variant['outputNormalizedHash'] for variant in entry.get('additionalHashVariants', [])):
-        return digest
-    if digest in entry['inputNormalizedHashes']:
-        return entry['outputNormalizedHash']
-    for variant in entry.get('additionalHashVariants', []):
-        if digest == variant['inputNormalizedHash']:
-            return variant['outputNormalizedHash']
-    raise ValueError('Unknown source hash; preserved: ' + entry['path'] + ' ' + digest)
 
 
 def profiles():
@@ -144,12 +174,18 @@ def inventory(root):
             if name == '.git':
                 continue
             path = checked(Path(folder) / name)
-            result[path.relative_to(root).as_posix()] = sha(path.read_bytes())
+            result[path.relative_to(root).as_posix()] = stamp(path)
     return dict(sorted(result.items(), key=lambda item: item[0].encode('utf-16-be')))
 
 
+def stamp(path):
+    state=path.stat();return str(state.st_size)+':'+str(state.st_mtime_ns)
+
+
 def fingerprint(items):
-    return sha('\n'.join(path + '\0' + digest for path, digest in items.items()).encode('utf-8'))
+    # Legacy result member: this is a readable metadata snapshot, never a content digest.
+    return '\n'.join(path+'|'+value for path,value in items.items())
+
 
 
 def validate(profile_id, source_root):
@@ -167,12 +203,8 @@ def validate(profile_id, source_root):
             raise ValueError('Duplicate profile file')
         seen.add(entry['path'].casefold())
         text, _, _ = decode(member(root, entry['path']).read_bytes())
-        digest = sha(text.encode('utf-8'))
-        expected = expected_output(entry, digest)
-        if digest == expected:
-            continue
-        complete = False
-        transform(text, entry, expected)
+        output = transform(text, entry)
+        if output != text: complete = False
     items = inventory(root)
     return dict(profileId=profile_id, admitted=True, alreadyCompatible=complete, sourceFingerprint=fingerprint(items), scope='Exact declared source files only; compilation/native behavior/all dependencies NOT checked', nativeRequirementsChecked=False, requiredNativeTarget=profile.get('requiredNativeTarget') or '', files=len(items))
 
@@ -191,25 +223,21 @@ def prepare(profile_id, source_root, destination):
     if output.exists() or proof.exists():
         raise ValueError('Fresh output/proof required; existing bytes preserved')
     admission, profile = validate(profile_id, root), select(profile_id)
-    if profile.get('optionalInstalledPackageIdentity') in ('com.unity.render-pipelines.core', 'com.unity.render-pipelines.universal', 'com.unity.shadergraph'):
-        raise ValueError('Rendering packages must remain official Unity packages; private preparation is prohibited')
     before, edits = inventory(root), {}
     for relative in before:
         member(output, relative)
     for entry in profile['files']:
         raw = member(root, entry['path']).read_bytes()
         text, bom, newline = decode(raw)
-        digest = sha(text.encode('utf-8')); expected = expected_output(entry, digest)
-        if digest == expected:
-            edits[entry['path']] = raw
-        else:
-            payload = transform(text, entry, expected).replace('\n', newline).encode('utf-8')
+        patched_text = transform(text, entry)
+        if patched_text != text:
+            payload = patched_text.replace('\n', newline).encode('utf-8')
             edits[entry['path']] = (b'\xef\xbb\xbf' if bom else b'') + payload
     output.mkdir(parents=True, exist_ok=False)
     records = []
     for relative, expected in before.items():
         source, target = member(root, relative), member(output, relative)
-        if sha(source.read_bytes()) != expected:
+        if stamp(source) != expected:
             raise ValueError('Source changed after admission; partial output preserved')
         target.parent.mkdir(parents=True, exist_ok=True)
         if relative in edits:
@@ -218,16 +246,17 @@ def prepare(profile_id, source_root, destination):
         else:
             with source.open('rb') as incoming, target.open('xb') as outgoing:
                 shutil.copyfileobj(incoming, outgoing)
-        actual = sha(target.read_bytes())
+        if relative not in edits: shutil.copystat(source,target)
+        actual = stamp(target)
         if relative not in edits and actual != expected:
             raise ValueError('Unmodified source copy differs')
-        records.append(dict(path=relative, inputRawHash=expected, outputRawHash=actual))
+        records.append(dict(path=relative, inputStamp=expected, outputStamp=actual))
     if fingerprint(inventory(root)) != admission['sourceFingerprint']:
         raise ValueError('Source membership/bytes changed; inspect partial private output')
     verified = validate(profile_id, output)
     if not verified['alreadyCompatible']:
         raise ValueError('Prepared output failed exact admission')
-    result = dict(formatVersion=1, profileId=profile_id, sourceRoot=str(root), outputRoot=str(output), sourceFingerprint=admission['sourceFingerprint'], preparedUtc=datetime.now(timezone.utc).isoformat(), privateLicensedSource=profile['privateLicensedSource'], compilation='Not checked', nativeRequirementsChecked=False, requiredNativeTarget=profile.get('requiredNativeTarget') or '', files=records)
+    result = dict(formatVersion=2, profileId=profile_id, sourceRoot=str(root), outputRoot=str(output), sourceFingerprint=admission['sourceFingerprint'], preparedUtc=datetime.now(timezone.utc).isoformat(), privateLicensedSource=profile['privateLicensedSource'], compilation='Not checked', nativeRequirementsChecked=False, requiredNativeTarget=profile.get('requiredNativeTarget') or '', files=records)
     with proof.open('x', encoding='utf-8', newline='\n') as stream:
         json.dump(result, stream, indent=2)
     return dict(succeeded=True, outputRoot=str(output), manifestPath=str(proof), scope=verified['scope'], nativeRequirementsChecked=False, requiredNativeTarget=profile.get('requiredNativeTarget') or '')

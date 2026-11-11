@@ -15,11 +15,6 @@
       "files": [
         {
           "path": "Source/Extras/KeyBinderModule.cs",
-          "inputNormalizedHashes": [
-            "a16919be3970410c97ec8a0a5a6f1a05ef3a865e983f4943953a3ac44ba25708",
-            "d1518eb7bb45c83fee976e0044f01fff550c190536437718553dcf299db4dad4"
-          ],
-          "outputNormalizedHash": "d1518eb7bb45c83fee976e0044f01fff550c190536437718553dcf299db4dad4",
           "operations": [
             {
               "kind": "prepend_unity66_branch",
@@ -31,11 +26,6 @@
         },
         {
           "path": "Source/Scripts/InjectionLoader.cs",
-          "inputNormalizedHashes": [
-            "a33b9108fed354812efe31a6ae530c81b45ee009fa3a76064e8b7b51ea1556a9",
-            "6e32430463da84054561dac16958f3baa5cedc1b9cc922a10567988d68661a58"
-          ],
-          "outputNormalizedHash": "6e32430463da84054561dac16958f3baa5cedc1b9cc922a10567988d68661a58",
           "operations": [
             {
               "kind": "guard_api_line",
@@ -47,11 +37,6 @@
         },
         {
           "path": "Source/Scripts/InvocationTargetFactory.cs",
-          "inputNormalizedHashes": [
-            "75e7a22dfeaecbd1457d2500b22833d35a4ec7ad44aa71464036d693d8f9f681",
-            "6cf8d2bc721b9ffc38348877079b174ececec75ad5dd201618fc8424092877bd"
-          ],
-          "outputNormalizedHash": "6cf8d2bc721b9ffc38348877079b174ececec75ad5dd201618fc8424092877bd",
           "operations": [
             {
               "kind": "prepend_unity66_branch",
@@ -69,11 +54,6 @@
         },
         {
           "path": "Source/Scripts/QuantumConsole.cs",
-          "inputNormalizedHashes": [
-            "7bffb3987abc0fd3eb914d499a98f135514657b8fc95c8700df89cc435132227",
-            "08a8f837635e63a62999216adfc0e0710fb891eaa5f044325271ff07d6d6fc49"
-          ],
-          "outputNormalizedHash": "08a8f837635e63a62999216adfc0e0710fb891eaa5f044325271ff07d6d6fc49",
           "operations": [
             {
               "kind": "development_build_runtime",
@@ -85,11 +65,6 @@
         },
         {
           "path": "Source/Scripts/QuantumConsoleProcessor.cs",
-          "inputNormalizedHashes": [
-            "bef91766e3e1c2e972338fea014100ffe077342ee7348a1ec39d8323144ab934",
-            "127179bda3efc4a0afbcc8cbc07d51f66b6d617a0795a1f95d8e2907438fa4a8"
-          ],
-          "outputNormalizedHash": "127179bda3efc4a0afbcc8cbc07d51f66b6d617a0795a1f95d8e2907438fa4a8",
           "operations": [
             {
               "kind": "guard_api_line",
@@ -101,11 +76,6 @@
         },
         {
           "path": "Source/Scripts/Parsing/QuantumParser.cs",
-          "inputNormalizedHashes": [
-            "72de08cd4bb3a1d34ec4c4e22d271b01ceda59993d4ed7f0d786ef3d5feee954",
-            "dd856b6fede4cc09645974c1e8bc307934f20ae5f3dbe251049b79a131176c75"
-          ],
-          "outputNormalizedHash": "dd856b6fede4cc09645974c1e8bc307934f20ae5f3dbe251049b79a131176c75",
           "operations": [
             {
               "kind": "guard_api_line",
@@ -117,11 +87,6 @@
         },
         {
           "path": "Source/Scripts/Suggestions/Suggestors/ComponentSuggestor.cs",
-          "inputNormalizedHashes": [
-            "9bccf9e331042a4dcc89293ca61d01d7fdb3428130274eefa7ea2db22a8767da",
-            "e6e4aec807d0e4312cc57da49723c3f84e56cff16d8878692f46269322b4c0f3"
-          ],
-          "outputNormalizedHash": "e6e4aec807d0e4312cc57da49723c3f84e56cff16d8878692f46269322b4c0f3",
           "operations": [
             {
               "kind": "prepend_unity66_branch",
@@ -133,11 +98,6 @@
         },
         {
           "path": "Source/Scripts/Suggestions/Suggestors/GameObjectSuggestor.cs",
-          "inputNormalizedHashes": [
-            "c054668e027000158e00a56dd8e213d1967f64caca2ca4601946e89f7857959b",
-            "cc5879ceb9621ee0e5651e82782cba363f1677084121ed902cb55d5370ebe0a9"
-          ],
-          "outputNormalizedHash": "cc5879ceb9621ee0e5651e82782cba363f1677084121ed902cb55d5370ebe0a9",
           "operations": [
             {
               "kind": "prepend_unity66_branch",
@@ -149,10 +109,6 @@
         },
         {
           "path": "Source/Extras/exec/DynamicCodeCommands.cs",
-          "inputNormalizedHashes": [
-            "ae55c105f645ebaa9119d2fb3d0e64bdf836850d6dbe9a44cb81e83edd04892f"
-          ],
-          "outputNormalizedHash": "d620d0be3f9e85502367e874eff9e6a9c35da8b4a6c42461ad492ec3e3875bed",
           "operations": [
             {
               "kind": "replace",
@@ -176,10 +132,6 @@
         },
         {
           "path": "Source/Extras/exec/CSharpCompiler/ScriptBundleLoader.cs",
-          "inputNormalizedHashes": [
-            "ee3801171aa7f611d4c244ad24221dab4621c84bfcead735d1a0a32bf26e82a3"
-          ],
-          "outputNormalizedHash": "30715b4dc5cc45bdd5928d84208bef1cde01908729b9c9edc2f621417aadd610",
           "operations": [
             {
               "kind": "assembly_reference_block",
@@ -203,10 +155,6 @@
       "files": [
         {
           "path": "Editor/TMP/TMPro_ContextMenus.cs",
-          "inputNormalizedHashes": [
-            "4b7e319a2fbc5579ed80d27b7e8b4b4a19e402c961c3f5d1facd637a2710b140"
-          ],
-          "outputNormalizedHash": "3d52e8ec4dc7d84b2ac5cfc7377f41b5c8980bdc952e154924959d54f21197fa",
           "operations": [
             {
               "kind": "guard_legacy_fields",
@@ -218,10 +166,6 @@
         },
         {
           "path": "Editor/TMP/TMP_PackageUtilities.cs",
-          "inputNormalizedHashes": [
-            "50ea7e2b2075fd97704357177ad1d6f562db32ad1a68d0ac495526e438dcb288"
-          ],
-          "outputNormalizedHash": "2d823bc63d13b7cf6b122b7e973f6eec55347509d4aa20c1c75397bf9adfc946",
           "operations": [
             {
               "kind": "field_note_first",
@@ -233,10 +177,6 @@
         },
         {
           "path": "Editor/TMP/TMP_SubMeshUI_Editor.cs",
-          "inputNormalizedHashes": [
-            "4ffceeeaeae96e28bb66c782bcbbb18b299d697378aa922c9f91c1191e8080ad"
-          ],
-          "outputNormalizedHash": "b02b70d45ccbbb5c65d9da58a13b392b92685a0daa0d65a53397330440985c10",
           "operations": [
             {
               "kind": "field_note",
@@ -248,10 +188,6 @@
         },
         {
           "path": "Runtime/TMP/TMP_FontAsset.cs",
-          "inputNormalizedHashes": [
-            "b23841ceaed628a40c08c20c5ed983ad2fa4c07224364089752c6eae08e7a6f0"
-          ],
-          "outputNormalizedHash": "8834557df624d244bef2a124bd8f45188ec43797d00321f5096f38b0fe537c49",
           "operations": [
             {
               "kind": "replace",
@@ -269,10 +205,6 @@
         },
         {
           "path": "package.json",
-          "inputNormalizedHashes": [
-            "817628b5ad7fd255e49b12d168872ba0904fcee1cf6d5e58ed78b1c0e9acdf6e"
-          ],
-          "outputNormalizedHash": "aa2e6b76b6f88114bd1852a0bd92871a783e5bd1d711a4bfe7724887cdb66e59",
           "operations": [
             {
               "kind": "replace",
@@ -286,9 +218,6 @@
               "after": "\\u200b",
               "expectedMatches": 1
             }
-          ],
-          "preparedManifestCanonicalHashes": [
-            "a958f278d3bd2f8ad0f19dec8e6e7bdfa83f7d5a168493583660a2ce52d83f28"
           ]
         }
       ]
@@ -305,10 +234,6 @@
       "files": [
         {
           "path": "InputSystem/Editor/Actions/Interactions/HoldInteractionEditor.cs",
-          "inputNormalizedHashes": [
-            "037fb2b740bd499d140037ae5d749ef1b171b6acca62b7bc3fd552a7cdbaa290"
-          ],
-          "outputNormalizedHash": "82465729aaafb6b103cff4f3cb9d836ebd6890dbad74c1e5e99d7a0e963db835",
           "operations": [
             {
               "kind": "replace",
@@ -320,10 +245,6 @@
         },
         {
           "path": "InputSystem/Editor/Actions/Interactions/MultiTapInteractionEditor.cs",
-          "inputNormalizedHashes": [
-            "993fb060290851592d6d8680a3e478ecc7cb6e1de4f37207aaf94794d1ad0dee"
-          ],
-          "outputNormalizedHash": "240c455efa544bca59e8b1bd8a624c0e53853d32451da424313fde1144f31d91",
           "operations": [
             {
               "kind": "replace",
@@ -335,10 +256,6 @@
         },
         {
           "path": "InputSystem/Editor/Actions/Interactions/PressInteractionEditor.cs",
-          "inputNormalizedHashes": [
-            "79f91b4caeb8fa601be891068e9de4f04603a857676bcf0372c73f1b068088a4"
-          ],
-          "outputNormalizedHash": "b235522af8fff9cbf61ec1e8b1875709edaf765b79ed1decc90db592424b8c2e",
           "operations": [
             {
               "kind": "replace",
@@ -350,10 +267,6 @@
         },
         {
           "path": "InputSystem/Editor/Actions/Interactions/SlowTapInteractionEditor.cs",
-          "inputNormalizedHashes": [
-            "dcbbb3578b8c28e5680dc1f15a7fa544735f00f4b1e244025536e3ca4df7043a"
-          ],
-          "outputNormalizedHash": "ee8fc7bc1abbf6e08c69209b7a49695c06050fb0cb59571e00afefc9654afc09",
           "operations": [
             {
               "kind": "replace",
@@ -365,10 +278,6 @@
         },
         {
           "path": "InputSystem/Editor/Actions/Interactions/TapInteractionEditor.cs",
-          "inputNormalizedHashes": [
-            "82f787a8a7c1d4c79d1d02e22f7a769cd48dadca293f105674867d30c96e6832"
-          ],
-          "outputNormalizedHash": "decd6793100d9adcbd782824d9b5669878fb6209b80b81ac0a8d1a6022d49f54",
           "operations": [
             {
               "kind": "replace",
@@ -380,10 +289,6 @@
         },
         {
           "path": "InputSystem/Editor/AssetEditor/InputActionPropertiesView.cs",
-          "inputNormalizedHashes": [
-            "7905d03e595012bcca86d14388b3c12e159905288bfd593bba9bec015c4876d9"
-          ],
-          "outputNormalizedHash": "e3279770afe4ab975f83d79619d92538c85d91b8d958ae18ebddc23b8ce3a935",
           "operations": [
             {
               "kind": "replace",
@@ -395,10 +300,6 @@
         },
         {
           "path": "InputSystem/Editor/Controls/Processors/AxisDeadzoneProcessorEditor.cs",
-          "inputNormalizedHashes": [
-            "e04f12aa2630fc197ec50e7161c6126785e746391e31bfbe0189ecf0fdeab4c5"
-          ],
-          "outputNormalizedHash": "cd3f1b2ba7a0755a0195ad318812e44b7ead1e0bd0a9e471dea6cfb0213e5f1c",
           "operations": [
             {
               "kind": "replace",
@@ -410,10 +311,6 @@
         },
         {
           "path": "InputSystem/Editor/Controls/Processors/StickDeadzoneProcessorEditor.cs",
-          "inputNormalizedHashes": [
-            "fb1f835325e5061e1b091ca30de47589460689d89cfb513ba4b40bde32ee223a"
-          ],
-          "outputNormalizedHash": "871424033936d0426551cb9a756c5b882d9f0f78515d2e6c25ef81a98cc0af77",
           "operations": [
             {
               "kind": "replace",
@@ -425,10 +322,6 @@
         },
         {
           "path": "InputSystem/Editor/Settings/InputSettingsProvider.cs",
-          "inputNormalizedHashes": [
-            "f7b75a802a5300b9ab3362fd95010a6a337c866c9209e0558af33f60d0a5a3e1"
-          ],
-          "outputNormalizedHash": "ac6f7fcb421a2fb46763b60bc00d04faecd9a39e5879f077b144ffbe07bf5cae",
           "operations": [
             {
               "kind": "replace",
@@ -446,10 +339,6 @@
         },
         {
           "path": "InputSystem/Runtime/Actions/InputActionState.cs",
-          "inputNormalizedHashes": [
-            "f75867163f293ffbaa4829154c55dc95a5ee4a72bd36623849c427d810d350a7"
-          ],
-          "outputNormalizedHash": "fa5d6931b742828b7646b32e067ac25b6411b60b0699e4178c2921c783a526de",
           "operations": [
             {
               "kind": "replace",
@@ -467,10 +356,6 @@
         },
         {
           "path": "InputSystem/Runtime/Plugins/DualShock/DualShockGamepadHID.cs",
-          "inputNormalizedHashes": [
-            "a24bbb699b579d238a9bb14e68e7959091957a94b72ba095d4a630eec59b9d65"
-          ],
-          "outputNormalizedHash": "23631612d6e642b95a1493fdd1b44174e65036bc1e2651181df4154304bff130",
           "operations": [
             {
               "kind": "replace",
@@ -482,10 +367,6 @@
         },
         {
           "path": "InputSystem/Runtime/Plugins/HID/HID.cs",
-          "inputNormalizedHashes": [
-            "f8f7f8f135a85aaf9abf8cab12ef3b73e5df8337a849c844fb1da8c53889c656"
-          ],
-          "outputNormalizedHash": "aa7415fbaf63d67c84c6f401ffdbc358ba3a0b3ea85657b9a27e2fc288b1b04d",
           "operations": [
             {
               "kind": "replace",
@@ -497,10 +378,6 @@
         },
         {
           "path": "InputSystem/Runtime/Plugins/Users/InputUserSettings.cs",
-          "inputNormalizedHashes": [
-            "79af76ce63a9e5118837e1ff0b5284ef7d00811d167502a1da9f3670af9cd168"
-          ],
-          "outputNormalizedHash": "fca19bfea89d8cc6be96725b541fa3b5ca289cc4d9314d85d160dd915be7c9e7",
           "operations": [
             {
               "kind": "replace",
@@ -512,10 +389,6 @@
         },
         {
           "path": "InputSystem/Runtime/Plugins/XR/XRSupport.cs",
-          "inputNormalizedHashes": [
-            "6b506da567d7ec763bdad405296c3069c98382662de6a827ae7ec8d677d2d781"
-          ],
-          "outputNormalizedHash": "62d4ba7860bd88fbdbf294b7816ec8679118134d57e2be6b272272715fd4d59c",
           "operations": [
             {
               "kind": "replace",
@@ -527,10 +400,6 @@
         },
         {
           "path": "Tests/TestFixture/InputTestFixture.cs",
-          "inputNormalizedHashes": [
-            "1d3496e92f6eaf53ed51b8499ffe4659ab9502f77691e562b33784a1fdac9765"
-          ],
-          "outputNormalizedHash": "ea9ff9c1d5a29d5cd3694f873fc61b6d513d2d8adb243556ba0c74680d6e0a3f",
           "operations": [
             {
               "kind": "runtime_development_guard",
@@ -542,10 +411,6 @@
         },
         {
           "path": "package.json",
-          "inputNormalizedHashes": [
-            "23612f373cb7f4e9f6bf1a28d6ed9cadd2bb78687e5d2c0fc788d86cf2c45252"
-          ],
-          "outputNormalizedHash": "cf8ebd891f9e7a4be18e27b10079a46e840eb5f784c90124c7630f2ea63991e1",
           "operations": [
             {
               "kind": "replace",
@@ -553,16 +418,6 @@
               "after": "\"version\": \"1.20.2-geurts.1\"",
               "expectedMatches": 1
             }
-          ],
-          "additionalHashVariants": [
-            {
-              "inputNormalizedHash": "6179c0354598497d69388166081f7f2e799481e73bd689b2d2d075293dbb5a6c",
-              "outputNormalizedHash": "2cf3c23f9be7e3311ed3949f68c8468410f590cf2c2e868d6f4d05931fdd11d7"
-            }
-          ],
-          "preparedManifestCanonicalHashes": [
-            "24f83cb13a48d60397c4442b7439d59c0f12fb4efe83d938088136a9b4156bbf",
-            "489d7f1df6ff39b69789bf3de12c81450f96d02d18d5761f778d828cfad443c5"
           ]
         }
       ]
@@ -579,10 +434,6 @@
       "files": [
         {
           "path": "UnityEditor.TestRunner/GUI/Views/TestListGUIBase.cs",
-          "inputNormalizedHashes": [
-            "fdd0806f5480c408a32dcec7be3bcb14fa0fd8d1744dab0d4c184dd1984d7953"
-          ],
-          "outputNormalizedHash": "087c83040b9516a7c01412349fbeb3917df47b8a18b52905ea1356e94d9d155a",
           "operations": [
             {
               "kind": "remove_unused_struct",
@@ -594,10 +445,6 @@
         },
         {
           "path": "package.json",
-          "inputNormalizedHashes": [
-            "8c055b04c04e7dd29ddb791618eb1405e6c26bee0bd7d0af7b153bd69c2eeff5"
-          ],
-          "outputNormalizedHash": "bf486471fd4a58c09c828f2a3386bb3c2dcf239ef32d3e6c7d98e6d0b3f72b04",
           "operations": [
             {
               "kind": "replace",
@@ -605,9 +452,6 @@
               "after": "\"version\": \"1.8.1-geurts.1\"",
               "expectedMatches": 1
             }
-          ],
-          "preparedManifestCanonicalHashes": [
-            "4f6855156054584a29ddabf249ee2c64e8426402787d71c1ab80d543d1190d9b"
           ]
         }
       ]
@@ -624,10 +468,6 @@
       "files": [
         {
           "path": "Editor/AsepriteImporter.cs",
-          "inputNormalizedHashes": [
-            "cf417d47124d087c24468c7bd2407ee1191ffd254df2d646e862fcb7994a73e4"
-          ],
-          "outputNormalizedHash": "6cf5b9bc7d158bf02f51e7d7043c2ab0382b75b91ca5f0286f958dbdadd194a8",
           "operations": [
             {
               "kind": "replace",
@@ -639,10 +479,6 @@
         },
         {
           "path": "package.json",
-          "inputNormalizedHashes": [
-            "3bf96245bbd1a7f6a864483f5aa77373d6603ebccb8cf3e377cc48f49249359d"
-          ],
-          "outputNormalizedHash": "8f71597b4b392bfdfdab9e008b40d9b6b1605058b04c822912755022e9e078d6",
           "operations": [
             {
               "kind": "replace",
@@ -650,9 +486,6 @@
               "after": "{\"name\":\"com.unity.2d.aseprite\",\"version\":\"6.0.1-geurts.1\",\"unity\":\"6000.6\",\"unityRelease\":\"3f1\",\"displayName\":\"2D Aseprite Importer\",\"description\":\"2D Aseprite Importer is a package which enables the import of .aseprite files from the Pixel Art tool Aseprite.\",\"keywords\":[\"2d\",\"Aseprite\",\"Pixel\",\"Art\",\"assetimporter\"],\"category\":\"2D\",\"dependencies\":{\"com.unity.2d.sprite\":\"1.0.0\",\"com.unity.2d.tilemap\":\"1.0.0\",\"com.unity.2d.common\":\"15.0.0\",\"com.unity.mathematics\":\"1.2.6\",\"com.unity.modules.animation\":\"1.0.0\"},\"relatedPackages\":{\"com.unity.2d.aseprite.tests\":\"6.0.0\"},\"repository\":{\"revision\":\"95ca1e06e087c19485fddeea307c483cc0e137da\",\"type\":\"git\",\"url\":\"https://github.cds.internal.unity3d.com/unity/2d.git\"},\"documentationUrl\":\"https://docs.unity3d.com/Packages/com.unity.2d.aseprite@6.0/manual/index.html\",\"_upm\":{\"changelog\":\"### Fixed\\n- Fixed an issue where you could not change an Aseprite file containing tile data to AnimatedSprite import mode. (UUM-135150)\"}}",
               "expectedMatches": 1
             }
-          ],
-          "preparedManifestCanonicalHashes": [
-            "8f71597b4b392bfdfdab9e008b40d9b6b1605058b04c822912755022e9e078d6"
           ]
         }
       ],
@@ -671,10 +504,6 @@
       "files": [
         {
           "path": "Path/Editor/EditablePath/MultipleEditablePathController.cs",
-          "inputNormalizedHashes": [
-            "be532c3db08d278a1ba9ac83cd228b7394413a43b0744085829984172fd0b9c9"
-          ],
-          "outputNormalizedHash": "b68008aee9e82f536729dddbf837de1532a761e9ee8c57cc092870f6a84b73ce",
           "operations": [
             {
               "kind": "replace",
@@ -686,10 +515,6 @@
         },
         {
           "path": "Path/Editor/IMGUI/PathEditor.cs",
-          "inputNormalizedHashes": [
-            "44cc249fe6b011aebb6c61fca91c71511217ef8380f46607652c2578fd95b190"
-          ],
-          "outputNormalizedHash": "1ab4d1b91b15c485af303ac20586569d2208c2d7030ee7ff4996a5babc53afea",
           "operations": [
             {
               "kind": "replace",
@@ -701,10 +526,6 @@
         },
         {
           "path": "package.json",
-          "inputNormalizedHashes": [
-            "3f38f66266a77e3b6a44c382668d8ab40577406db8766408f2e6e01695b0d3b0"
-          ],
-          "outputNormalizedHash": "7e21f47074879185517fb488bd380d657f2ebc93f1629d74cae7bae9af45098b",
           "operations": [
             {
               "kind": "replace",
@@ -712,9 +533,6 @@
               "after": "{\"name\":\"com.unity.2d.common\",\"displayName\":\"2D Common\",\"version\":\"15.0.1-geurts.1\",\"unity\":\"6000.6\",\"description\":\"2D Common is a package that contains shared functionalities that are used by most of the other 2D packages.\",\"keywords\":[\"2d\"],\"category\":\"2D\",\"dependencies\":{\"com.unity.collections\":\"2.4.3\",\"com.unity.2d.sprite\":\"1.0.0\",\"com.unity.mathematics\":\"1.1.0\",\"com.unity.modules.imageconversion\":\"1.0.0\",\"com.unity.modules.animation\":\"1.0.0\",\"com.unity.burst\":\"1.8.4\"},\"samples\":[{\"displayName\":\"Sprite Atlas Samples\",\"description\":\"Samples to get started with SpriteAtlas\",\"path\":\"Samples~/SpriteAtlas\"}],\"relatedPackages\":{\"com.unity.2d.common.tests\":\"15.0.0\"},\"unityRelease\":\"3f1\",\"repository\":{\"revision\":\"95ca1e06e087c19485fddeea307c483cc0e137da\",\"type\":\"git\",\"url\":\"https://github.cds.internal.unity3d.com/unity/2d.git\"},\"documentationUrl\":\"https://docs.unity3d.com/Packages/com.unity.2d.common@15.0/manual/index.html\",\"_upm\":{\"changelog\":\"### Fixed\\n- Fix the issue where the Scene and Sprite Editor views fail to update correctly when an edge is deleted to split geometry. (UUM-134656)\"}}",
               "expectedMatches": 1
             }
-          ],
-          "preparedManifestCanonicalHashes": [
-            "7e21f47074879185517fb488bd380d657f2ebc93f1629d74cae7bae9af45098b"
           ]
         }
       ],
@@ -733,10 +551,6 @@
       "files": [
         {
           "path": "Editor/PSDGameObjectPreviewData.cs",
-          "inputNormalizedHashes": [
-            "183d055cb3f493f8e1790bb01ae218adbc903b5405e65a0c9b11aaf1ac07124b"
-          ],
-          "outputNormalizedHash": "c58013378d613ab5715d82471c53e57d9e21e15b1496c7887ed7f8597196a88d",
           "operations": [
             {
               "kind": "replace",
@@ -748,10 +562,6 @@
         },
         {
           "path": "Editor/PSDImporter.cs",
-          "inputNormalizedHashes": [
-            "534a95944ed68269e6af1b5730f863075c39e4bc392364456e40c87e4ee3e25d"
-          ],
-          "outputNormalizedHash": "16588e744f3b4aa276a9a179e1d4676c79d2edaf6a5e960d90958423d9a9b76b",
           "operations": [
             {
               "kind": "replace",
@@ -769,10 +579,6 @@
         },
         {
           "path": "Editor/PSDImporterEditor.cs",
-          "inputNormalizedHashes": [
-            "b10163af6763e386103ed3c1df8ce8aca4c960f7bbfd20371bc8c412532abd32"
-          ],
-          "outputNormalizedHash": "5a9cbd529ca2c8d00d6e2040de151c3387f838b1f5c38b747909549c7f20f4fa",
           "operations": [
             {
               "kind": "replace",
@@ -784,10 +590,6 @@
         },
         {
           "path": "Editor/PSDPlugin/PsdFile/PsdFile.cs",
-          "inputNormalizedHashes": [
-            "f2df8ffb1c4f94363ec9544f6af25629ddea1da5d614ba274d6149f529f6678d"
-          ],
-          "outputNormalizedHash": "fef32b4761fab1fd2082c4c974c0b075a6279ec8f17fb04028e89cd321f24534",
           "operations": [
             {
               "kind": "replace",
@@ -799,10 +601,6 @@
         },
         {
           "path": "Editor/UTK/ImportColumn.cs",
-          "inputNormalizedHashes": [
-            "2a06ff913f0087c5c98ea3e43f394e55a9fc61aca085f5b95fc066e3dfb777be"
-          ],
-          "outputNormalizedHash": "3804a1124666b9ea79d8e7bee0c8b6c0f48f4639787d7199d68207d61628f70e",
           "operations": [
             {
               "kind": "replace",
@@ -814,10 +612,6 @@
         },
         {
           "path": "Editor/UTK/LayerNameColumn.cs",
-          "inputNormalizedHashes": [
-            "ac9cae9b9e82cd02c8cdbdfd2075cccedeb2d34904cd975df062b607a14eeda4"
-          ],
-          "outputNormalizedHash": "dc1b787e8c3185e487e2c84933d6c5537619a6205ad241dea6b94aea2aeaba75",
           "operations": [
             {
               "kind": "replace",
@@ -829,10 +623,6 @@
         },
         {
           "path": "package.json",
-          "inputNormalizedHashes": [
-            "675d463e6239a9a750afdcc4b178a1450d99aaccf873ea689730ccea64b841fc"
-          ],
-          "outputNormalizedHash": "f9e357b0373b4ea6b1302ca699b2f8ff92f9d5993ac330271df4f8b3e55bac9c",
           "operations": [
             {
               "kind": "replace",
@@ -840,9 +630,6 @@
               "after": "{\"name\":\"com.unity.2d.psdimporter\",\"version\":\"15.0.2-geurts.1\",\"unity\":\"6000.6\",\"unityRelease\":\"3f1\",\"displayName\":\"2D PSD Importer\",\"description\":\"A ScriptedImporter for importing Adobe Photoshop PSB (Photoshop Big) file format. The ScriptedImporter is currently targeted for users who wants to create multi Sprite character animation using Unity 2D Animation Package.\",\"keywords\":[\"2d\",\"psdimporter\",\"assetimporter\"],\"category\":\"2D\",\"dependencies\":{\"com.unity.2d.common\":\"15.0.0\",\"com.unity.2d.sprite\":\"1.0.0\",\"com.unity.2d.tilemap\":\"1.0.0\"},\"relatedPackages\":{\"com.unity.2d.psdimporter.tests\":\"15.0.1\"},\"samples\":[{\"displayName\":\"PSD Importer\",\"description\":\"Samples for using PSD Importer.\",\"path\":\"Samples~/PSDImporterSamples\"}],\"repository\":{\"revision\":\"72c620dc8c96ad4620a18b1795884f670b7f5794\",\"type\":\"git\",\"url\":\"https://github.cds.internal.unity3d.com/unity/2d.git\"},\"documentationUrl\":\"https://docs.unity3d.com/Packages/com.unity.2d.psdimporter@15.0/manual/index.html\",\"_upm\":{\"changelog\":\"### Fixed\\n- Fix Custom Outline and Custom Physics Outline not being saved when Sprite Mode is set to Single or Polygon. (UUM-150014)\"}}",
               "expectedMatches": 1
             }
-          ],
-          "preparedManifestCanonicalHashes": [
-            "f9e357b0373b4ea6b1302ca699b2f8ff92f9d5993ac330271df4f8b3e55bac9c"
           ]
         }
       ],
@@ -861,10 +648,6 @@
       "files": [
         {
           "path": "Editor/SpriteEditorModule/SpriteFrameModule/SpriteFrameCapabilityWindow.cs",
-          "inputNormalizedHashes": [
-            "3557793d853a632a7b6a8c4ac4544daa110385d7772fdcb105d236fc0f28ccd0"
-          ],
-          "outputNormalizedHash": "6f6c60b0e30e60efab0c874fe5aff0c6f2ca28bbc2f07ecea481e49c739f50bd",
           "operations": [
             {
               "kind": "replace",
@@ -876,10 +659,6 @@
         },
         {
           "path": "Editor/SpriteEditorModule/SpriteFrameModule/SpriteFrameEditor/SpriteFrameEditorMode.cs",
-          "inputNormalizedHashes": [
-            "b603242119baf8e460d02df9c5b54e775e9caf9b8c1deacbe1eda7758d457a41"
-          ],
-          "outputNormalizedHash": "617b2d7d819468375396f21f81b7bb06d526e7467656052d2cd9c733377aa845",
           "operations": [
             {
               "kind": "replace",
@@ -891,10 +670,6 @@
         },
         {
           "path": "package.json",
-          "inputNormalizedHashes": [
-            "4ed112913e1f8e68ab3544ab3e799b52781b2b7b7be8e0e87b6f9c1921e3da30"
-          ],
-          "outputNormalizedHash": "52fc6dec23560fbdddb72eb7c2c94b6feb8f87effbe7d942a2bb187a98aae6f4",
           "operations": [
             {
               "kind": "replace",
@@ -908,17 +683,10 @@
               "after": "    \"dependencies\": {\n    },\n  \"unity\": \"6000.6\",\n  \"unityRelease\": \"3f1\"\n}\n",
               "expectedMatches": 1
             }
-          ],
-          "preparedManifestCanonicalHashes": [
-            "031e5a227694aac6aa3f5c3b0b3e56c0b3a40533181514dde49b1e1ebfa4ad2b"
           ]
         },
         {
           "path": "Editor/ObjectMenuCreation/DefaultAssets/Textures/CircleMask.png.meta",
-          "inputNormalizedHashes": [
-            "b3c00e381395749d296f7090aab4941f31f5338ca31fff66bb213b67d7719935"
-          ],
-          "outputNormalizedHash": "9dd95a886dbdaf6b4fe2f2453480a410c6f5d3fc6996c8c0d3e6de04f650fdd6",
           "operations": [
             {
               "kind": "replace",
@@ -930,10 +698,6 @@
         },
         {
           "path": "Editor/ObjectMenuCreation/DefaultAssets/Textures/v2/9Sliced.png.meta",
-          "inputNormalizedHashes": [
-            "ec2d337b03032ba1e7211427575b9419687ff72a9375046e9af7b5a2d75802e7"
-          ],
-          "outputNormalizedHash": "d61d04f43b981960b5121e7693cd2e9963170621f92bf79ade800771da6c3956",
           "operations": [
             {
               "kind": "replace",
@@ -945,10 +709,6 @@
         },
         {
           "path": "Editor/ObjectMenuCreation/DefaultAssets/Textures/v2/Capsule.png.meta",
-          "inputNormalizedHashes": [
-            "518ede69bae38a1cb691ba1b9f840e89288c0cc2ca93b63b23f5b051d20a91fa"
-          ],
-          "outputNormalizedHash": "2fefc20f832f5ba0515435d8a1f7a648fbf9f644ed4ada6c1e9e5c92f2c3c9c2",
           "operations": [
             {
               "kind": "replace",
@@ -960,10 +720,6 @@
         },
         {
           "path": "Editor/ObjectMenuCreation/DefaultAssets/Textures/v2/Circle.png.meta",
-          "inputNormalizedHashes": [
-            "56b54ba0da22ea3732175d774df101ee7dfef631d788ac1d3e52e2989647a5ad"
-          ],
-          "outputNormalizedHash": "23b490966b943a0adb583bdcd7cee31b010622c7b4eefe3887e68d58c65df73d",
           "operations": [
             {
               "kind": "replace",
@@ -975,10 +731,6 @@
         },
         {
           "path": "Editor/ObjectMenuCreation/DefaultAssets/Textures/v2/IsometricDiamond.png.meta",
-          "inputNormalizedHashes": [
-            "afa2d5af752363927093a5987ffda7badcbeb547c3917661a9a7df0086d01ae8"
-          ],
-          "outputNormalizedHash": "6e9cfe6be3805aafca0cc94514f43732882729b6cc0f2126552d60684cd73147",
           "operations": [
             {
               "kind": "replace",
@@ -990,10 +742,6 @@
         },
         {
           "path": "Editor/ObjectMenuCreation/DefaultAssets/Textures/v2/Square.png.meta",
-          "inputNormalizedHashes": [
-            "a2270ced8eb84302590b3cfc703645897f5ca99b182bc8f44f3e4e365319c19a"
-          ],
-          "outputNormalizedHash": "312ac1e12a15e102e99639b9ea5e8493b3fb2832a36c1f08564b4014a041f4ca",
           "operations": [
             {
               "kind": "replace",
@@ -1019,10 +767,6 @@
       "files": [
         {
           "path": "Editor/GridEditorUtility.cs",
-          "inputNormalizedHashes": [
-            "38ff183de0b0aa4a63ee1cc85132f7feee3736091e662ab9acfdfa3ed2c9fe50"
-          ],
-          "outputNormalizedHash": "298f60ed918ae4e5e0d5058b423fb5e8b1c95dc5ad8d5ce64e0d4a7063038774",
           "operations": [
             {
               "kind": "replace",
@@ -1034,10 +778,6 @@
         },
         {
           "path": "Editor/GridPaintPaletteClipboard.cs",
-          "inputNormalizedHashes": [
-            "83c728caa00e4957f791d76c2bcbac8fe8d3cf72b36574787390fe3bf8f05cf5"
-          ],
-          "outputNormalizedHash": "a5a4835e94bcba89b23f12ad48ffa07cc73e7a0c59de4321d0a68fffa489781c",
           "operations": [
             {
               "kind": "replace",
@@ -1049,10 +789,6 @@
         },
         {
           "path": "Editor/GridPaintPaletteWindow.cs",
-          "inputNormalizedHashes": [
-            "8619f4b9c3ad49986402b5692f01925d2ec9419b9f180773e590572a89bc8812"
-          ],
-          "outputNormalizedHash": "291f8f4b51062b6967a30eb9b8a4683b400bba56b4d1afa88c03f2f78dab2293",
           "operations": [
             {
               "kind": "replace",
@@ -1064,10 +800,6 @@
         },
         {
           "path": "Editor/GridPaletteAddWhiteboxPopup.cs",
-          "inputNormalizedHashes": [
-            "157d6fc85d02019358f55c2fcb26ba949dd779cb371ff214bc32bb4b97974304"
-          ],
-          "outputNormalizedHash": "76e36e424e8877f108be614085b0f5194ac795dd8ec4d133ec8a151f44d05524",
           "operations": [
             {
               "kind": "replace",
@@ -1079,10 +811,6 @@
         },
         {
           "path": "Editor/GridTargetBrushSync.cs",
-          "inputNormalizedHashes": [
-            "dc59421f2919a2a6be38bde7057bb9113c4dced1a2ac8d870355dc3cd4c99032"
-          ],
-          "outputNormalizedHash": "a5dc162a691e309c09619487769d0401434db10d21b78ab6eb4fe41175be74f7",
           "operations": [
             {
               "kind": "replace",
@@ -1094,10 +822,6 @@
         },
         {
           "path": "Editor/TilePaletteWhiteboxSamplesUtility.cs",
-          "inputNormalizedHashes": [
-            "a9ee322fcf3007a39d48a22b5a79a03ab031d743c47f5f55e513700354429466"
-          ],
-          "outputNormalizedHash": "88cf5f8742611c71d5b7bd9ce2e3ef1c980a0cc070ec4b0b46020312c61fc5b9",
           "operations": [
             {
               "kind": "replace",
@@ -1109,10 +833,6 @@
         },
         {
           "path": "Editor/TileSet/TileSet.cs",
-          "inputNormalizedHashes": [
-            "7f1beb076b2ef22523be2f20b084d4fb409259f0c49db351fa89acf07b410e1a"
-          ],
-          "outputNormalizedHash": "b5950636839bacaa27565dfadd2e1e8f1cf4c474ffd3ba21a0917aa321c4cc63",
           "operations": [
             {
               "kind": "replace",
@@ -1124,10 +844,6 @@
         },
         {
           "path": "Editor/TileSet/TileSetImporterEditor.cs",
-          "inputNormalizedHashes": [
-            "db14a4de0da4ddeb53a2204fff0623c2949553d8a8fda6ec61465d5ae216c362"
-          ],
-          "outputNormalizedHash": "2027f6865eeb3c850ffd1c4f9fb275598e3c70e4ec0fcad05a684157b73606ca",
           "operations": [
             {
               "kind": "replace",
@@ -1139,10 +855,6 @@
         },
         {
           "path": "Editor/UI/SceneViewTilemapFocusOverlay.cs",
-          "inputNormalizedHashes": [
-            "ddd4360b8e85418bbc95cb5979a909edd8eb1ea85583869f97dd321048d6f9b3"
-          ],
-          "outputNormalizedHash": "17e5810a0d95a3e73c7fcb0c9d66ab7de95c0931ffa4b6d7a7d4b0a5c643fc4f",
           "operations": [
             {
               "kind": "replace",
@@ -1154,10 +866,6 @@
         },
         {
           "path": "Editor/UI/TilePaletteBrushInspectorPopup.cs",
-          "inputNormalizedHashes": [
-            "9781a2902d5027bc21cb09c8b2dd1a732dbe0039788d075ec6b086453687ef8c"
-          ],
-          "outputNormalizedHash": "3f529cb9dea9949e2cf2361fde94d99f825ea0a995992e1f4b88bd40c2e34b42",
           "operations": [
             {
               "kind": "replace",
@@ -1169,10 +877,6 @@
         },
         {
           "path": "Editor/UI/TilePaletteBrushModalElement.cs",
-          "inputNormalizedHashes": [
-            "cc8d74e718f75f2613f7b4eb0ed717532c1d74092f01cd8c7ee55d08702f8e6d"
-          ],
-          "outputNormalizedHash": "4b07da3cbd9511ae21be9dc0eea71d59acc08fdea3c4816d77798ec1aaba11b3",
           "operations": [
             {
               "kind": "replace",
@@ -1184,10 +888,6 @@
         },
         {
           "path": "Editor/UI/TilePaletteBrushPickPanelPopup.cs",
-          "inputNormalizedHashes": [
-            "d52ba2e4f25628bf28b7c628dd49138fbe68f60b86605acbf01d7d516d198356"
-          ],
-          "outputNormalizedHash": "42fc241942242920601a5f558b30060804460dd56589c643611ea85ea76eecbe",
           "operations": [
             {
               "kind": "replace",
@@ -1199,10 +899,6 @@
         },
         {
           "path": "Editor/UI/TilePaletteClipboardElement.cs",
-          "inputNormalizedHashes": [
-            "723d5ba010e74a85669b1f4dbe5a70309565942f919e51de960f746908b729c9"
-          ],
-          "outputNormalizedHash": "9f24f035bae007ed8cda12c74a5f0a711c5c8caa1c3e7fd192792234b16ecbf1",
           "operations": [
             {
               "kind": "replace",
@@ -1214,10 +910,6 @@
         },
         {
           "path": "Editor/UI/TilePaletteClipboardPanelPopup.cs",
-          "inputNormalizedHashes": [
-            "56c0534c20d9a037cbfe2043131845fdcf3e3f3b1a2965270836a8e8362a5551"
-          ],
-          "outputNormalizedHash": "05e57a5fbf70c347fec56fcb83df2918c12076eeeeba9275588232f0eae318dc",
           "operations": [
             {
               "kind": "replace",
@@ -1229,10 +921,6 @@
         },
         {
           "path": "package.json",
-          "inputNormalizedHashes": [
-            "2393a6d0f826ace1bd33a32c6b641bc2a0a8425c72264f5a5f9c544d1ab435df"
-          ],
-          "outputNormalizedHash": "b9f73cc103f4844b7f92351362dc6d6ae6f722ce2fb124ebe311f62c5d1f738a",
           "operations": [
             {
               "kind": "replace",
@@ -1246,9 +934,6 @@
               "after": "\t\t\"com.unity.modules.uielements\": \"1.0.0\"\n    },\n  \"unity\": \"6000.6\",\n  \"unityRelease\": \"3f1\"\n}\n",
               "expectedMatches": 1
             }
-          ],
-          "preparedManifestCanonicalHashes": [
-            "3e48b95b8b620a6ce2c5f85591153f40f95b5bbd11506a5f213c0e57cf25b546"
           ]
         }
       ],
@@ -1267,10 +952,6 @@
       "files": [
         {
           "path": "Editor/Insider/SpriteAtlas/SpriteAtlasIssueReport/UIElement/SpriteAtlasReportTable/SpriteAtlasReportTable.cs",
-          "inputNormalizedHashes": [
-            "345f399debaeab84b8a26a7e99c5e9bba312558172633e3aeb7314e1aec246b9"
-          ],
-          "outputNormalizedHash": "951a53c339b80a50ba63c2fdbe958898774bcf4969b47ad4f930915e93a4a24e",
           "operations": [
             {
               "kind": "replace",
@@ -1282,10 +963,6 @@
         },
         {
           "path": "package.json",
-          "inputNormalizedHashes": [
-            "c9c48bbc51cbaaa733e1322e6d9101805b19ed347de8e922cd168519d899cf10"
-          ],
-          "outputNormalizedHash": "a1dbd2c7b94dcfa02197f5b629abee8c0c339fa9bd50626339ae1ecb2e73b975",
           "operations": [
             {
               "kind": "replace",
@@ -1293,9 +970,6 @@
               "after": "{\"name\":\"com.unity.2d.tooling\",\"displayName\":\"2D Tooling\",\"version\":\"4.0.2-geurts.1\",\"unity\":\"6000.6\",\"unityRelease\":\"3f1\",\"description\":\"A Unity Editor tool to analyze Sprite Atlases usage.\",\"dependencies\":{\"com.unity.2d.common\":\"15.0.0\"},\"relatedPackages\":{\"com.unity.2d.common.tests\":\"15.0.0\",\"com.unity.2d.tooling.tests\":\"4.0.1\"},\"samples\":[{\"displayName\":\"Sample Sprite Atlas Report\",\"description\":\"Sample Sprite Atlas report that shows how to use the Sprite Atlas data source to create a report. Note that this sample uses the internal APIs from the package which are subject to change.\",\"path\":\"Samples~/Sample Sprite Atlas Report\"},{\"displayName\":\"Sample Sprite Data source And Report\",\"description\":\"Sample custom data source and report implementation.\",\"path\":\"Samples~/Sample Sprite Data source And Report\"}],\"repository\":{\"revision\":\"72c620dc8c96ad4620a18b1795884f670b7f5794\",\"type\":\"git\",\"url\":\"https://github.cds.internal.unity3d.com/unity/2d.git\"},\"documentationUrl\":\"https://docs.unity3d.com/Packages/com.unity.2d.tooling@4.0/manual/index.html\",\"_upm\":{\"changelog\":\"### Fixed\\n- Improved report generation speed.\\n- Inform user if there are reports that are still generating when 'Analyze' button is clicked.\\n- Fixed warning when analyzing during play mode. (UUM-141203)\"}}",
               "expectedMatches": 1
             }
-          ],
-          "preparedManifestCanonicalHashes": [
-            "a1dbd2c7b94dcfa02197f5b629abee8c0c339fa9bd50626339ae1ecb2e73b975"
           ]
         }
       ],
@@ -1314,10 +988,6 @@
       "files": [
         {
           "path": "Editor/Menus/CinemachineMenu.cs",
-          "inputNormalizedHashes": [
-            "569f94ae83892f54f85120aae9690528af59b8f2a0fd7bad6a7f86e37e70613e"
-          ],
-          "outputNormalizedHash": "acb1b02bd010aab3642c1bf1ef6774dc110380dde644bd2ec02a88d3eda77e47",
           "operations": [
             {
               "kind": "replace",
@@ -1329,10 +999,6 @@
         },
         {
           "path": "Editor/Samples/SampleDependencyImporter.cs",
-          "inputNormalizedHashes": [
-            "43be14e6b1a73c7f2661975e83b85d0be2ecf7519f69d501cdd88c0f10ddf66f"
-          ],
-          "outputNormalizedHash": "c4aee39b3ab07034ee02c73e7910ce077db46a45d017f200a5818f9b323ef79a",
           "operations": [
             {
               "kind": "replace",
@@ -1344,10 +1010,6 @@
         },
         {
           "path": "Runtime/Core/CinemachineVirtualCameraBase.cs",
-          "inputNormalizedHashes": [
-            "e95169284005780b2461076b6d1436c48d11be118f564a0aff58faeb63f94223"
-          ],
-          "outputNormalizedHash": "61bf10bcbd1f38606e3838efecbf528818f46cb18414a51b04fdc4968f893e42",
           "operations": [
             {
               "kind": "replace",
@@ -1359,10 +1021,6 @@
         },
         {
           "path": "package.json",
-          "inputNormalizedHashes": [
-            "0b731b77b0debd0ba10ea8dd050a4ab8d43238dd950a074c53c149b876f45f6d"
-          ],
-          "outputNormalizedHash": "76a40cbbcdaa530c6fa99cc22863a10b642dd954887822e01e8d9f27eaff970a",
           "operations": [
             {
               "kind": "replace",
@@ -1376,9 +1034,6 @@
               "after": "    }\n  ],\n  \"unity\": \"6000.6\",\n  \"unityRelease\": \"3f1\"\n}\n",
               "expectedMatches": 1
             }
-          ],
-          "preparedManifestCanonicalHashes": [
-            "66e476c5b616d7ddf201e68b2123bb8394c50cac4e1a9b70414dd7b44b5b0fd5"
           ]
         }
       ],
@@ -1399,10 +1054,6 @@
       "files": [
         {
           "path": "Runtime/ISteamMatchmakingResponses.cs",
-          "inputNormalizedHashes": [
-            "e15d5e01ba1461c39a6b2180cceb6a038baeb9dd1738de270a2eb507c447769a"
-          ],
-          "outputNormalizedHash": "660e7d26e5bba7b6ef480d5149560ccc6abb939280c542c6c143bcb3639a7c62",
           "operations": [
             {
               "kind": "steam_runtime_callbacks",
@@ -1414,10 +1065,6 @@
         },
         {
           "path": "Runtime/autogen/NativeMethods.cs",
-          "inputNormalizedHashes": [
-            "620ce5424b020c3efb55d78a525f5160a7b35b8a7493e4e06ee4deb0454eefc8"
-          ],
-          "outputNormalizedHash": "008225c9a370770b06012785d421400f610ce6dedda5044a96c47204cd589203",
           "operations": [
             {
               "kind": "steam_runtime_pinvoke",
@@ -1429,10 +1076,6 @@
         },
         {
           "path": "Runtime/types/SteamInput/SteamInputActionEvent_t.cs",
-          "inputNormalizedHashes": [
-            "fc8c3465abfb3538346a1773ae53b0c665fd4b112e79178f097dc780f8d681e6"
-          ],
-          "outputNormalizedHash": "70988ecc9016fe446f096a760971cc6db8b3697760cb8b6e6f18038c1580988b",
           "operations": [
             {
               "kind": "replace",
@@ -1450,10 +1093,6 @@
         },
         {
           "path": "Runtime/types/SteamNetworkingTypes/SteamNetworkingConfigValue_t.cs",
-          "inputNormalizedHashes": [
-            "a7fde0c1f58cfcddece48eb93763e0cb80df84651a7c187733f0a19b4964df23"
-          ],
-          "outputNormalizedHash": "de3844b81aa512050d135fed05b59eb6c7d6d0ecf38b995c6d398ad2c6162c34",
           "operations": [
             {
               "kind": "replace",
@@ -1465,10 +1104,6 @@
         },
         {
           "path": "Runtime/types/SteamRemotePlay/RemotePlayInput_t.cs",
-          "inputNormalizedHashes": [
-            "3576f16ca38bdbc910e33dfc969c0d327ef2a13f674785395f83963e7380926f"
-          ],
-          "outputNormalizedHash": "8619b34d94d14f2614bdd03478f920816a5908a311e58573eb1d36f62db48eed",
           "operations": [
             {
               "kind": "replace",
@@ -1480,10 +1115,6 @@
         },
         {
           "path": "package.json",
-          "inputNormalizedHashes": [
-            "c95171d7e89a805eea03eff6ec3ff9356156c6e862c1547f89fe550c6e1a503d"
-          ],
-          "outputNormalizedHash": "59156930d04e15f8ad22427f8fb673b70324afdc210e9cf4d0b7a8640b023f28",
           "operations": [
             {
               "kind": "replace",
@@ -1515,9 +1146,6 @@
               "after": "\"description\": \"Steamworks.NET is a C# Wrapper for Valve's Steamworks API. Maintained minimum Unity6.6 Windows x64 compiler repair on upstream2025.164.1, preserving its SDK and native libraries; not an upstream release.\",\n  \"unityRelease\": \"3f1\"\n}",
               "expectedMatches": 1
             }
-          ],
-          "preparedManifestCanonicalHashes": [
-            "aab06e82c496b2ca19481b638d125905421297d24a906778eb5f4636692979f8"
           ]
         }
       ]
@@ -1536,10 +1164,6 @@
       "files": [
         {
           "path": "Editor/CodeEditor/Editing/LineNumberMargin.cs",
-          "inputNormalizedHashes": [
-            "2be93b88f05375f4d0e84d55507ce60cb9450fed22a4356360ef0be50d608eab"
-          ],
-          "outputNormalizedHash": "44168b695cf0711cad0012eae67b88deadabbe18f26c17495af10379062525c9",
           "operations": [
             {
               "kind": "replace",
@@ -1551,10 +1175,6 @@
         },
         {
           "path": "Editor/CodeEditor/Platform/PathFigure.cs",
-          "inputNormalizedHashes": [
-            "720a4ac3826fa5d9741e48e68b17e1e377188dd92245bc2234f2323d32476fe2"
-          ],
-          "outputNormalizedHash": "6ac2f759e24d63c6bd176d1f38bece40df3843d7fbf4a28ea4fca8b93819c452",
           "operations": [
             {
               "kind": "replace",
@@ -1566,10 +1186,6 @@
         },
         {
           "path": "Editor/CodeEditor/Rendering/TextView.cs",
-          "inputNormalizedHashes": [
-            "254cfc8b2c3752309d08fe4359de644c707ad0ed206d42712fc1e69f45d4ab27"
-          ],
-          "outputNormalizedHash": "2a92284ed25dcef17b6aab5d86537bffb16134d0b5bc5b43dc49162788569015",
           "operations": [
             {
               "kind": "replace",
@@ -1593,10 +1209,6 @@
         },
         {
           "path": "Editor/Diff/Image/Views/ImageViewer/ImageView.cs",
-          "inputNormalizedHashes": [
-            "d913410e8939ee1d14c093fe0d1821def8a97e05f44b09d3386cd4484a260fab"
-          ],
-          "outputNormalizedHash": "2a3b3ede96dcb3bd7664ebcca16e71985f4f2b68e111873cfdb9a1312bb2461a",
           "operations": [
             {
               "kind": "replace",
@@ -1608,10 +1220,6 @@
         },
         {
           "path": "Editor/Diff/Image/Views/Swipe/SwipeImageView.cs",
-          "inputNormalizedHashes": [
-            "87fc016699623fcd437b7ac86f2ca5ad1af03d7564f642fa8ee86a6dd3ba3fca"
-          ],
-          "outputNormalizedHash": "ed6b3135d37c13bbcbac1fafe461f50ae31de651fda23622e7651ba3787c440c",
           "operations": [
             {
               "kind": "replace",
@@ -1623,10 +1231,6 @@
         },
         {
           "path": "Editor/Views/BranchExplorer/BranchExplorerViewer.cs",
-          "inputNormalizedHashes": [
-            "d9189259c25fe8f57e03e4834b02b1cea53e96b7da182b04ef4d3026f9717fa9"
-          ],
-          "outputNormalizedHash": "3b662659f56786ee8dd2c89bcba4cbfc4948d539ebacd3287844c7f486dfd898",
           "operations": [
             {
               "kind": "replace",
@@ -1638,10 +1242,6 @@
         },
         {
           "path": "package.json",
-          "inputNormalizedHashes": [
-            "e1042d1e8ea25458f1397ef8120f934d78c51825c887f88acfbef5038c782bd8"
-          ],
-          "outputNormalizedHash": "614610c89a3421bf2fda8aa384b43115a743c1e90890cc8d46297ad31a487b83",
           "operations": [
             {
               "kind": "replace",
@@ -1649,9 +1249,6 @@
               "after": "  \"name\": \"com.unity.collab-proxy\",\n  \"displayName\": \"Unity Version Control\",\n  \"version\": \"2.13.7-geurts.1\",\n  \"unity\": \"6000.0\",\n  \"description\": \"The package gives you the ability to use Unity Version Control in the Unity editor. To use Unity Version Control, a subscription is required. Learn more about how you can get started for free by visiting https://unity.com/solutions/version-control\",\n",
               "expectedMatches": 1
             }
-          ],
-          "preparedManifestCanonicalHashes": [
-            "5ef0f69b744b576097935bca0ae16051346c3e5d5d1fcc6e4ed3e57cff2100d4"
           ]
         }
       ]
@@ -1670,10 +1267,6 @@
       "files": [
         {
           "path": "Editor/Controllers/TutorialController.cs",
-          "inputNormalizedHashes": [
-            "f7438622e910a4648caf1df4f794023153968616bf620dbdae419941061c24c2"
-          ],
-          "outputNormalizedHash": "e25c6f33d32dcf2ebaa7e8375e84d81a35e8fddbd162b8988ea2cf16deed9956",
           "operations": [
             {
               "kind": "replace",
@@ -1685,10 +1278,6 @@
         },
         {
           "path": "Editor/Core/Data/TutorialPage.cs",
-          "inputNormalizedHashes": [
-            "4cb83981a038a404e8954011144f903f69614af508bf95a485f722feb578e266"
-          ],
-          "outputNormalizedHash": "bef70e88d09f42d2ff72e0d796e2f1e503bdc20215051afa4b98a80878169210",
           "operations": [
             {
               "kind": "replace",
@@ -1700,10 +1289,6 @@
         },
         {
           "path": "Editor/Core/HelpPanelHandler.cs",
-          "inputNormalizedHashes": [
-            "e79d28d910a366f41db44f63dca72b246fec18c0f18af1e04e6065dbec0649d9"
-          ],
-          "outputNormalizedHash": "791ffbef948ab9452aa7e6b1d46abfc16048d9d0d3caab1510a30b2da403cb4f",
           "operations": [
             {
               "kind": "replace",
@@ -1715,10 +1300,6 @@
         },
         {
           "path": "Editor/Core/ObjectReference.cs",
-          "inputNormalizedHashes": [
-            "9b5e49793485aa4ec5859a7bece95f4cab4f39e57fcfef0ef3fda5c9a10baf44"
-          ],
-          "outputNormalizedHash": "1924baeae8a3d87540916e3d398c6ab905a85d6ef1419039f125498c000767cd",
           "operations": [
             {
               "kind": "replace",
@@ -1730,10 +1311,6 @@
         },
         {
           "path": "Editor/Core/Paragraphs/InstructionsParagraph.cs",
-          "inputNormalizedHashes": [
-            "dfcaae73d79d570031fa0f01806537a7ef1006e4e2bee6aebd77c1de94dad1ec"
-          ],
-          "outputNormalizedHash": "d391247d4143b615376e16efa6ebe455c2f922a31709ae19ed868a3f6bf024b5",
           "operations": [
             {
               "kind": "replace",
@@ -1745,10 +1322,6 @@
         },
         {
           "path": "Editor/Core/SceneViewCameraSettings.cs",
-          "inputNormalizedHashes": [
-            "3ceda7959f4bdca99ac33fcf3e1f9e097730a6ef55226dfeb7532f7023fb422f"
-          ],
-          "outputNormalizedHash": "f4dc1ffaad4ce5263a6d20abef25997d95aa929569e79db23dbb8f2cd34daee8",
           "operations": [
             {
               "kind": "replace",
@@ -1790,10 +1363,6 @@
         },
         {
           "path": "Editor/Core/TutorialStyles.cs",
-          "inputNormalizedHashes": [
-            "00bf2429466893d1c8a73e1e15784c36c263c89cbb9a547bc71a1c0c831d4ffb"
-          ],
-          "outputNormalizedHash": "311efc2a3adce1a5a9742ea58b033c65f1fb4b6adf9e6ae3aadc5a38e7ec2cfd",
           "operations": [
             {
               "kind": "replace",
@@ -1805,10 +1374,6 @@
         },
         {
           "path": "Editor/Criteria/EditorWindowCriterion.cs",
-          "inputNormalizedHashes": [
-            "51b408d9e3bab873a70e6ae9203238cac467879c3c3426691f6db7a2196ac92d"
-          ],
-          "outputNormalizedHash": "4e31b0ff35108c66360a07f58dea58f3ca41f2a5b54d98b66630a6c4e87ea657",
           "operations": [
             {
               "kind": "replace",
@@ -1820,10 +1385,6 @@
         },
         {
           "path": "Editor/Criteria/PackageInstalledCriterion.cs",
-          "inputNormalizedHashes": [
-            "8a81eca57ee4f686731623c834ef5260ef9a2cd71ea437cd58712f8a2afb2e5d"
-          ],
-          "outputNormalizedHash": "1f971e74687201286f259f8962fa184fb0c0787db43c771ad4716a44fe520b5b",
           "operations": [
             {
               "kind": "replace",
@@ -1835,10 +1396,6 @@
         },
         {
           "path": "Editor/Editors/MaskingPresetEditor.cs",
-          "inputNormalizedHashes": [
-            "5defe4546a316d6016623a5b61c31748d71eb77058746637d98473a11f3f2a04"
-          ],
-          "outputNormalizedHash": "c910005ace9a30fcb240e6da735f2afb10ae7fd338eccea6b82afccabf65212f",
           "operations": [
             {
               "kind": "replace",
@@ -1850,10 +1407,6 @@
         },
         {
           "path": "Editor/Editors/TutorialContainerEditor.cs",
-          "inputNormalizedHashes": [
-            "10c3345406f69f7f2f16c3dfa7794ff0e0f21a2c3cfc437c1e178dc17368dac2"
-          ],
-          "outputNormalizedHash": "b450484f407208d5e80129d843699a2823e5d6119477b73466a7abc1f7458795",
           "operations": [
             {
               "kind": "replace",
@@ -1865,10 +1418,6 @@
         },
         {
           "path": "Editor/Editors/TutorialEditor.cs",
-          "inputNormalizedHashes": [
-            "478e9566c6924ced924ba7bffb3a353228a48054e263caf8ea7633af1e07dd36"
-          ],
-          "outputNormalizedHash": "ffca486173b3ad0bf2d63652c94e361ea8db2615ab5f40bd51b7eeb8ce8d92a4",
           "operations": [
             {
               "kind": "replace",
@@ -1880,10 +1429,6 @@
         },
         {
           "path": "Editor/Editors/TutorialPageEditor.cs",
-          "inputNormalizedHashes": [
-            "73274ec0d221a4b9d6e5c31226ac88d201d06e4d9291c818ee9be871e4fcda5d"
-          ],
-          "outputNormalizedHash": "89bc640b6292f19fbf7bc21e6ff82716fb32688bc57da4e4dcf42d9825a9bf56",
           "operations": [
             {
               "kind": "replace",
@@ -1907,10 +1452,6 @@
         },
         {
           "path": "Editor/Editors/TutorialProjectSettingsEditor.cs",
-          "inputNormalizedHashes": [
-            "7c236fa45ca054973c2180f8d67803327ea575ee124aa43ce803c947e3bb4450"
-          ],
-          "outputNormalizedHash": "66540f3e6897487a5f3fe819c13b5093ba9316cb9690e2f4dddc92f350fd43ad",
           "operations": [
             {
               "kind": "replace",
@@ -1922,10 +1463,6 @@
         },
         {
           "path": "Editor/Editors/TutorialStylesEditor.cs",
-          "inputNormalizedHashes": [
-            "17407cc0baab0efa3843194766ca5505b0b15b2b47ad7bf559cba173f10308ad"
-          ],
-          "outputNormalizedHash": "03c578671333af8dbaae188aba10df69fbf9474f61a36477cca78683d18b3dde",
           "operations": [
             {
               "kind": "replace",
@@ -1937,10 +1474,6 @@
         },
         {
           "path": "Editor/Editors/TutorialWelcomePageEditor.cs",
-          "inputNormalizedHashes": [
-            "7f84d5931824c5876b4a0c5617b53a862fc6515438e3abe917f2506c30647a42"
-          ],
-          "outputNormalizedHash": "28a96f7a1d4a56d3cb48cb870a6286fdea7acfe0348fd8167ab830b8b01f2725",
           "operations": [
             {
               "kind": "replace",
@@ -1952,10 +1485,6 @@
         },
         {
           "path": "Editor/Utils/GenesisHelper.cs",
-          "inputNormalizedHashes": [
-            "79486b6f1bf8fc8265acedf164d28581f1f759265fe3824fa63155bbad4db31b"
-          ],
-          "outputNormalizedHash": "c0b4fe214305593ac6ba8266802cf13e02ec4d733a32459a892abc90dc60590b",
           "operations": [
             {
               "kind": "replace",
@@ -1967,10 +1496,6 @@
         },
         {
           "path": "package.json",
-          "inputNormalizedHashes": [
-            "cf07255c74a31ec067e11c4577947971e7ffe852fdee550d1fd9f0e8772c5d6a"
-          ],
-          "outputNormalizedHash": "bc86c9fd7aee75258c0253694a81f4f98edc1de972b04cd8ba4ec205a135425f",
           "operations": [
             {
               "kind": "replace",
@@ -1978,9 +1503,6 @@
               "after": "  \"name\": \"com.unity.learn.iet-framework\",\n  \"displayName\": \"Tutorial Framework\",\n  \"version\": \"6.0.8-geurts.1\",\n  \"unity\": \"6000.0\",\n  \"unityRelease\": \"0f1\",\n",
               "expectedMatches": 1
             }
-          ],
-          "preparedManifestCanonicalHashes": [
-            "9c7236b424a0fc45c1a6758f20ba84744e3a4ac013624de425aeb0eb1e838ceb"
           ]
         }
       ]
@@ -1999,10 +1521,6 @@
       "files": [
         {
           "path": "Editor/HiddenScriptEditor.cs",
-          "inputNormalizedHashes": [
-            "a32cbcf9c64ebfbd075bb7598ea9203f63a3c71a293a60c0508c0c5d338ec81d"
-          ],
-          "outputNormalizedHash": "715d0cd10083662d0ea73cd447053129008fbb07364699c7d459f0b1d9ac1633",
           "operations": [
             {
               "kind": "replace",
@@ -2014,10 +1532,6 @@
         },
         {
           "path": "Editor/NetcodeEditorBase.cs",
-          "inputNormalizedHashes": [
-            "75322cda9d27c584bd86a83d8951c956fd882433d4fd4563031c853df3f77900"
-          ],
-          "outputNormalizedHash": "13befd002e166859bf6d437573af5ca95b0dbf743b65611d8857c2fd2df41f69",
           "operations": [
             {
               "kind": "replace",
@@ -2029,10 +1543,6 @@
         },
         {
           "path": "Editor/NetworkManagerEditor.cs",
-          "inputNormalizedHashes": [
-            "23c53a098abb37920724657aeebf663a155e1f790049b3171f31a28f7da1029d"
-          ],
-          "outputNormalizedHash": "8c9b1d49d84ec764acf4e23596bd8eebbc75efceabc45119347cf692a5d4a5ad",
           "operations": [
             {
               "kind": "replace",
@@ -2044,10 +1554,6 @@
         },
         {
           "path": "Runtime/SceneManagement/SceneEventData.cs",
-          "inputNormalizedHashes": [
-            "40534f0bd1b647a0e1f4abfc9801b4c303e53f7f244be375f952a6e89a72e98e"
-          ],
-          "outputNormalizedHash": "c4c1efa493a16e4b378b36b05b9e78efed9caa6909e5f2959e71221234ccdeda",
           "operations": [
             {
               "kind": "replace",
@@ -2059,10 +1565,6 @@
         },
         {
           "path": "package.json",
-          "inputNormalizedHashes": [
-            "4c5fc12c31b9fd2529b4a4d489fe754ef0d07b42b5d5baa9e0251c7a6e066fa0"
-          ],
-          "outputNormalizedHash": "5201bf088805983180d526ce28482776f9881f8ee68f60b60f3732a0dd1b0fb5",
           "operations": [
             {
               "kind": "replace",
@@ -2070,9 +1572,6 @@
               "after": "  \"displayName\": \"Netcode for GameObjects\",\n  \"description\": \"Netcode for GameObjects is a high-level netcode SDK that provides networking capabilities to GameObject/MonoBehaviour workflows within Unity and sits on top of underlying transport layer.\",\n  \"version\": \"2.13.4-geurts.1\",\n  \"unity\": \"6000.0\",\n  \"dependencies\": {\n",
               "expectedMatches": 1
             }
-          ],
-          "preparedManifestCanonicalHashes": [
-            "e7724cff0e408083b4aff6d3822686b12577a2ff9d0cfb96c72b31d08e7b8a57"
           ]
         }
       ]
@@ -2091,10 +1590,6 @@
       "files": [
         {
           "path": "Editor/Core/UserRoleManagement/UserRoleRequest.cs",
-          "inputNormalizedHashes": [
-            "ec40b1a6500b4838166fc26f84b3ee457d0b3fa13c56037c726f78f2740ebf80"
-          ],
-          "outputNormalizedHash": "a5f0a6744e591d0e82ed411fb2d31de9b747c1df04284d86b55fe23563f500a3",
           "operations": [
             {
               "kind": "replace",
@@ -2106,10 +1601,6 @@
         },
         {
           "path": "package.json",
-          "inputNormalizedHashes": [
-            "a909582e92bd18e1e06c2543ba3ff9b67b013171af6cf1b89e56229c97d7efb2"
-          ],
-          "outputNormalizedHash": "b54ad8029caa1db44525baef89ca5052a2dd152fcbd77f1d3989cfa917f217c9",
           "operations": [
             {
               "kind": "replace",
@@ -2117,9 +1608,6 @@
               "after": "  \"name\": \"com.unity.services.core\",\n  \"displayName\": \"Services Core\",\n  \"version\": \"1.18.1-geurts.1\",\n  \"unity\": \"2022.3\",\n  \"description\": \"This package defines common components used by multiple Game Service packages.\\nThese are standardized and aim to unify the overall experience of working with Game Services SDK.\",\n",
               "expectedMatches": 1
             }
-          ],
-          "preparedManifestCanonicalHashes": [
-            "e97854445c8a1294e151de724461684428bce2410dee0c443965c38e6c09824b"
           ]
         }
       ]
@@ -2138,10 +1626,6 @@
       "files": [
         {
           "path": "Editor/Matchmaker/Authoring/AdminApi/MatchmakerAdminClient.cs",
-          "inputNormalizedHashes": [
-            "6fc0b652e8778a09acceaef7c23385ccbc9228ad3c152e4be06290616ece9982"
-          ],
-          "outputNormalizedHash": "47151aad7a8d470c9185a708a6186c567b06cf57a63a4045ffab0788107a2e44",
           "operations": [
             {
               "kind": "replace",
@@ -2153,10 +1637,6 @@
         },
         {
           "path": "Editor/Matchmaker/Authoring/UI/MatchmakerAssetInspector.cs",
-          "inputNormalizedHashes": [
-            "d43163b3d345e02a839efa1362985bacac73d58eff650a197b19f1324578fa14"
-          ],
-          "outputNormalizedHash": "40c6447277ca5514f091091c7436a6b9812899ebe199f3a60f1a1b703fefdddf",
           "operations": [
             {
               "kind": "replace",
@@ -2168,10 +1648,6 @@
         },
         {
           "path": "Editor/Matchmaker/Authoring/UI/MatchmakerQueueConfigDrawer.cs",
-          "inputNormalizedHashes": [
-            "f73189c393b8abf9b6159b3ba1439fa08ba228122d70c5494c100f367a31a72b"
-          ],
-          "outputNormalizedHash": "d9669d9a102ad5559c7003563786e18f6bc70d963d042359beee141555457db6",
           "operations": [
             {
               "kind": "replace",
@@ -2183,10 +1659,6 @@
         },
         {
           "path": "Editor/Multiplayer/Components/SessionConnectorEditor.cs",
-          "inputNormalizedHashes": [
-            "8c16b20711325b645c1b3d66b9d8c047699400c2e9337035fb82fe0dadf96f18"
-          ],
-          "outputNormalizedHash": "38bbeea8cf23217fcbad42b65cc497055bfc4ca9270096397fc789f81eeb7f2e",
           "operations": [
             {
               "kind": "replace",
@@ -2198,10 +1670,6 @@
         },
         {
           "path": "Runtime/Multiplayer/Session/SessionHandler.cs",
-          "inputNormalizedHashes": [
-            "7e4d5f6835e0963515c683e03515ee3f67072c7c4f48562b66e6ebc58e74f440"
-          ],
-          "outputNormalizedHash": "58d19b59d3794f13f8725fe8c99e3183acf01e4bb8042f519f01c78fd405e845",
           "operations": [
             {
               "kind": "replace",
@@ -2213,10 +1681,6 @@
         },
         {
           "path": "package.json",
-          "inputNormalizedHashes": [
-            "7508e26e22c01e57ce99ed233c4702b6aeed27637e7a23f5b28023100e691506"
-          ],
-          "outputNormalizedHash": "2d342159c8a79c64bc237f0f6fca224f1e9b4df69932c0df3ba88422a1e1c58d",
           "operations": [
             {
               "kind": "replace",
@@ -2224,9 +1688,6 @@
               "after": "  \"name\": \"com.unity.services.multiplayer\",\n  \"displayName\": \"Multiplayer Services\",\n  \"version\": \"2.4.2-geurts.1\",\n  \"unity\": \"6000.0\",\n  \"_upm\": {\n",
               "expectedMatches": 1
             }
-          ],
-          "preparedManifestCanonicalHashes": [
-            "3d77c77e29828972e192c49acff00e25bbdf3d9e19b9588107def8e2f8443df5"
           ]
         }
       ]
@@ -2245,10 +1706,6 @@
       "files": [
         {
           "path": "Editor/GUI/Editors/SplineActionZone.cs",
-          "inputNormalizedHashes": [
-            "40e869b8e9f486ec7e0240e7ad88c70bf01005088cebcabd9cb50a64310ba22a"
-          ],
-          "outputNormalizedHash": "5e26b44050f7d536c011caec355551c0a9b03e2694e9a5f537c6b0dbc90d5009",
           "operations": [
             {
               "kind": "replace",
@@ -2266,10 +1723,6 @@
         },
         {
           "path": "package.json",
-          "inputNormalizedHashes": [
-            "ae2d8887b4bdd159d6197e038e8a436e5d91f560a5899b65507426c83895ffbc"
-          ],
-          "outputNormalizedHash": "bb2c25fd049db4af4360f337f6ccadd5ed94cb6a81ddfd928c19eaaec3fb4ec6",
           "operations": [
             {
               "kind": "replace",
@@ -2277,9 +1730,6 @@
               "after": "  \"name\": \"com.unity.splines\",\n  \"displayName\": \"Splines\",\n  \"version\": \"2.9.2-geurts.1\",\n  \"unity\": \"2022.3\",\n  \"description\": \"Work with curves and paths. Use the Splines package to generate objects and behaviors along paths, create trajectories, and draw shapes.\",\n",
               "expectedMatches": 1
             }
-          ],
-          "preparedManifestCanonicalHashes": [
-            "ab47bba8c53536c68d02ac7f13340b70238cd9e28651078b66e011cbaea1fd7e"
           ]
         }
       ]
@@ -2298,10 +1748,6 @@
       "files": [
         {
           "path": "Editor/Animation/BindingSelector.cs",
-          "inputNormalizedHashes": [
-            "e41219f66d70b82b81cec9ad34ec649ea9cb0578c34680dcc608e6a44a2cca15"
-          ],
-          "outputNormalizedHash": "959b04934102dadc0fd4d6338610a66b1740d207e58dc7fc7c9ac40eabf3605b",
           "operations": [
             {
               "kind": "replace",
@@ -2313,10 +1759,6 @@
         },
         {
           "path": "Editor/Samples/SampleDependencyImporter.cs",
-          "inputNormalizedHashes": [
-            "c4ba54037b088ee51e4365822a29d4cdf3b97e98f00dd30b8292c4b7799b1cb8"
-          ],
-          "outputNormalizedHash": "89d9fd78d6352ece5e3fe987365d0c92c815159084b23755054b375d6ec66fbf",
           "operations": [
             {
               "kind": "replace",
@@ -2328,10 +1770,6 @@
         },
         {
           "path": "Editor/treeview/TrackGui/TimelineTrackGUI.cs",
-          "inputNormalizedHashes": [
-            "4670d353cb93c0f3acd0860e025e547d1828348c8284730a9e3416075861d365"
-          ],
-          "outputNormalizedHash": "010d009dd1ff33a17e79f7af5352844ee543d3bfb3378126972883c2ba49e6ad",
           "operations": [
             {
               "kind": "replace",
@@ -2343,10 +1781,6 @@
         },
         {
           "path": "Runtime/Animation/AnimationOutputWeightProcessor.cs",
-          "inputNormalizedHashes": [
-            "f814ec745ff92fb85186a7521eaf8925a1046827facca30d5e9f1714263672af"
-          ],
-          "outputNormalizedHash": "8aad0b92ab68bedd59e54fd1a8052b719837565826b8eb34d33cc409286b39b7",
           "operations": [
             {
               "kind": "replace",
@@ -2358,10 +1792,6 @@
         },
         {
           "path": "package.json",
-          "inputNormalizedHashes": [
-            "55a429d0f3170cea55f5afac5d13aa9d1142589ebf3de834604392e983c62005"
-          ],
-          "outputNormalizedHash": "14c860805f020cc3216c09ca58e7c5df48b5511303d2cfe74208f0e642bd4953",
           "operations": [
             {
               "kind": "replace",
@@ -2369,9 +1799,6 @@
               "after": "  \"name\": \"com.unity.timeline\",\n  \"displayName\": \"Timeline\",\n  \"version\": \"6.6.1-geurts.1\",\n  \"keywords\": [\"unity\", \"animation\", \"editor\", \"timeline\", \"tools\"],\n  \"description\": \"Use Unity Timeline to create cinematic content, game-play sequences, audio sequences, and complex particle effects.\",\n",
               "expectedMatches": 1
             }
-          ],
-          "preparedManifestCanonicalHashes": [
-            "bad7c7ca79b9a83d524eb4287ec6bdbae643ca3ec165f02812f4ef5f9f6d8b59"
           ]
         }
       ]
@@ -2390,10 +1817,6 @@
       "files": [
         {
           "path": "DocCodeExamples/EventBusExamples.cs",
-          "inputNormalizedHashes": [
-            "03cf220cf8577decd64ff3e75f098343e0b1b5ebd8ef3129fb7429712ccde4f4"
-          ],
-          "outputNormalizedHash": "b14d423673cf4421297e3a7b77e014453563a576a2fb141145ebbc6ae5700561",
           "operations": [
             {
               "kind": "replace",
@@ -2405,10 +1828,6 @@
         },
         {
           "path": "Editor/VisualScripting.Core/Inspection/Reflection/MemberInspector.cs",
-          "inputNormalizedHashes": [
-            "642d98fa99e957d734e1e2b6033db4d2058d59a1064634a956f3a808c75489e9"
-          ],
-          "outputNormalizedHash": "24ffc2cc640feef282c38ed7a68dfca12d162b636aa48762a83e1a66968f27ed",
           "operations": [
             {
               "kind": "replace",
@@ -2420,10 +1839,6 @@
         },
         {
           "path": "Editor/VisualScripting.Core/Interface/LudiqGUIUtility.cs",
-          "inputNormalizedHashes": [
-            "26775db665746d315ec02df961e1d3d92bab2f11a66edcf9be3bd2c882488f91"
-          ],
-          "outputNormalizedHash": "5b92b66a1899c1f1e0611ad9687d0405105e6d52bb918387dad88bb3620e687e",
           "operations": [
             {
               "kind": "replace",
@@ -2435,10 +1850,6 @@
         },
         {
           "path": "Editor/VisualScripting.Core/Utilities/EditorUnityObjectUtility.cs",
-          "inputNormalizedHashes": [
-            "53bff9cee5bb2821ce323b78fb39958f5909e1dce21c9d2ec9a90089e0354a8f"
-          ],
-          "outputNormalizedHash": "84091c89c0b764d4ce009c7495375a8c140832c69f5435981780d1f49dd2041d",
           "operations": [
             {
               "kind": "replace",
@@ -2450,10 +1861,6 @@
         },
         {
           "path": "Editor/VisualScripting.Flow/Ports/UnitPortWidget.cs",
-          "inputNormalizedHashes": [
-            "82e93a5f03c0955b349b9893548b2a78bdf9542956ef6a53145b2f2780ac3f8c"
-          ],
-          "outputNormalizedHash": "de875278173e9fdabe0746ac47bedfc351a824305e0ac5ddac183554b342b48d",
           "operations": [
             {
               "kind": "replace",
@@ -2465,10 +1872,6 @@
         },
         {
           "path": "package.json",
-          "inputNormalizedHashes": [
-            "d8ac9ff70d7c44e5110bf8b54a99b2d026188c1ebf37c9483fcf6106a26cf5e0"
-          ],
-          "outputNormalizedHash": "8be43380b10dcffda9822aebed78006527bd7fb81f357979c9a5a6c78cb5a770",
           "operations": [
             {
               "kind": "replace",
@@ -2476,9 +1879,6 @@
               "after": "  \"name\": \"com.unity.visualscripting\",\n  \"displayName\": \"Visual Scripting\",\n  \"version\": \"1.9.13-geurts.1\",\n  \"unity\": \"6000.0\",\n  \"description\": \"Visual scripting is a workflow that uses visual, node-based graphs to design behaviors rather than write lines of C# script.\\n\\nEnabling artists, designers and programmers alike, visual scripting can be used to design final logic, quickly create prototypes, iterate on gameplay and create custom nodes to help streamline collaboration.\\n\\nVisual scripting is compatible with third-party APIs, including most packages, assets and custom libraries.\",\n",
               "expectedMatches": 1
             }
-          ],
-          "preparedManifestCanonicalHashes": [
-            "f3c4a4950b39a578429efa2f51d3974733a444ef6d82a38eae64ee8e6e76e9d2"
           ]
         }
       ]
@@ -2487,20 +1887,16 @@
       "identifier": "unity_render_pipelines_core_17_6_0_unity66",
       "name": "com.unity.render-pipelines.core 17.6.0 / optional Unity6.6 source preparation",
       "sourceVersion": "17.6.0",
-      "outputVersion": "17.6.1-geurts.1",
+      "outputVersion": "17.6.2-geurts.1",
       "versionMarker": "package.json",
       "versionMarkerContains": "\"com.unity.render-pipelines.core\"",
-      "notice": "Conditional SOURCE preparation for an actually selected/installed optional package; no automatic install or feature exclusion. Exact reviewed private owner7ded5204ebb2f99e5bf779299389f5019affd02b. Component compiler/schema/default contracts pass; fresh combined native compiler/shader/serialization/runtime and affected job/render acceptance remain REQUIRED, not certified. Preserve all upstream/custom third-party licenses, notices, metadata and source members.",
+      "notice": "Conditional SOURCE preparation for an actually selected/installed optional package; no automatic install or feature exclusion. Exact reviewed private owner7ded5204ebb2f99e5bf779299389f5019affd02b. Component compiler/schema/default contracts pass; fresh combined native compiler/shader/serialization/runtime and affected job/render acceptance remain REQUIRED, not certified. Preserve all upstream/custom third-party licenses, notices, metadata and source members. Current player-variant repairs preserve existing field types/order/defaults, resources and behavior; explicit default initialization and borrowed diagnostic accessors add no feature exclusions. Qualification is nonvisual under current Commandments.",
       "privateLicensedSource": false,
       "optionalInstalledPackageIdentity": "com.unity.render-pipelines.core",
       "requiredNativeTarget": "",
       "files": [
         {
           "path": "Editor/RenderGraph/RenderGraphViewer.cs",
-          "inputNormalizedHashes": [
-            "8cfa250fd274782781ee9d899b1f7f877090997b11e004b46f55ed341652f21f"
-          ],
-          "outputNormalizedHash": "00ac1123fa41a559c6a2a122c7e32c4ac77cf7587e6f2fc5666b8df76c83b331",
           "operations": [
             {
               "kind": "replace",
@@ -2512,10 +1908,6 @@
         },
         {
           "path": "Editor/Settings/DefaultVolumeProfileEditor.cs",
-          "inputNormalizedHashes": [
-            "ad655b41fc4a342390b6204594e35a668bfe8d0957b83de473960091602f54fd"
-          ],
-          "outputNormalizedHash": "a2d105dea5f9d722667a056fa03552ec1e8c83548a6ef27586524d5f3cd10d6c",
           "operations": [
             {
               "kind": "replace",
@@ -2527,10 +1919,6 @@
         },
         {
           "path": "Runtime/Debugging/DebugManager.cs",
-          "inputNormalizedHashes": [
-            "7414cf9c342e7f381a10f19eba2e26eafbd08a7fa1fb7dfe0950ef05b26d4a70"
-          ],
-          "outputNormalizedHash": "67e4d59a4d2387bd9592ea5a2065fd56399cbdbc099ee169ca3582fa7f08f7d6",
           "operations": [
             {
               "kind": "replace",
@@ -2542,10 +1930,6 @@
         },
         {
           "path": "Runtime/GPUDriven/CoreDataSystems/InstanceDataSystem.cs",
-          "inputNormalizedHashes": [
-            "83a17638c90d3c20bc5efe352c31a124e36cc75bc0e6557be37027a22ee5eb00"
-          ],
-          "outputNormalizedHash": "51f870406c0c5b910690d73e123130dc467013358ea63cf30dcc5d9841a08d86",
           "operations": [
             {
               "kind": "replace",
@@ -2557,10 +1941,6 @@
         },
         {
           "path": "Runtime/GPUDriven/Culling/OcclusionCullingCommon.cs",
-          "inputNormalizedHashes": [
-            "c0537fed8b9e994dd14649087c14826e6c0f27a28ec284d02c6d9958fbb4bce5"
-          ],
-          "outputNormalizedHash": "60a4f9ce68baec5b8baf884257165036831ff65089519eefd60229c46a71b861",
           "operations": [
             {
               "kind": "replace",
@@ -2572,10 +1952,6 @@
         },
         {
           "path": "Runtime/Lighting/SurfaceCache/SurfaceCache.cs",
-          "inputNormalizedHashes": [
-            "75ac168f9ffffd5909db57ab817a5e0a01264890c53b25abff7c1bec2794d32e"
-          ],
-          "outputNormalizedHash": "72e6c00508951eadcc95826b8dde4f13f594f5de750e6a5400de94b7d91b477d",
           "operations": [
             {
               "kind": "replace",
@@ -2587,10 +1963,6 @@
         },
         {
           "path": "Runtime/RenderGraph/RenderGraph.cs",
-          "inputNormalizedHashes": [
-            "b9e53152990331e7f0908844d8717f5df5c19a8ef91731a1183cb74de0fd70d5"
-          ],
-          "outputNormalizedHash": "aece9fa65c7fb9bf2aa519795ad15ab7c3a0f4d8b4d1cd3c28c08317275cd2a2",
           "operations": [
             {
               "kind": "replace",
@@ -2602,20 +1974,75 @@
         },
         {
           "path": "package.json",
-          "inputNormalizedHashes": [
-            "4705c74f16dd11cb66a050f5c49712714ebfd14a893f0740d7538a1e977d1f42"
-          ],
-          "outputNormalizedHash": "22377afa1bbee17b061ce142ab78b75af8fd19677e355f3e2dba9232af326035",
           "operations": [
             {
               "kind": "replace",
               "before": "  \"name\": \"com.unity.render-pipelines.core\",\n  \"description\": \"SRP Core makes it easier to create or customize a Scriptable Render Pipeline (SRP). SRP Core contains reusable code, including boilerplate code for working with platform-specific graphics APIs, utility functions for common rendering operations, and  shader libraries. The code in SRP Core is use by the High Definition Render Pipeline (HDRP) and Universal Render Pipeline (URP). If you are creating a custom SRP from scratch or customizing a prebuilt SRP, using SRP Core will save you time.\",\n  \"version\": \"17.6.0\",\n  \"displayName\": \"Scriptable Render Pipeline Core\",\n  \"dependencies\": {\n",
-              "after": "  \"name\": \"com.unity.render-pipelines.core\",\n  \"description\": \"SRP Core makes it easier to create or customize a Scriptable Render Pipeline (SRP). SRP Core contains reusable code, including boilerplate code for working with platform-specific graphics APIs, utility functions for common rendering operations, and  shader libraries. The code in SRP Core is use by the High Definition Render Pipeline (HDRP) and Universal Render Pipeline (URP). If you are creating a custom SRP from scratch or customizing a prebuilt SRP, using SRP Core will save you time.\",\n  \"version\": \"17.6.1-geurts.1\",\n  \"displayName\": \"Scriptable Render Pipeline Core\",\n  \"dependencies\": {\n",
+              "after": "  \"name\": \"com.unity.render-pipelines.core\",\n  \"description\": \"SRP Core makes it easier to create or customize a Scriptable Render Pipeline (SRP). SRP Core contains reusable code, including boilerplate code for working with platform-specific graphics APIs, utility functions for common rendering operations, and  shader libraries. The code in SRP Core is use by the High Definition Render Pipeline (HDRP) and Universal Render Pipeline (URP). If you are creating a custom SRP from scratch or customizing a prebuilt SRP, using SRP Core will save you time.\",\n  \"version\": \"17.6.2-geurts.1\",\n  \"displayName\": \"Scriptable Render Pipeline Core\",\n  \"dependencies\": {\n",
               "expectedMatches": 1
             }
-          ],
-          "preparedManifestCanonicalHashes": [
-            "2079b2dc91497d35e0c8e56e6276accbecae11404fbabb5ffe26fd49dad931a4"
+          ]
+        },
+        {
+          "path": "Runtime/Lighting/ProbeVolume/ProbeReferenceVolume.Debug.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "        DebugUI.Widget[] m_DebugItems;\n        Material m_DebugMaterial;\n\n        // Sample position debug\n        Mesh m_DebugProbeSamplingMesh; // mesh with 8 quads, 1 arrow and 2 locators\n        Material m_ProbeSamplingDebugMaterial; // Used to draw probe sampling information (quad with weight, arrow, locator)\n        Material m_ProbeSamplingDebugMaterial02; // Used to draw probe sampling information (shaded probes)\n\n        Texture m_DisplayNumbersTexture;\n\n        // Owns a GraphicsBuffer released by CleanupDebug() on the pipeline-driven Cleanup path; auto re-creation would orphan that GPU allocation.\n        [NoAutoStaticsCleanup]\n        internal static ProbeSamplingDebugData probeSamplingDebugData = new ProbeSamplingDebugData();\n\n        Mesh m_DebugOffsetMesh;\n        Material m_DebugOffsetMaterial;\n        Material m_DebugFragmentationMaterial;\n        Plane[] m_DebugFrustumPlanes = new Plane[6];\n\n        // Scenario blending debug data\n        GUIContent[] m_DebugScenarioNames = new GUIContent[0];\n        int[] m_DebugScenarioValues = new int[0];\n        string m_DebugActiveSceneGUID, m_DebugActiveScenario;\n        DebugUI.EnumField m_DebugScenarioField;",
+              "after": "        DebugUI.Widget[] m_DebugItems = default;\n        Material m_DebugMaterial = default;\n\n        // Sample position debug\n        Mesh m_DebugProbeSamplingMesh = default; // mesh with 8 quads, 1 arrow and 2 locators\n        Material m_ProbeSamplingDebugMaterial = default; // Used to draw probe sampling information (quad with weight, arrow, locator)\n        Material m_ProbeSamplingDebugMaterial02 = default; // Used to draw probe sampling information (shaded probes)\n\n        Texture m_DisplayNumbersTexture = default;\n\n        // Owns a GraphicsBuffer released by CleanupDebug() on the pipeline-driven Cleanup path; auto re-creation would orphan that GPU allocation.\n        [NoAutoStaticsCleanup]\n        internal static ProbeSamplingDebugData probeSamplingDebugData = new ProbeSamplingDebugData();\n\n        Mesh m_DebugOffsetMesh = default;\n        Material m_DebugOffsetMaterial = default;\n        Material m_DebugFragmentationMaterial = default;\n        Plane[] m_DebugFrustumPlanes = new Plane[6];\n\n        // Scenario blending debug data\n        GUIContent[] m_DebugScenarioNames = new GUIContent[0];\n        int[] m_DebugScenarioValues = new int[0];\n        string m_DebugActiveSceneGUID = default, m_DebugActiveScenario = default;\n        DebugUI.EnumField m_DebugScenarioField = default;\n\n        // Borrowed read-only diagnostic views preserve resources and serialized/runtime fields in all build variants.\n        internal DebugUI.Widget[] diagnosticDebugItems => m_DebugItems;\n        internal Material diagnosticDebugMaterial => m_DebugMaterial;\n        internal Mesh diagnosticSamplingMesh => m_DebugProbeSamplingMesh;\n        internal Material diagnosticSamplingMaterial => m_ProbeSamplingDebugMaterial;\n        internal Material diagnosticSamplingMaterialShaded => m_ProbeSamplingDebugMaterial02;\n        internal Texture diagnosticNumbersTexture => m_DisplayNumbersTexture;\n        internal Mesh diagnosticOffsetMesh => m_DebugOffsetMesh;\n        internal Material diagnosticOffsetMaterial => m_DebugOffsetMaterial;\n        internal Material diagnosticFragmentationMaterial => m_DebugFragmentationMaterial;\n        internal DebugUI.EnumField diagnosticScenarioField => m_DebugScenarioField;\n        internal string diagnosticActiveSceneGuid => m_DebugActiveSceneGUID;\n        internal string diagnosticActiveScenario => m_DebugActiveScenario;",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Runtime/Utilities/MeshGizmo.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "        Material wireMaterial;\n        Material dottedWireMaterial;\n        Material solidMaterial;",
+              "after": "        Material wireMaterial = default;\n        Material dottedWireMaterial = default;\n        Material solidMaterial = default;\n\n        // Borrowed diagnostic references; creation and disposal stay with this gizmo.\n        internal Material diagnosticWireMaterial => wireMaterial;\n        internal Material diagnosticDottedWireMaterial => dottedWireMaterial;\n        internal Material diagnosticSolidMaterial => solidMaterial;",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Runtime/Sampling/SamplingResources.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "private Texture2D m_SobolScramblingTile;",
+              "after": "private Texture2D m_SobolScramblingTile = default;",
+              "expectedMatches": 1
+            },
+            {
+              "kind": "replace",
+              "before": "private Texture2D m_SobolRankingTile;",
+              "after": "private Texture2D m_SobolRankingTile = default;",
+              "expectedMatches": 1
+            },
+            {
+              "kind": "replace",
+              "before": "private Texture2D m_SobolOwenScrambled256Samples;",
+              "after": "private Texture2D m_SobolOwenScrambled256Samples = default;",
+              "expectedMatches": 1
+            },
+            {
+              "kind": "replace",
+              "before": "private GraphicsBuffer m_SobolBuffer;",
+              "after": "private GraphicsBuffer m_SobolBuffer = default;",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Runtime/Lighting/ProbeVolume/ProbeVolumeStreamableAsset.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "[SerializeField] TextAsset m_Asset;",
+              "after": "[SerializeField] TextAsset m_Asset = default;",
+              "expectedMatches": 1
+            }
           ]
         }
       ]
@@ -2624,20 +2051,16 @@
       "identifier": "unity_render_pipelines_universal_17_6_0_unity66",
       "name": "com.unity.render-pipelines.universal 17.6.0 / optional Unity6.6 source preparation",
       "sourceVersion": "17.6.0",
-      "outputVersion": "17.6.1-geurts.1",
+      "outputVersion": "17.6.2-geurts.1",
       "versionMarker": "package.json",
       "versionMarkerContains": "\"com.unity.render-pipelines.universal\"",
-      "notice": "Conditional SOURCE preparation for an actually selected/installed optional package; no automatic install or feature exclusion. Exact reviewed private owner7ded5204ebb2f99e5bf779299389f5019affd02b. Component compiler/schema/default contracts pass; fresh combined native compiler/shader/serialization/runtime and affected job/render acceptance remain REQUIRED, not certified. Preserve all upstream/custom third-party licenses, notices, metadata and source members.",
+      "notice": "Conditional SOURCE preparation for an actually selected/installed optional package; no automatic install or feature exclusion. Exact reviewed private owner7ded5204ebb2f99e5bf779299389f5019affd02b. Component compiler/schema/default contracts pass; fresh combined native compiler/shader/serialization/runtime and affected job/render acceptance remain REQUIRED, not certified. Preserve all upstream/custom third-party licenses, notices, metadata and source members. Current player-variant repairs preserve existing field types/order/defaults, resources and behavior; explicit default initialization and borrowed diagnostic accessors add no feature exclusions. Qualification is nonvisual under current Commandments.",
       "privateLicensedSource": false,
       "optionalInstalledPackageIdentity": "com.unity.render-pipelines.universal",
       "requiredNativeTarget": "",
       "files": [
         {
           "path": "Editor/Analytics/AssetReimporterAnalytic.cs",
-          "inputNormalizedHashes": [
-            "61303b58b8e99f7eb6b47f49578c96c4a7dd009db44468b6c0afa36783fa29a3"
-          ],
-          "outputNormalizedHash": "b902186a0560b85c4f704ec1fe6f0f4d0088581174ebb2a1593d19e09bbc544b",
           "operations": [
             {
               "kind": "replace",
@@ -2649,10 +2072,6 @@
         },
         {
           "path": "Editor/Decal/DecalProjectorEditor.cs",
-          "inputNormalizedHashes": [
-            "49254b757f9def7187885d9f5600e10c23a2175ac625eede1e199a4186ec8e62"
-          ],
-          "outputNormalizedHash": "6c650a9751b650f87f458fe3bd5717200f2fead89918c1cf4729c4fd28ba5760",
           "operations": [
             {
               "kind": "replace",
@@ -2664,10 +2083,6 @@
         },
         {
           "path": "Editor/RendererFeatures/OnTilePostProcessFeatureEditor.cs",
-          "inputNormalizedHashes": [
-            "22608cfc37964e648d6bee9262ffb9bca01c7e2f6bdced6e1ca24fff2dc2cde2"
-          ],
-          "outputNormalizedHash": "a32e33b69bec48a6bd8f4c111f943401f8773f16d5046af7ef3b5b0e409ad16d",
           "operations": [
             {
               "kind": "replace",
@@ -2679,10 +2094,6 @@
         },
         {
           "path": "Editor/ShaderBuildPreprocessor.cs",
-          "inputNormalizedHashes": [
-            "f5a167abeee01be8bbaf6cd86e2c10f2e9f1bf5b58cbc096e9524b2d4d347033"
-          ],
-          "outputNormalizedHash": "ca7596fde3ebc667bcdf61db5ad27626c105759e69f33838ec88b0b67b3a0d76",
           "operations": [
             {
               "kind": "replace",
@@ -2694,10 +2105,6 @@
         },
         {
           "path": "Editor/ShaderGraph/Nodes/FetchSceneDepthNode.cs",
-          "inputNormalizedHashes": [
-            "36cf60f815b61b0d44d81890ae9acf1af0f4b723cde1d54c03f5f8b483bdecce"
-          ],
-          "outputNormalizedHash": "00f336eaeb0245571ba45743c92da8d8d6b73140f492be29e58157e9352ec356",
           "operations": [
             {
               "kind": "replace",
@@ -2709,10 +2116,6 @@
         },
         {
           "path": "Editor/ShaderGraph/Targets/UniversalDecalSubTarget.cs",
-          "inputNormalizedHashes": [
-            "f17319c243814dcc145d6a8e9d14006b083c1c17c4e86ab56b8f4e9f7935e4d3"
-          ],
-          "outputNormalizedHash": "afd2011370ec14c511413a6612cd8cbca68b223cb41f149db1db9b7161c5ed90",
           "operations": [
             {
               "kind": "replace",
@@ -2724,10 +2127,6 @@
         },
         {
           "path": "Editor/ShaderGraph/Targets/UniversalTarget.cs",
-          "inputNormalizedHashes": [
-            "74b4df40a9d6f3bbbd3b23a51f9bbea5935c02438c8cdc84d616f8e1bcc6858a"
-          ],
-          "outputNormalizedHash": "2e1f5a6c564cc023aa36606d338385232b15ee21ae3f5aecda77326330a6fc3e",
           "operations": [
             {
               "kind": "replace",
@@ -2739,10 +2138,6 @@
         },
         {
           "path": "Editor/ShaderGraph/Targets/UniversalUISubTarget.cs",
-          "inputNormalizedHashes": [
-            "f69d29a60dbdddd838ddc4f23440a602b3ad274f446e1559f2deb67d8044957b"
-          ],
-          "outputNormalizedHash": "030adea09e8f0396560c2135f79485aa1ee3c3a514f987fc4ea7b035879a47d8",
           "operations": [
             {
               "kind": "replace",
@@ -2754,10 +2149,6 @@
         },
         {
           "path": "Runtime/2D/Lights/Light2D.cs",
-          "inputNormalizedHashes": [
-            "8b39eeb2861995694b47f3e1f6f25b176e515aaf1781a02e5619ed79bcfd9f63"
-          ],
-          "outputNormalizedHash": "19d87a5b1be05e27d6f54637b56a89c8f0ed496833d9ff03817ac4373056a71f",
           "operations": [
             {
               "kind": "replace",
@@ -2769,10 +2160,6 @@
         },
         {
           "path": "Runtime/2D/PixelPerfectCamera.cs",
-          "inputNormalizedHashes": [
-            "8833e5547febea032719b8d428f275aa031c7c309f345f55447124b3e612191f"
-          ],
-          "outputNormalizedHash": "ba6c73b8de087a05ba2b91030fca66e680295e31a8663bab0f79355fd751fc4b",
           "operations": [
             {
               "kind": "replace",
@@ -2784,10 +2171,6 @@
         },
         {
           "path": "Runtime/2D/Shadows/ShadowCaster2D.cs",
-          "inputNormalizedHashes": [
-            "fa5473cac45a93383451338423a8f91e0b43e78917ce299259855e1dcfbb8950"
-          ],
-          "outputNormalizedHash": "a31317588feab89943e75c3d637ff07478183b0c3d35789d6e9f433157f87932",
           "operations": [
             {
               "kind": "replace",
@@ -2799,10 +2182,6 @@
         },
         {
           "path": "Runtime/Data/UniversalRenderPipelineAsset.cs",
-          "inputNormalizedHashes": [
-            "46d4bce69feb53cc9af148d5b554c87bb46fe56b91603c0080d1d7d658ce94af"
-          ],
-          "outputNormalizedHash": "c9aba2730029572a5b23bd5d9ec4413dacab63f9a08e76bff4396a191862d1a7",
           "operations": [
             {
               "kind": "replace",
@@ -2814,10 +2193,6 @@
         },
         {
           "path": "Runtime/Decal/DBuffer/DBufferRenderPass.cs",
-          "inputNormalizedHashes": [
-            "58198cb2a2d03d94b534e50869a55692572391b43981672b78f9752c4620eda0"
-          ],
-          "outputNormalizedHash": "1a4701a88ed457937653ee54f71e7aea3f05d4cb3ea020edb033cac933fe5e13",
           "operations": [
             {
               "kind": "replace",
@@ -2829,25 +2204,23 @@
         },
         {
           "path": "Runtime/Deprecated.cs",
-          "inputNormalizedHashes": [
-            "4528f725dab168971d0e4703e4f3d3c5cc8c67c704e4432aa000e44d239d5cef"
-          ],
-          "outputNormalizedHash": "357c4d92d16d2cea38ab2afba7b419e4a4f91519cba8c404162b838274afdb36",
           "operations": [
             {
               "kind": "replace",
               "before": "        #endif\n\n        [SerializeField] int m_ShaderVariantLogLevel;\n\n#pragma warning disable 618 // Obsolete warning\n",
               "after": "        #endif\n\n        [SerializeField] int m_ShaderVariantLogLevel = default;\n\n#pragma warning disable 618 // Obsolete warning\n",
               "expectedMatches": 1
+            },
+            {
+              "kind": "replace",
+              "before": "        [SerializeField] int m_ShaderVariantLogLevel = default;",
+              "after": "        [SerializeField] int m_ShaderVariantLogLevel = default;\n\n        // Exposes retained legacy serialized data for migration/diagnostics without changing effective pipeline settings.\n        internal int legacyShaderVariantLogLevel => m_ShaderVariantLogLevel;",
+              "expectedMatches": 1
             }
           ]
         },
         {
           "path": "Runtime/ForwardRendererData.cs",
-          "inputNormalizedHashes": [
-            "993fc1b3786b26f8d31dadb8a2f487f0b34b2e1abdb780629c68e27ed64f87ff"
-          ],
-          "outputNormalizedHash": "bce0e40104bdfcb1da1606121be0c85fd0e056edaa8f2d8d8d33ff2c213f7770",
           "operations": [
             {
               "kind": "replace",
@@ -2859,10 +2232,6 @@
         },
         {
           "path": "Runtime/MipGen/MipGenerator.cs",
-          "inputNormalizedHashes": [
-            "0fcf1891ef1dbd978bb33301f6fda48adffed1f8d3770d83052254df942f0edd"
-          ],
-          "outputNormalizedHash": "1c2e24630161b9a839615c1b0629aa5a38a70745b402957f5900ab942bdd7031",
           "operations": [
             {
               "kind": "replace",
@@ -2874,10 +2243,6 @@
         },
         {
           "path": "Runtime/Passes/AdditionalLightsShadowCasterPass.cs",
-          "inputNormalizedHashes": [
-            "ab5444feef59fcc438c4c11dd5c58b83973477d319218cfb1e57f5e3b4e524ec"
-          ],
-          "outputNormalizedHash": "43043ce9b0156578b92bbfd318db40bfcd3ae7facd4d97ceacf81d8069e248e0",
           "operations": [
             {
               "kind": "replace",
@@ -2895,10 +2260,6 @@
         },
         {
           "path": "Runtime/Passes/CopyColorPass.cs",
-          "inputNormalizedHashes": [
-            "f11ce56d73d721e955ea6bfdc8483670f8e2fc4e8b567592e4724336b7a09223"
-          ],
-          "outputNormalizedHash": "e1363195bc28068df9b84c01a02c2e372d9b2ee0ec0a9237f12be329d7f5e6fb",
           "operations": [
             {
               "kind": "replace",
@@ -2910,10 +2271,6 @@
         },
         {
           "path": "Runtime/Passes/DeferredPass.cs",
-          "inputNormalizedHashes": [
-            "e45b7aa1a0ed99667974a793b810b6789176fc802e6de2b254dcde33b7fa4dd3"
-          ],
-          "outputNormalizedHash": "90becd734a9f902d7347428bdadef279e727e21e3bfea2920a78ca2e134d9126",
           "operations": [
             {
               "kind": "replace",
@@ -2925,10 +2282,6 @@
         },
         {
           "path": "Runtime/Passes/MainLightShadowCasterPass.cs",
-          "inputNormalizedHashes": [
-            "89af6c54aa047145f16c2069d88d077a11e840a09778d2f4702eb9c885c094d5"
-          ],
-          "outputNormalizedHash": "cfc6b97907af86cde5343ed49b9fcd5025d887eb7eae568a6008b2051b617a80",
           "operations": [
             {
               "kind": "replace",
@@ -2940,10 +2293,6 @@
         },
         {
           "path": "Runtime/Passes/MotionVectorRenderPass.cs",
-          "inputNormalizedHashes": [
-            "4183085810eb0069672bb0c713d224cf2cff1337273b94bcbf3908d6d64ea36d"
-          ],
-          "outputNormalizedHash": "4f574c521fa652387662ad03ec78420cbee3d5494c93fb5658dd6fb5da2b1fe3",
           "operations": [
             {
               "kind": "replace",
@@ -2955,10 +2304,6 @@
         },
         {
           "path": "Runtime/Passes/PostProcess/DepthOfFieldBokehProcessPass.cs",
-          "inputNormalizedHashes": [
-            "0e2b2b073f06b58d114d6d14a3c458712799f43e9654f672d95e21472186b691"
-          ],
-          "outputNormalizedHash": "f3a152657edeeaafdd24b634c3c111f9e82b574f0e9300eba379ce748b6dfa7d",
           "operations": [
             {
               "kind": "replace",
@@ -2970,10 +2315,6 @@
         },
         {
           "path": "Runtime/Passes/PostProcess/UberPostProcessPass.cs",
-          "inputNormalizedHashes": [
-            "e1d962377518b8773b2ead394eb2c75fb13a6fb993cb66778869b7abd61401d6"
-          ],
-          "outputNormalizedHash": "d30e40e1b484f1cdcaf645322eefa6ffd7954e72cedab83a1c310002b995d896",
           "operations": [
             {
               "kind": "replace",
@@ -2985,10 +2326,6 @@
         },
         {
           "path": "Runtime/Passes/RenderObjectsPass.cs",
-          "inputNormalizedHashes": [
-            "4173dabcdb153a6042fe8fc79f0f4867404e57eefc1e669b024afaa880fc60db"
-          ],
-          "outputNormalizedHash": "7ec492c730d76a317d3c2b3f64308561c72c94e529d3be08e1f138fc5f3e59b9",
           "operations": [
             {
               "kind": "replace",
@@ -3000,25 +2337,23 @@
         },
         {
           "path": "Runtime/RendererFeatures/OnTilePostProcessPass.cs",
-          "inputNormalizedHashes": [
-            "a6bafe1ac9de8ed318334a960e8875f9541590e3d3d643e4cdc710a98a1bda74"
-          ],
-          "outputNormalizedHash": "77332c80dc9ff28fc9c32303280786a6b7e7f0401a49fab80a2e3c6066853884",
           "operations": [
             {
               "kind": "replace",
               "before": "        internal Material material;\n        internal int shaderPass;\n        internal Vector4 scaleBias;\n        internal bool useXRVisibilityMesh;\n        internal XRPass xr;\n",
               "after": "        internal Material material;\n        internal int shaderPass;\n        internal Vector4 scaleBias = default;\n        internal bool useXRVisibilityMesh;\n        internal XRPass xr;\n",
               "expectedMatches": 1
+            },
+            {
+              "kind": "replace",
+              "before": "internal XRPass xr;",
+              "after": "internal XRPass xr = default;",
+              "expectedMatches": 1
             }
           ]
         },
         {
           "path": "Runtime/Settings/RenderGraphSettings.cs",
-          "inputNormalizedHashes": [
-            "adcbb9e617863bcd749f823d6f7a49ba0d76ce616064eaace5eae2df9cc16112"
-          ],
-          "outputNormalizedHash": "44949db084e355b87b1c33b1ac3f88c6ceac63b5412c869971659de9ccedfd2b",
           "operations": [
             {
               "kind": "replace",
@@ -3030,10 +2365,6 @@
         },
         {
           "path": "Runtime/Settings/URPDefaultVolumeProfileSetting.cs",
-          "inputNormalizedHashes": [
-            "8d01e5d64285f1a56f9b012c4514fe858b64bf422b70fdab0c86c6f6a1cc412d"
-          ],
-          "outputNormalizedHash": "98804ee057df854a7cd56d58e0be91d9cb379e7d088f010b9a5af0b1ac928b8f",
           "operations": [
             {
               "kind": "replace",
@@ -3045,10 +2376,6 @@
         },
         {
           "path": "Runtime/Settings/URPShaderStrippingSetting.cs",
-          "inputNormalizedHashes": [
-            "63bc3cafd10d96e8560952e7050db6f5a381cc79e8892f0bdcec93c009a05b1d"
-          ],
-          "outputNormalizedHash": "9c40c7eaaa08c58702a4ef2a12fbcfc524909e4785658f2bbf86ed10f2694ede",
           "operations": [
             {
               "kind": "replace",
@@ -3060,10 +2387,6 @@
         },
         {
           "path": "Runtime/Settings/URPTerrainShaderSetting.cs",
-          "inputNormalizedHashes": [
-            "84931f6bcf698755aefe5fb711902b6ebe175e0181475751c185cfeef35a2cbb"
-          ],
-          "outputNormalizedHash": "ce0a8c7880f16e68f595c36f8ab58478c5bb6d2cad36934094fd0e268e0f65de",
           "operations": [
             {
               "kind": "replace",
@@ -3075,10 +2398,6 @@
         },
         {
           "path": "Runtime/Tiling/TilingJob.cs",
-          "inputNormalizedHashes": [
-            "23dda2e4d6e5bbdf2a18746458d6a98d820d039fdf0a5401567852eaeb200913"
-          ],
-          "outputNormalizedHash": "d75bc2480374740c1d59f7e676ba84de40d693c39df6ca1e4c8faebfbff7bfe1",
           "operations": [
             {
               "kind": "replace",
@@ -3090,10 +2409,6 @@
         },
         {
           "path": "Runtime/UniversalRenderPipelineGlobalSettings.cs",
-          "inputNormalizedHashes": [
-            "f95cc8ff5caf49b207413dc5d3c32e089f370de41ccbfc35423dc77bdff8e9bb"
-          ],
-          "outputNormalizedHash": "b48b1c817b2b2d6cde7477c2b93e064d5a3e4a27de86812bd6c767d3b27e6ae7",
           "operations": [
             {
               "kind": "replace",
@@ -3105,20 +2420,64 @@
         },
         {
           "path": "package.json",
-          "inputNormalizedHashes": [
-            "c6e945128e0005106ecf104e4f3f0c1e59c3f349cbf4b7e487cc0033ea8958ce"
-          ],
-          "outputNormalizedHash": "f65d4fcb82822a2e9679f6634b95555d2b765a1cbaf727665229a86cc59e25e7",
           "operations": [
             {
               "kind": "replace",
               "before": "  \"name\": \"com.unity.render-pipelines.universal\",\n  \"description\": \"The Universal Render Pipeline (URP) is a prebuilt Scriptable Render Pipeline, made by Unity. URP provides artist-friendly workflows that let you quickly and easily create optimized graphics across a range of platforms, from mobile to high-end consoles and PCs.\",\n  \"version\": \"17.6.0\",\n  \"displayName\": \"Universal Render Pipeline\",\n  \"dependencies\": {\n",
-              "after": "  \"name\": \"com.unity.render-pipelines.universal\",\n  \"description\": \"The Universal Render Pipeline (URP) is a prebuilt Scriptable Render Pipeline, made by Unity. URP provides artist-friendly workflows that let you quickly and easily create optimized graphics across a range of platforms, from mobile to high-end consoles and PCs.\",\n  \"version\": \"17.6.1-geurts.1\",\n  \"displayName\": \"Universal Render Pipeline\",\n  \"dependencies\": {\n",
+              "after": "  \"name\": \"com.unity.render-pipelines.universal\",\n  \"description\": \"The Universal Render Pipeline (URP) is a prebuilt Scriptable Render Pipeline, made by Unity. URP provides artist-friendly workflows that let you quickly and easily create optimized graphics across a range of platforms, from mobile to high-end consoles and PCs.\",\n  \"version\": \"17.6.2-geurts.1\",\n  \"displayName\": \"Universal Render Pipeline\",\n  \"dependencies\": {\n",
               "expectedMatches": 1
             }
-          ],
-          "preparedManifestCanonicalHashes": [
-            "5464c222491ac2a7b300e207517db7566e28e49729817993db728ebb24bcebe9"
+          ]
+        },
+        {
+          "path": "Runtime/RendererFeatures/OnTilePostProcessFeature.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "PostProcessData m_PostProcessData;",
+              "after": "PostProcessData m_PostProcessData = default;",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Runtime/ScriptableRenderer.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "        private class DrawGizmosPassData\n        {\n            public RendererListHandle gizmoRenderList;\n            public TextureHandle color;\n            public TextureHandle depth;\n        };",
+              "after": "        private class DrawGizmosPassData\n        {\n            public RendererListHandle gizmoRenderList = default;\n            public TextureHandle color = default;\n            public TextureHandle depth = default;\n        };",
+              "expectedMatches": 1
+            },
+            {
+              "kind": "replace",
+              "before": "        private class DrawWireOverlayPassData\n        {\n            public RendererListHandle wireOverlayList;\n        };",
+              "after": "        private class DrawWireOverlayPassData\n        {\n            public RendererListHandle wireOverlayList = default;\n        };",
+              "expectedMatches": 1
+            },
+            {
+              "kind": "replace",
+              "before": "        private class BeginXRPassData\n        {\n            internal UniversalCameraData cameraData;\n        };",
+              "after": "        private class BeginXRPassData\n        {\n            internal UniversalCameraData cameraData = default;\n        };",
+              "expectedMatches": 1
+            },
+            {
+              "kind": "replace",
+              "before": "        private class EndXRPassData\n        {\n            public UniversalCameraData cameraData;\n        };",
+              "after": "        private class EndXRPassData\n        {\n            public UniversalCameraData cameraData = default;\n        };",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Runtime/ReflectionProbeManager.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "                if (!wasCached)\n                {\n                    cachedProbe.size = texture.width;",
+              "after": "                if (!wasCached)\n                {\n                    // Preserve the default hash in players; the existing Editor refresh still assigns the observed hash.\n                    cachedProbe.imageContentsHash = default;\n                    cachedProbe.size = texture.width;",
+              "expectedMatches": 1
+            }
           ]
         }
       ]
@@ -3137,10 +2496,6 @@
       "files": [
         {
           "path": "Editor/Data/Nodes/Channel/SwizzleNode.cs",
-          "inputNormalizedHashes": [
-            "2323d2227a140606ce59f032a849cfe548ecfbc4b60956d0b12b0b9071f207f3"
-          ],
-          "outputNormalizedHash": "0adf1e3b6c2f7f8713d00ffde24ac3174a6e7b95e0d43eff741de643afb0b441",
           "operations": [
             {
               "kind": "replace",
@@ -3152,10 +2507,6 @@
         },
         {
           "path": "Editor/Data/Nodes/Input/Gradient/GradientNode.cs",
-          "inputNormalizedHashes": [
-            "a7cde440b314a28e872b3df62c57cc65c66d93630155e87f602ab203d09e1d09"
-          ],
-          "outputNormalizedHash": "8da4a068f9c2add039254e63c14a8edbf6aa77bc1f57c1c95d8e2fc15492af66",
           "operations": [
             {
               "kind": "replace",
@@ -3167,10 +2518,6 @@
         },
         {
           "path": "Editor/Drawing/Controls/GradientControl.cs",
-          "inputNormalizedHashes": [
-            "96cd1fd759d0d971ae0d3c3fc9c4185409eb142a68ff1792e1874822655e2774"
-          ],
-          "outputNormalizedHash": "e7c32bd84bfbd1db2384789cd4ca2c11399e32263df18023c8942451b47695db",
           "operations": [
             {
               "kind": "replace",
@@ -3182,10 +2529,6 @@
         },
         {
           "path": "Editor/Drawing/Inspector/MasterPreviewView.cs",
-          "inputNormalizedHashes": [
-            "b7e6323ab6e13dcd81c6b105eaf186de71903ab8b784fe9b3663638d8b0f0991"
-          ],
-          "outputNormalizedHash": "ee91c19c4313ae1a962acce41d18a297d30b27e82c8acc898756a69b65ccb206",
           "operations": [
             {
               "kind": "replace",
@@ -3197,10 +2540,6 @@
         },
         {
           "path": "Editor/Drawing/SearchWindowProvider.cs",
-          "inputNormalizedHashes": [
-            "51955ff2499d5960aaf5567b21c15fad2b7c8a1be4b7596d2f0b73fd28dfd191"
-          ],
-          "outputNormalizedHash": "ce3d0d013a6843b5a9ddf98437155dbd767fcf1d65e6eecbf27ccade321622ef",
           "operations": [
             {
               "kind": "replace",
@@ -3212,10 +2551,6 @@
         },
         {
           "path": "Editor/Drawing/Views/PropertySheet.cs",
-          "inputNormalizedHashes": [
-            "360c96e843de4aa2aca9da1126ec0acf93ed93ad16cea0cb050eedda2d8a22e6"
-          ],
-          "outputNormalizedHash": "fe313727227601173fec66cedc46ee0060eee0ccc482463000adab56d7abdf20",
           "operations": [
             {
               "kind": "replace",
@@ -3227,10 +2562,6 @@
         },
         {
           "path": "Editor/Drawing/Views/ReorderableSlotListView.cs",
-          "inputNormalizedHashes": [
-            "3a4d73f33ef56cd15d35fe74b58d3c172c869c78d6e78089c2bd1d4132e3c8e9"
-          ],
-          "outputNormalizedHash": "c925e63b88afe76cce52adf3cd4dc05d1ebc5d36015cc434a2fcb9f77a6f4996",
           "operations": [
             {
               "kind": "replace",
@@ -3242,10 +2573,6 @@
         },
         {
           "path": "Editor/Drawing/Views/ReorderableTextListView.cs",
-          "inputNormalizedHashes": [
-            "dcdeb9edb53b514db9df032cf53bedd9f3f3d242b68795a7dab812d24e42a9d0"
-          ],
-          "outputNormalizedHash": "53135139b73d6dcf548cc56783c7558b142073555e868b673fa55b9f5beb994f",
           "operations": [
             {
               "kind": "replace",
@@ -3257,10 +2584,6 @@
         },
         {
           "path": "Editor/Drawing/Views/ShaderGroup.cs",
-          "inputNormalizedHashes": [
-            "9e677fb782d3d9a895ceb9556e655b5306f981a6bae09be51e8eae4b76660ac9"
-          ],
-          "outputNormalizedHash": "0f55d2e833b63b98382cc4b801a7e17b0e06dd364f965640244a170c4a5fb1e8",
           "operations": [
             {
               "kind": "replace",
@@ -3272,10 +2595,6 @@
         },
         {
           "path": "Editor/Importers/ShaderSubGraphImporter.cs",
-          "inputNormalizedHashes": [
-            "c8b5d0fd9fb5199fa234edfb0390edcda522f2256b1b738c29e50c45a4f63de2"
-          ],
-          "outputNormalizedHash": "a1614ae28086a2cd6ab32ae6be82a604bb89e59e119ddb903b154c1df37f2933",
           "operations": [
             {
               "kind": "replace",
@@ -3287,10 +2606,6 @@
         },
         {
           "path": "Editor/ProviderSystem/Model/ProviderNode.cs",
-          "inputNormalizedHashes": [
-            "a88401861886ae9d92cc28e43ec57e481b07c6fda3316b5147817270a11a3f24"
-          ],
-          "outputNormalizedHash": "2e820aa2ceecb0b3ac1e873d798b7b678c9c254c4585193e49030194650bdbd0",
           "operations": [
             {
               "kind": "replace",
@@ -3302,10 +2617,6 @@
         },
         {
           "path": "package.json",
-          "inputNormalizedHashes": [
-            "668d2be8d03f0d8b1158e9b1f5ffa37e8a868aae0162c9b9cfca0c8de64d9ccc"
-          ],
-          "outputNormalizedHash": "617882541d4c085658203d9348a2aec713a9f28ab3fbad5e8cddbcdea4f7a00f",
           "operations": [
             {
               "kind": "replace",
@@ -3313,9 +2624,6 @@
               "after": "  \"name\": \"com.unity.shadergraph\",\n  \"description\": \"The Shader Graph package adds a visual Shader editing tool to Unity. You can use this tool to create Shaders in a visual way instead of writing code. Specific render pipelines can implement specific graph features. Currently, both the High Definition Rendering Pipeline and the Universal Rendering Pipeline support Shader Graph.\",\n  \"version\": \"17.6.1-geurts.1\",\n  \"displayName\": \"Shader Graph\",\n  \"dependencies\": {\n",
               "expectedMatches": 1
             }
-          ],
-          "preparedManifestCanonicalHashes": [
-            "fae1e24b283f8c97b474f90933a8ee23df333d1dcced7b481f65e8704c172c64"
           ]
         }
       ]

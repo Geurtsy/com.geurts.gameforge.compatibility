@@ -3,7 +3,6 @@ using System;
 using System.IO;
 using System.Linq;
 using System.Reflection;
-using System.Security.Cryptography;
 using Geurts.GameForge.Compatibility.Editor;
 using UnityEditor;
 using UnityEditor.PackageManager;
@@ -37,15 +36,11 @@ public static class AutomaticRepairLifecycleProbe
         EditorApplication.QueuePlayerLoopUpdate();
     }
 
-    /// <summary>Hashes a complete private test tree including metadata, independent of native compiler suppression policy.</summary>
+    /// <summary>Observes complete private test membership, sizes and modification times, independent of native compiler suppression policy.</summary>
     private static string Fingerprint(string root, bool metadataOnly = false)
     {
-        using (var hash = SHA256.Create())
-        {
-            var files = Directory.GetFiles(root, "*", SearchOption.AllDirectories).Where(path => !metadataOnly || path.EndsWith(".meta", StringComparison.Ordinal)).OrderBy(path => path, StringComparer.Ordinal);
-            string text = string.Join("\n", files.Select(path => path.Substring(root.Length) + "|" + BitConverter.ToString(hash.ComputeHash(File.ReadAllBytes(path)))));
-            return BitConverter.ToString(hash.ComputeHash(System.Text.Encoding.UTF8.GetBytes(text)));
-        }
+        var files = Directory.GetFiles(root, "*", SearchOption.AllDirectories).Where(path => !metadataOnly || path.EndsWith(".meta", StringComparison.Ordinal)).OrderBy(path => path, StringComparer.Ordinal);
+        return string.Join("\n", files.Select(path => path.Substring(root.Length) + "|" + new FileInfo(path).Length + ":" + File.GetLastWriteTimeUtc(path).Ticks));
     }
 
     /// <summary>Observes the service's owned work fields without changing its normal trigger behavior.</summary>
@@ -157,16 +152,12 @@ public static class AutomaticRepairLifecycleProbe
         EditorApplication.Exit(passed ? 0 : 1);
     }
 
-    /// <summary>Binds the native workflow to exact code, profile and stylesheet bytes, excluding subsequently authored evidence.</summary>
+    /// <summary>Binds the native workflow to code, profile and stylesheet file observations, excluding subsequently authored evidence.</summary>
     private static string RuntimeFingerprint()
     {
         string package = PackageInfo.FindForAssembly(typeof(CompatibilityPreflight).Assembly).resolvedPath;
-        using (var algorithm = SHA256.Create())
-        {
-            var paths = Directory.GetFiles(Path.Combine(package, "Editor"), "*.cs", SearchOption.AllDirectories).Concat(Directory.GetFiles(Path.Combine(package, "Styles"), "*.uss")).Concat(new[] { Path.Combine(package, "Profiles", "CompatibilityProfiles.json") }).OrderBy(path => path, StringComparer.Ordinal);
-            string text = string.Join("\n", paths.Select(path => path.Substring(package.Length).Replace('\\', '/') + "|" + BitConverter.ToString(algorithm.ComputeHash(File.ReadAllBytes(path)))));
-            return BitConverter.ToString(algorithm.ComputeHash(System.Text.Encoding.UTF8.GetBytes(text)));
-        }
+        var paths = Directory.GetFiles(Path.Combine(package, "Editor"), "*.cs", SearchOption.AllDirectories).Concat(Directory.GetFiles(Path.Combine(package, "Styles"), "*.uss")).Concat(new[] { Path.Combine(package, "Profiles", "CompatibilityProfiles.json") }).OrderBy(path => path, StringComparer.Ordinal);
+        return string.Join("\n", paths.Select(path => path.Substring(package.Length).Replace('\\', '/') + "|" + new FileInfo(path).Length + ":" + File.GetLastWriteTimeUtc(path).Ticks));
     }
 
     /// <summary>Private local test configuration; the package does not bundle licensed fixture bodies.</summary>

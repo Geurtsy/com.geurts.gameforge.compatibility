@@ -5,7 +5,6 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Reflection;
-using System.Security.Cryptography;
 using Geurts.GameForge.Compatibility.Editor;
 using UnityEditor;
 using UnityEngine;
@@ -30,15 +29,13 @@ public static class CompatibilityRequirementProbe
     private static void Check(string name, Action action) { try { action(); Report.checks.Add(new CheckResult { name = name, passed = true, detail = "Completed" }); } catch (Exception error) { Report.checks.Add(new CheckResult { name = name, detail = error.ToString() }); } }
     /// <summary>Records native check-time diagnostics without filtering them.</summary>
     private static void Capture(string message, string stack, LogType kind) { if (kind == LogType.Warning || kind == LogType.Error || kind == LogType.Exception || kind == LogType.Assert) Report.diagnostics.Add(kind + ": " + message); }
-    /// <summary>Computes exact raw-file identity for cross-language preparation parity.</summary>
-    private static string Digest(string path) { using (var hash = SHA256.Create()) return BitConverter.ToString(hash.ComputeHash(File.ReadAllBytes(path))).Replace("-", "").ToLowerInvariant(); }
     /// <summary>Compares every source member, including binary/legal/meta files, without reading or writing installed sources.</summary>
     private static void SameTree(string actual, string expected)
     {
         var actualFiles = Directory.GetFiles(actual, "*", SearchOption.AllDirectories).Select(path => path.Substring(actual.TrimEnd(Path.DirectorySeparatorChar).Length + 1)).OrderBy(path => path, StringComparer.Ordinal).ToArray();
         var expectedFiles = Directory.GetFiles(expected, "*", SearchOption.AllDirectories).Select(path => path.Substring(expected.TrimEnd(Path.DirectorySeparatorChar).Length + 1)).OrderBy(path => path, StringComparer.Ordinal).ToArray();
         Require(actualFiles.SequenceEqual(expectedFiles), "Raw golden membership differs");
-        foreach (string relative in actualFiles) Require(Digest(Path.Combine(actual, relative)) == Digest(Path.Combine(expected, relative)), "Raw golden differs: " + relative);
+        foreach (string relative in actualFiles) Require(File.ReadAllBytes(Path.Combine(actual, relative)).SequenceEqual(File.ReadAllBytes(Path.Combine(expected, relative))), "Raw golden differs: " + relative);
     }
     /// <summary>Verifies unknown platform/architecture/target requirements cannot pass the actual policy implementation.</summary>
     private static void RequirementMatrix()

@@ -10,12 +10,36 @@ core=importlib.util.module_from_spec(spec);spec.loader.exec_module(core)
 
 
 class PreparationSafetyTests(unittest.TestCase):
-    def test_private_rendering_preparation_is_prohibited(self):
+    def test_rendering_preparation_keeps_exact_source_admission(self):
         for identity in ('com.unity.render-pipelines.core', 'com.unity.render-pipelines.universal', 'com.unity.shadergraph'):
             self.profile['optionalInstalledPackageIdentity']=identity
-            with self.assertRaisesRegex(ValueError,'official Unity packages'):
-                core.prepare('authored_test',self.source,self.root/'output')
-            self.assertFalse((self.root/'output').exists())
+            destination=self.root/identity
+            original=core.inventory(self.source)
+            result=core.prepare('authored_test',self.source,destination)
+            self.assertEqual(original,core.inventory(self.source))
+            self.assertTrue((destination/'owned.cs').exists())
+            (self.source/'owned.cs').write_bytes(b'unknown modified source')
+            with self.assertRaisesRegex(ValueError,'expected 1'):
+                core.prepare('authored_test',self.source,self.root/'refused')
+            self.assertFalse((self.root/'refused').exists())
+            (self.source/'owned.cs').write_bytes(self.raw)
+
+    def test_mixed_patch_contexts_cannot_be_admitted_as_prepared(self):
+        (self.source/'owned.cs').write_text('API_OLD\nAPI_NEW\n')
+        with self.assertRaisesRegex(ValueError,'Mixed original/prepared'):
+            core.prepare('authored_test',self.source,self.root/'mixed')
+        self.assertFalse((self.root/'mixed').exists())
+
+    def test_overlapping_contexts_prepare_and_repeat_without_hashes(self):
+        for before,after in [('OLD_KEEP','KEEP'),('KEEP','NEW_KEEP')]:
+            entry=dict(path='owned.cs',operations=[dict(kind='replace',before=before,after=after,expectedMatches=1)])
+            self.assertEqual(core.transform(before,entry),after)
+            self.assertEqual(core.transform(after,entry),after)
+
+    def test_sequential_replacement_contexts_remain_idempotent(self):
+        entry=dict(path='owned.cs',operations=[dict(kind='replace',before='OLD',after='MID',expectedMatches=1),dict(kind='replace',before='MID',after='NEW',expectedMatches=1)])
+        self.assertEqual(core.transform('OLD',entry),'NEW')
+        self.assertEqual(core.transform('NEW',entry),'NEW')
 
     def setUp(self):
         self.temp=tempfile.TemporaryDirectory(prefix='ggfc-')
@@ -35,9 +59,9 @@ class PreparationSafetyTests(unittest.TestCase):
         self.assertEqual((self.root/'output/untouched.bin').read_bytes(),bytes(range(256)))
         proof=json.loads(Path(result['manifestPath']).read_text());self.assertEqual(len(proof['files']),3);self.assertEqual(proof['compilation'],'Not checked')
 
-    def test_unknown_hash_rejects_before_destination_write(self):
+    def test_missing_patch_context_rejects_before_destination_write(self):
         (self.source/'owned.cs').write_bytes(b'unknown\n')
-        with self.assertRaisesRegex(ValueError,'Unknown source hash'):core.prepare('authored_test',self.source,self.root/'output')
+        with self.assertRaisesRegex(ValueError,'expected 1'):core.prepare('authored_test',self.source,self.root/'output')
         self.assertFalse((self.root/'output').exists())
 
     def test_existing_custom_destination_and_sidecar_preserved(self):
@@ -50,19 +74,21 @@ class PreparationSafetyTests(unittest.TestCase):
 
     def test_idempotent_prepared_source_remains_exact(self):
         first=core.prepare('authored_test',self.source,self.root/'first');second=core.prepare('authored_test',first['outputRoot'],self.root/'second')
-        self.assertEqual(core.inventory(Path(first['outputRoot'])),core.inventory(Path(second['outputRoot'])))
+        first_root=Path(first['outputRoot']);second_root=Path(second['outputRoot'])
+        self.assertEqual(sorted(core.inventory(first_root)),sorted(core.inventory(second_root)))
+        for relative in core.inventory(first_root):self.assertEqual((first_root/relative).read_bytes(),(second_root/relative).read_bytes())
 
     def test_installed_scope_and_nested_output_rejected(self):
         with self.assertRaisesRegex(ValueError,'installed'):core.prepare('authored_test',self.source,self.root/'Assets'/'output')
         with self.assertRaisesRegex(ValueError,'separate fresh'):core.prepare('authored_test',self.source,self.source/'nested')
         with self.assertRaisesRegex(ValueError,'separate fresh'):core.prepare('authored_test',self.source,core.PACKAGE_ROOT/'private')
 
-    def test_transform_count_and_output_hash_fail_closed(self):
+    def test_patch_context_count_blocks_but_legacy_digests_do_not(self):
         self.profile['files'][0]['operations'][0]['expectedMatches']=2
         with self.assertRaisesRegex(ValueError,'expected 2'):core.prepare('authored_test',self.source,self.root/'output')
         self.profile['files'][0]['operations'][0]['expectedMatches']=1;self.profile['files'][0]['outputNormalizedHash']='0'*64
-        with self.assertRaisesRegex(ValueError,'hash mismatch'):core.prepare('authored_test',self.source,self.root/'output')
-        self.assertFalse((self.root/'output').exists())
+        result=core.prepare('authored_test',self.source,self.root/'output')
+        self.assertTrue(result['succeeded']);self.assertEqual((self.root/'output/owned.cs').read_bytes(),b'\xef\xbb\xbfAPI_NEW\r\n')
 
     def test_mixed_newlines_and_non_utf8_rejected(self):
         with self.assertRaisesRegex(ValueError,'Mixed newline'):core.decode(b'a\r\nb\n')

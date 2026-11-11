@@ -25,7 +25,7 @@ namespace Geurts.GameForge.Compatibility.Editor
         public string[] preparedManifestCanonicalHashes;
     }
 
-    /// <summary>Exact paired source/output hashes for a distribution's metadata-preserving variant.</summary>
+    /// <summary>Legacy digest metadata retained for older profile readers; ignored by admission.</summary>
     [Serializable]
     public sealed class CompatibilityHashVariant
     {
@@ -33,7 +33,7 @@ namespace Geurts.GameForge.Compatibility.Editor
         public string outputNormalizedHash;
     }
 
-    /// <summary>A versioned compatibility recipe with exact source hashes, scope and licensing boundary.</summary>
+    /// <summary>A versioned compatibility recipe with versioned patch contexts, scope and licensing boundary.</summary>
     [Serializable]
     public sealed class CompatibilityProfile
     {
@@ -62,7 +62,7 @@ namespace Geurts.GameForge.Compatibility.Editor
         public string RequiredNativeTarget { get; internal set; }
     }
 
-    /// <summary>Fresh native platform/target observations for one source profile; source hashes and compiler qualification remain separate.</summary>
+    /// <summary>Fresh native platform/target observations for one source profile; source preparation and compiler qualification remain separate.</summary>
     public sealed class CompatibilityNativeRequirementReport
     {
         public bool Satisfied { get; internal set; }
@@ -110,7 +110,7 @@ namespace Geurts.GameForge.Compatibility.Editor
     [Serializable]
     internal sealed class CompatibilityPreparationManifest
     {
-        public int formatVersion = 1;
+        public int formatVersion = 2;
         public string profileId;
         public string sourceRoot;
         public string outputRoot;
@@ -128,7 +128,7 @@ namespace Geurts.GameForge.Compatibility.Editor
     internal sealed class CompatibilityPreparedFile
     {
         public string path;
-        public string inputRawHash;
-        public string outputRawHash;
+        public string inputStamp;
+        public string outputStamp;
     }
 }

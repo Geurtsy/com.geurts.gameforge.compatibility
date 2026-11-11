@@ -1,0 +1,74 @@
+{
+  "packageVersion": "0.2.0",
+  "unityVersions": [
+    "6000.6.3f1",
+    "6000.6.8f1"
+  ],
+  "unityVersion": "6000.6.8f1",
+  "publicationReady": true,
+  "scope": "Independent core on minimum Editor and licensed dependency fixture on the current consumer Editor; exact automatic QC/UPM import, pause/resume, reintroduction and reload workflow. This is not live consumer or game/player/native-service certification.",
+  "evidence": [
+    {
+      "path": "Documentation~/Evidence/Automatic020/Native663Tests.xml",
+      "sha256": "1ab9161a360c50bbc803e33ff1c4d911bef400704761ade5a1fc932b4e1a5d0e"
+    },
+    {
+      "path": "Documentation~/Evidence/Automatic020/Native668LicensedTests.xml",
+      "sha256": "603b3eddd60ec2827c1a8f25b2716ceee531c46d2268cadbeb96f4dd0bc59d1a"
+    },
+    {
+      "path": "Documentation~/Evidence/Automatic020/Compiler663.json",
+      "sha256": "a0d93f166b189223d98a753e2a5597fd312652dceb86d88c67034547b8755e20"
+    },
+    {
+      "path": "Documentation~/Evidence/Automatic020/Compiler668Licensed.json",
+      "sha256": "91a926c998c3f248c2f9bad13eef05a80605f2d94bd039b06132cbe3c11eab16"
+    },
+    {
+      "path": "Documentation~/Evidence/Automatic020/NativeWorkflow668.json",
+      "sha256": "626f1c51eb5a7e1f12cf0eb3f5cd41db5491ffeeace0a773b46df0cb1c5e6a29"
+    },
+    {
+      "path": "Documentation~/Evidence/Automatic020/HostTests.json",
+      "sha256": "bf655b534f91672b4bbf1d848abb2da0c29e74aad4dc937e6c6ce717d564c241"
+    },
+    {
+      "path": "Documentation~/Evidence/Automatic020/FirstInstallNegativeControl.json",
+      "sha256": "2b42b8e7815412452c04ba54c2d2a9c91f8d268cb18d6f96187bab508d853e47"
+    },
+    {
+      "path": "Documentation~/Evidence/Automatic020/Worker39776.json",
+      "sha256": "cc8f656090497c2be4a9761557f10f100ee6f88a4a8f7334996b4bd779078232"
+    },
+    {
+      "path": "Documentation~/Evidence/Automatic020/Worker54044.json",
+      "sha256": "a0c11ffb10ccc36c7e91daf6458d4fc0543f8796655344507e690675448ffeac"
+    },
+    {
+      "path": "Documentation~/Evidence/Automatic020/Worker69696.json",
+      "sha256": "ac56cf23384fa47f14ad28d0fda49aaffb520dfaab01577b60cda6603a51e69a"
+    },
+    {
+      "path": "Documentation~/Evidence/Automatic020/Worker73960.json",
+      "sha256": "3c2570dbc46119e1878fc743e2d8590a45b5d1ff3a1d4fc3b653479c6026d853"
+    },
+    {
+      "path": "Documentation~/Evidence/Automatic020/native-ui-wide-final.jpg",
+      "sha256": "437e523bbd489e4312130f8780b895e999956424e1ea459494e9c565a5c6cc56"
+    },
+    {
+      "path": "Documentation~/Evidence/Automatic020/native-ui-narrow-final.jpg",
+      "sha256": "069a57389588337791c08569a97ad1d8c513cc493044fb0bdd073ee8a857e841"
+    },
+    {
+      "path": "Documentation~/Evidence/Automatic020/Summary.json",
+      "sha256": "dc860022ba0e8e5803a803763c9454bfcae3b910323476aaf717e9ba31a6cb65"
+    }
+  ],
+  "historicalEvidence": "Documentation~/Evidence/Validation011.json",
+  "unverified": [
+    "Live Dreadvault installation/adoption",
+    "Full game/player/shader/network/Steam/native-service acceptance",
+    "First installation while unrelated compiler errors prevent any new Editor domain from loading"
+  ]
+}
