@@ -1,0 +1,27 @@
+{
+  "packageVersion": "0.4.0",
+  "nativePreparation": {
+    "profiles": 2,
+    "fishNetMembers": 2016,
+    "steamworksMembers": 284,
+    "rawHostNativeParity": true,
+    "originalFileObservationsUnchanged": true,
+    "existingOutputPreserved": true
+  },
+  "hostTests": {
+    "passed": 21,
+    "failed": 0
+  },
+  "compilerQualification": {
+    "diagnosticPolicyVersion": "native-default-diagnostics-v1",
+    "inputsUnchanged": true,
+    "diagnosticPolicyCopiesUnchanged": true,
+    "scope": "Every discovered source-bearing native Csc response, default compiler/analyzer diagnostic severity restored only in private copies; actual native flags/policy inputs remain unchanged",
+    "inputObservation": "file-size-and-mtime; no content-hash validation",
+    "diagnostics": 0,
+    "assemblies": 84,
+    "inputs": 5101,
+    "privateFullReport": "Task-owned compiler-qualification/qualification.json; private source inventories are not distributed."
+  },
+  "testedSourceCommit": "0d23722d5f079fb7c592d72c5339392fe339433a"
+}

@@ -15,7 +15,8 @@
     "Documentation~/PrivateFishNetOwner.md"
   ],
   "historicalDocuments": [
-    "Documentation~/Validation.0.2.0.json"
+    "Documentation~/Validation.0.2.0.json",
+    "Documentation~/Validation.0.3.0.json"
   ],
   "examples": [],
   "integrationRecipes": []

@@ -1,110 +1,87 @@
 {
   "schemaVersion": "1.0.0",
   "packageId": "com.geurts.gameforge.compatibility",
-  "packageVersion": "0.3.0",
+  "packageVersion": "0.4.0",
   "publicationReady": true,
-  "recordedUtc": "2026-11-11T04:55:47.858061+00:00",
-  "documentationAuthorityCommit": "5cebb3dbaee26a717e4fe3bae2630cb26f3a5bea",
+  "recordedUtc": "2026-11-11T14:33:19.587569+00:00",
+  "documentationAuthorityCommit": "3c0c8bfa79da2c1d15ef5b34472bcb2230fde309",
   "unityVersion": "6000.6.3f1",
-  "testedSourceCommit": "c5deef57420c70790261ad61fd3638cbbf623f62",
+  "testedSourceCommit": "0d23722d5f079fb7c592d72c5339392fe339433a",
   "testedPackageSources": {
-    "com.geurts.gameforge.compatibility": "https://github.com/Geurtsy/com.geurts.gameforge.compatibility.git#c5deef57420c70790261ad61fd3638cbbf623f62",
-    "com.geurts.gameforge.god": "https://github.com/Geurtsy/com.geurts.gameforge.god.git#694ed3c68456f3162113cb0d24af0934d84d7733",
-    "com.geurts.gameforge.multiplayer": "https://github.com/Geurtsy/GeurtsGameForge.git?path=Packages/com.geurts.gameforge.multiplayer#2bce9aa337a964ba3501853378d86c1eb49e9bc7",
-    "com.geurts.gameforge.steam": "https://github.com/Geurtsy/com.geurts.gameforge.steam.git#e3ed838c7e2b01c0049d4b03b89f506bfe626c26",
-    "com.geurts.gameforge.bigbang": "https://github.com/Geurtsy/GeurtsGameForgeBigBang.git#04d5d48eddeca865223bc7dc61e94dd9a7b7e248"
+    "com.geurts.gameforge.compatibility": "https://github.com/Geurtsy/com.geurts.gameforge.compatibility.git#0d23722d5f079fb7c592d72c5339392fe339433a",
+    "com.geurts.gameforge.god": "https://github.com/Geurtsy/com.geurts.gameforge.god.git#b821550344bc3635f162fb0ab0fd82834a4c307d",
+    "com.geurts.gameforge.multiplayer": "https://github.com/Geurtsy/GeurtsGameForge.git?path=Packages/com.geurts.gameforge.multiplayer#cb16f272532472db8393ddbc7eb0bdb197d337b5"
   },
-  "passed": 28,
+  "passed": 2,
   "failed": 0,
   "skipped": 0,
-  "passedTests": [
-    "Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests.AddedUnreviewedPreparedMemberBlocksAdoption",
-    "Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests.AdditionalManifestPropertyIsPreservedDuringPreparation",
-    "Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests.AlreadyCompatibleCreatesNoWorkspace",
-    "Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests.AttemptKeyChangesWithSourceBytes",
-    "Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests.BriefStateReaderAllowsBoundedPreferenceWrite",
-    "Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests.ConcurrentSourceChangeBlocksAdoption",
-    "Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests.InterruptedReadOnlyCheckRecoversCompatibleSource",
-    "Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests.InterruptedWriteAttemptStillNeedingRepairDoesNotAutomaticallyWrite",
-    "Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests.LegacyCacheDigestDoesNotGatePreparation",
-    "Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests.LicensedAdoptionRetainsMetadataAndOriginals",
-    "Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests.MissingPatchContextCreatesNoPreparedCopyAndPreservesUserEdit",
-    "Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests.MixedPatchContextsAreRefusedBeforeWriting",
-    "Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests.ModifiedPreparedCopyBlocksAdoption",
-    "Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests.OverlappingPatchContextsRemainIdempotent(\"OLD_KEEP\",\"KEEP\")",
-    "Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests.OverlappingPatchContextsRemainIdempotent(\"KEEP\",\"NEW_KEEP\")",
-    "Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests.PreparationPreservesBomAndNewlines",
-    "Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests.PreparationPreservesInstalledSourcesAndUnrelatedBinary",
-    "Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests.RenderingPackagesRejectUnreviewedExports(\"unity_render_pipelines_core_17_6_0_unity66\")",
-    "Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests.RenderingPackagesRejectUnreviewedExports(\"unity_render_pipelines_universal_17_6_0_unity66\")",
-    "Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests.RenderingPackagesRejectUnreviewedExports(\"unity_shadergraph_17_6_0_unity66\")",
-    "Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests.ReviewedManifestFormattingVariantPreparesWithoutDroppingFields",
-    "Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests.SequentialReplacementContextsRemainIdempotent",
-    "Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests.UnknownManualProfileReturnsReport",
-    "Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests.UnsafeProfileMemberIsRejected(\"../Reviewed.cs\")",
-    "Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests.UnsafeProfileMemberIsRejected(\"C:/Reviewed.cs\")",
-    "Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests.UnsafeProfileMemberIsRejected(\"CON.cs\")",
-    "Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests.WindowToggleUpdatesAutomaticPreference",
-    "Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests.WrongProjectAssetsRootBlocksAdoption"
-  ],
-  "examplesCompiled": true,
+  "passedTests": [],
+  "examplesCompiled": false,
   "integrationRecipes": [],
   "compilerQualification": {
     "diagnosticPolicyVersion": "native-default-diagnostics-v1",
-    "diagnostics": 0,
-    "assemblies": 156,
-    "inputs": 5495,
     "inputsUnchanged": true,
     "diagnosticPolicyCopiesUnchanged": true,
-    "inputObservation": "file-size-and-mtime; no content-hash validation",
     "scope": "Every discovered source-bearing native Csc response, default compiler/analyzer diagnostic severity restored only in private copies; actual native flags/policy inputs remain unchanged",
-    "privateFullReport": "Task evidence strict-current-minimum/qualification.json; private paths and licensed input inventories are not redistributed."
+    "inputObservation": "file-size-and-mtime; no content-hash validation",
+    "diagnostics": 0,
+    "assemblies": 84,
+    "inputs": 5101,
+    "privateFullReport": "Task-owned compiler-qualification/qualification.json; private source inventories are not distributed."
   },
   "visualChecks": {
     "required": false,
-    "performed": false,
-    "policy": "Current Commandments prohibit visual checks; earlier private captures are not current acceptance evidence."
+    "performed": false
   },
   "unverified": [
-    "Real native Steam/FishySteamworks account/AppID/device acceptance, overlay and customer distribution; local/injected tests do not establish them.",
-    "Other scripting backends, platforms, editors or rendering features beyond the recorded source/native compilation and focused workflows."
+    "Real native Steam/account/AppID/device/overlay and distribution behavior.",
+    "Windows player builds, IL2CPP and other Editors were not rerun for this dependency-installation change.",
+    "A physical click through the God window was not performed; nonvisual tests execute the same controller with frozen metadata and controlled dispatch."
   ],
+  "dependencies": {
+    "fishNet": {
+      "release": "4.7.3",
+      "upmVersion": "4.7.2",
+      "commit": "73f30cf2425dc808a4f463f0a233d386010810b3",
+      "preparedVersion": "4.7.3-geurts.1"
+    },
+    "fishySteamworks": {
+      "release": "4.1.1",
+      "commit": "21e858249249e2c322365fe9fefbe865f290b0d9",
+      "included": true
+    },
+    "steamworksNet": {
+      "release": "2025.165.0",
+      "sdk": "1.65",
+      "commit": "ea51b029a5dbcb47a99d3c1fac930b811672ed32",
+      "preparedVersion": "2025.165.1-geurts.1"
+    }
+  },
+  "selectionPolicy": "Newest verified compatible stable releases; unqualified newer upstream versions are reported and not installed.",
+  "rejectedLatest": {
+    "fishNet": "4.7.4",
+    "reason": "Official Yak transport references missing IterateIncoming, SendToServer, SendToClient and OnLocalServerConnectionState members; actual native import failed."
+  },
+  "nativePreparation": {
+    "profiles": 2,
+    "fishNetMembers": 2016,
+    "steamworksMembers": 284,
+    "rawHostNativeParity": true,
+    "originalFileObservationsUnchanged": true,
+    "existingOutputPreserved": true
+  },
   "hostTests": {
-    "passed": 29,
+    "passed": 21,
     "failed": 0
   },
   "profileInventory": {
-    "profiles": 23,
-    "members": 191
-  },
-  "nativePreparation": {
-    "editor": "6000.6.3f1",
-    "packageSource": "com.geurts.gameforge.compatibility@https://github.com/Geurtsy/com.geurts.gameforge.compatibility.git#c5deef57420c70790261ad61fd3638cbbf623f62",
-    "nativeObservation": "",
-    "checks": [
-      {
-        "name": "Raw native Prepare unity_render_pipelines_core_17_6_0_unity66",
-        "passed": true,
-        "detail": "Completed"
-      },
-      {
-        "name": "Raw native Prepare unity_render_pipelines_universal_17_6_0_unity66",
-        "passed": true,
-        "detail": "Completed"
-      }
-    ],
-    "diagnostics": [],
-    "passed": true
-  },
-  "renderingVersions": {
-    "original": "17.6.0",
-    "core": "17.6.2-geurts.1",
-    "urp": "17.6.2-geurts.1",
-    "shaderGraph": "17.6.1-geurts.1"
+    "profiles": 25,
+    "members": 307
   },
   "evidence": [
     {
-      "path": "Documentation~/Evidence/OwnSourceCompile0.3.0.json"
+      "path": "Documentation~/Evidence/LatestDependencies0.4.0.json",
+      "scope": "Exact native preparation and compiler/source profile summary"
     }
   ]
 }
