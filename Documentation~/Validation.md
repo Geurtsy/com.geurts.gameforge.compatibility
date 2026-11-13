@@ -1,5 +1,11 @@
 # Validation status
 
+## Compiler qualification 0.5.0
+
+Bounded concurrent qualification retains all native source/reference/analyzer inputs, default diagnostic severity, warning4/warnings-as-errors, private output identity and final input observations. New host failure/race cases and a matched real compiler closure comparison are recorded in Validation/CompilerPerformance. Prior C# and compatibility-profile behavior remains bound to its original evidence; only the package version literal changes in Editor code.
+
+A single Windows Unity 6000.6.8f1 serial-then-parallel comparison on the same stopped candidate checked 107 assemblies and 6317 unique inputs with zero diagnostics and identical compiler arguments. Qualification took 314.12s versus 106.73s; native original capture took 81.62s versus 4.82s for 213 files with identical manifests. Filesystem warmth and host load may affect timing; this does not measure a whole Unity rebuild or guarantee every queue request duration.
+
 ## Input System Player 0.4.2
 
 Core 17.6.0 prepares as 17.6.3-geurts.1. The exact multiplier InputAction field keeps its name, type, location and null default; all registration/use callbacks remain. An internal borrowed diagnostic getter keeps the field meaningful when rendering-debugger UI is compiled out. No feature, warning or dependency input is excluded. Host preparation and three malformed-source controls pass; native public Prepare matches all 3107 raw host output members with retained metadata. The real Windows x64 Development Mono High-stripping build has zero warnings/errors, and all 144 actual source-bearing compiler responses pass default-diagnostic qualification with unchanged inputs and zero diagnostics. Prior results below retain their original inputs and scope.

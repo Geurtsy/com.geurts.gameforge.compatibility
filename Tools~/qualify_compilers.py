@@ -1,6 +1,7 @@
 """Qualify every actual native C# response with unsuppressed copied responses, never editing Unity caches."""
 from __future__ import annotations
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 import json
 import os
@@ -8,6 +9,7 @@ from pathlib import Path
 import re
 import subprocess
 import sys
+import time
 import xml.etree.ElementTree as element_tree
 import compatibility as core
 
@@ -143,7 +145,11 @@ def copied_lines(record, destination):
     return result,removed
 
 
-def qualify(project_root, unity_editor, destination, timeout_seconds=1200):
+def qualify(project_root, unity_editor, destination, timeout_seconds=1200, workers=None):
+    """Compile the complete observed closure in independent private output folders."""
+    if workers is not None and (type(workers) is not int or workers < 1):
+        raise ValueError('Positive compiler worker count required')
+    started=time.monotonic()
     project=core.checked(project_root);output=core.checked(destination);editor=core.checked(unity_editor)
     core.reject_installed(output)
     if output.exists() or output==project or output.is_relative_to(project) or output==core.PACKAGE_ROOT or output.is_relative_to(core.PACKAGE_ROOT):
@@ -153,7 +159,11 @@ def qualify(project_root, unity_editor, destination, timeout_seconds=1200):
     if not dotnet.is_file() or len(compilers)!=1:raise ValueError('Expected one assigned Unity SDK/C# compiler; unsupported SDK layout, no global compiler fallback')
     compiler=compilers[0];records=discover(project);inputs={};results=[]
     def add(path):
-        path=core.checked(path if Path(path).is_absolute() else project/path)
+        path=Path(os.path.abspath(path if Path(path).is_absolute() else project/path))
+        # References recur across many assemblies. Observe each unique input
+        # before work starts, then validate every unique path again after work.
+        if str(path) in inputs:return str(path)
+        path=core.checked(path)
         if not path.is_file():raise ValueError('Native input missing: '+str(path))
         if str(path) not in inputs:inputs[str(path)]=core.stamp(path)
         return str(path)
@@ -165,10 +175,13 @@ def qualify(project_root, unity_editor, destination, timeout_seconds=1200):
             option=line.strip();match=INPUT.match(option)
             if match:record['inputPaths'].append(add(argument_path(option[match.end():])))
         for path in policy_inputs(record):record['inputPaths'].append(add(path))
+    worker_count=min(len(records), workers if workers is not None else max(1,min(4,(os.cpu_count() or 1)//2)))
+    inventory_seconds=time.monotonic()-started
     output.mkdir(parents=True,exist_ok=False)
-    report=dict(formatVersion=2,inputObservation="file-size-and-mtime; no content-hash validation",diagnosticPolicyVersion=DIAGNOSTIC_POLICY_VERSION,startedUtc=datetime.now(timezone.utc).isoformat(),project=str(project),unityEditor=str(editor),compiler=str(compiler),scope='Every discovered source-bearing native Csc response, default compiler/analyzer diagnostic severity restored only in private copies; actual native flags/policy inputs remain unchanged',nativeResponseCount=len(records),nativeInvocationDefaults=['/noconfig','/nostdlib+'],inputs=inputs,assemblies=results,passed=False,inputsUnchanged=False,diagnosticPolicyCopiesUnchanged=False)
+    report=dict(formatVersion=2,inputObservation="file-size-and-mtime; no content-hash validation",diagnosticPolicyVersion=DIAGNOSTIC_POLICY_VERSION,startedUtc=datetime.now(timezone.utc).isoformat(),project=str(project),unityEditor=str(editor),compiler=str(compiler),scope='Every discovered source-bearing native Csc response, default compiler/analyzer diagnostic severity restored only in private copies; actual native flags/policy inputs remain unchanged',nativeResponseCount=len(records),nativeInvocationDefaults=['/noconfig','/nostdlib+'],parallelWorkers=worker_count,inputs=inputs,assemblies=results,passed=False,inputsUnchanged=False,diagnosticPolicyCopiesUnchanged=False)
     try:
-        for index,record in enumerate(records):
+        def compile_record(item):
+            index,record=item;assembly_started=time.monotonic()
             folder=core.checked(output/(f'{index:04d}-'+record['path'].stem));folder.mkdir()
             lines,removed=copied_lines(record,folder);copied=folder/'qualification.rsp';copied.write_text('\n'.join(lines)+'\n',encoding='utf-8')
             command=[str(dotnet),str(compiler),'/noconfig','/nostdlib+','@'+str(copied)]
@@ -179,21 +192,28 @@ def qualify(project_root, unity_editor, destination, timeout_seconds=1200):
                 log='Compiler timeout: '+str(error);exit_code=-1
             (folder/'compiler.log').write_text(log,encoding='utf-8')
             diagnostics=re.findall(r'(?mi)^.*\b(?:warning|error)\s+[A-Z]+\d+\s*:',log)
-            results.append(dict(assembly=record['path'].stem,nativeResponse=str(record['path']),nativeResponseFiles=[str(path) for path in record['responseFiles']],copiedResponse=str(copied),nativeWarningArguments=removed,diagnosticPolicy=record['diagnosticPolicy'],inputPaths=record['inputPaths'],exitCode=exit_code,diagnosticCount=len(diagnostics)))
-        report['inputsUnchanged']=all(Path(path).is_file() and core.stamp(Path(path))==observed for path,observed in inputs.items())
+            return dict(assembly=record['path'].stem,nativeResponse=str(record['path']),nativeResponseFiles=[str(path) for path in record['responseFiles']],copiedResponse=str(copied),nativeWarningArguments=removed,diagnosticPolicy=record['diagnosticPolicy'],inputPaths=record['inputPaths'],exitCode=exit_code,diagnosticCount=len(diagnostics),durationSeconds=time.monotonic()-assembly_started)
+        # Each private compiler reads the same unchanged native references; no job
+        # consumes another job's private outputs. map retains native record order.
+        with ThreadPoolExecutor(max_workers=worker_count,thread_name_prefix='qualification') as executor:
+            results.extend(executor.map(compile_record,enumerate(records)))
+        report['inputsUnchanged']=all(core.checked(path).is_file() and core.stamp(Path(path))==observed for path,observed in inputs.items())
         report['diagnosticPolicyCopiesUnchanged']=all(Path(policy['copiedPath']).is_file() and core.stamp(Path(policy['copiedPath']))==policy['copiedStamp'] for record in results for policy in record['diagnosticPolicy'] if 'copiedPath' in policy)
         report['passed']=report['inputsUnchanged'] and report['diagnosticPolicyCopiesUnchanged'] and len(results)==len(records) and all(item['exitCode']==0 and item['diagnosticCount']==0 for item in results)
     finally:
         report['finishedUtc']=datetime.now(timezone.utc).isoformat()
+        report['durationSeconds']=time.monotonic()-started
+        report['inventorySeconds']=inventory_seconds
+        report['compilationSeconds']=report['durationSeconds']-inventory_seconds
         (output/'qualification.json').write_text(json.dumps(report,indent=2),encoding='utf-8')
     return report
 
 
 def main():
-    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--project',required=True);parser.add_argument('--unity-editor',required=True);parser.add_argument('--destination',required=True);parser.add_argument('--timeout-seconds',type=int,default=1200);args=parser.parse_args()
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--project',required=True);parser.add_argument('--unity-editor',required=True);parser.add_argument('--destination',required=True);parser.add_argument('--timeout-seconds',type=int,default=1200);parser.add_argument('--workers',type=int,help='Concurrent independent compilers; default uses up to four workers and half the logical CPUs. Use 1 for serial operation.');args=parser.parse_args()
     try:
         if args.timeout_seconds<1:raise ValueError('Positive per-assembly timeout required')
-        report=qualify(args.project,args.unity_editor,args.destination,args.timeout_seconds)
+        report=qualify(args.project,args.unity_editor,args.destination,args.timeout_seconds,args.workers)
         print(json.dumps(dict(passed=report['passed'],assemblies=len(report['assemblies']),diagnostics=sum(item['diagnosticCount'] for item in report['assemblies']),inputsUnchanged=report['inputsUnchanged'],evidence=str(Path(args.destination)/'qualification.json'))));return 0 if report['passed'] else 1
     except Exception as error:
         print(json.dumps(dict(passed=False,error=type(error).__name__+': '+str(error),nativeResponses='Never edited')),file=sys.stderr);return 1

@@ -1,0 +1,6 @@
+{
+  "command": "python -B -m unittest -v test_qualify_compilers",
+  "passed": 11,
+  "failed": 0,
+  "scope": "Eight existing diagnostic-policy/output/discovery checks plus three new concurrency/failure/input-race cases; mock compiler transport with real concurrent workers, real filesystem and independent native compiler comparison."
+}

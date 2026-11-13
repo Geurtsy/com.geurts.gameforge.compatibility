@@ -1,6 +1,6 @@
 # Private source preparation
 
-## Normal automatic flow in 0.4.2
+## Normal automatic flow in 0.5.0
 
 Compatibility checks installed dependencies when Unity opens and packages change. Leave automatic repairs enabled; no executable selection, Python invocation, folder browsing or Apply button is needed. It runs only in idle Edit Mode on the exact reviewed Editor cohort. The Compatibility window shows status, pause and exceptional Retry.
 
@@ -39,6 +39,8 @@ python '<CompatibilityPackage>/Tools~/qualify_compilers.py' --project 'C:/Privat
 The tool never starts Unity or changes native/generated/cache responses. It inventories **every** discovered source-bearing actual Csc response, all source/reference/analyzer/additional-file inputs, sibling rsp2 layers, diagnostic-policy inputs/ruleset includes and the assigned Unity SDK. Only private copies remove NoWarn/warning exceptions and ruleset severity overrides, restoring compiler/analyzer defaults before warning4/warnings-as-errors. Default informational/style suggestions are not promoted into new requirements. Sources, references, analyzers, defines and assembly/output basenames remain intact.
 
 Global analyzerconfig severity overrides are removed in private copies while non-diagnostic generator preferences, BOM/newlines, basename and global priority remain intact. Scoped analyzerconfigs without severity overrides retain their exact native path. Mixed scoped severity/generator policy currently fails closed with the exact path: relocating it could change generator scope, so it is never silently rewritten or ignored. Reports require `diagnosticPolicyVersion: native-default-diagnostics-v1`, per-assembly policy observations and unchanged native/private-policy file membership, size and modification time (not content hashes). Unknown layouts, missing inputs, diagnostics, changed inputs or incomplete coverage fail qualification.
+
+Qualification uses up to four independent compilers by default, capped at half the logical CPUs and the actual response count. `--workers 1` selects serial operation; a positive `--workers N` selects an explicit concurrency budget. Each job reads unchanged native references and writes only its own private outputs. Reports remain in native discovery order, retain every assembly and unchanged-input/policy check, and record `parallelWorkers`, total, inventory and compiler durations. Repeated references share one invocation-local input observation; every unique path is validated again after compilation. No persisted result cache or cross-candidate skip exists. Warnings, timeouts, launch failures, changed inputs and incomplete coverage still fail.
 
 Preserve qualification.json, private response/config copies and full compiler logs. No dependency feature or source/reference/analyzer input is excluded to obtain a pass. See [effective-policy evidence](Evidence/DiagnosticPolicyControls.json); earlier warning-flags-only results establish compiler and enabled-analyzer coverage, not removal of native analyzer severity suppression.
 

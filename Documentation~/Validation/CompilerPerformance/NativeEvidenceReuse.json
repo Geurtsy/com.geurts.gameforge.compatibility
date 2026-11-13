@@ -1,0 +1,82 @@
+{
+  "baseline": "2c38df041284e85736f1ce0d33a6b538f171c298",
+  "scope": "Native C# and assembly declarations unchanged except the package version literal; no native behavior, dependency or profile change.",
+  "files": [
+    {
+      "path": "Editor/CompatibilityAutomaticRepair.cs",
+      "unchanged": true,
+      "only_version_literal_changed": false
+    },
+    {
+      "path": "Editor/CompatibilityAutomaticSources.cs",
+      "unchanged": true,
+      "only_version_literal_changed": false
+    },
+    {
+      "path": "Editor/CompatibilityContracts.cs",
+      "unchanged": true,
+      "only_version_literal_changed": false
+    },
+    {
+      "path": "Editor/CompatibilityPreflight.cs",
+      "unchanged": false,
+      "only_version_literal_changed": true
+    },
+    {
+      "path": "Editor/CompatibilityTransforms.cs",
+      "unchanged": true,
+      "only_version_literal_changed": false
+    },
+    {
+      "path": "Editor/CompatibilityWindow.cs",
+      "unchanged": true,
+      "only_version_literal_changed": false
+    },
+    {
+      "path": "Editor/Geurts.GameForge.Compatibility.Editor.asmdef",
+      "unchanged": true,
+      "only_version_literal_changed": false
+    },
+    {
+      "path": "Editor/SteamCompatibilityTransforms.cs",
+      "unchanged": true,
+      "only_version_literal_changed": false
+    },
+    {
+      "path": "Tools~/AutomaticRepairLifecycleProbe.cs",
+      "unchanged": true,
+      "only_version_literal_changed": false
+    },
+    {
+      "path": "Tools~/CompatibilityAppearanceProbe.cs",
+      "unchanged": true,
+      "only_version_literal_changed": false
+    },
+    {
+      "path": "Tools~/CompatibilityNativeProbe.cs",
+      "unchanged": true,
+      "only_version_literal_changed": false
+    },
+    {
+      "path": "Tools~/CompatibilityRequirementProbe.cs",
+      "unchanged": true,
+      "only_version_literal_changed": false
+    },
+    {
+      "path": "Tools~/CompatibilityWorkerProbe.cs",
+      "unchanged": true,
+      "only_version_literal_changed": false
+    },
+    {
+      "path": "Tests/Editor/AutomaticSourceTests.cs",
+      "unchanged": true,
+      "only_version_literal_changed": false
+    },
+    {
+      "path": "Tests/Editor/Geurts.GameForge.Compatibility.Editor.Tests.asmdef",
+      "unchanged": true,
+      "only_version_literal_changed": false
+    }
+  ],
+  "profiles_unchanged": true
+}

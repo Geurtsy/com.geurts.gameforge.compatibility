@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "packageId": "com.geurts.gameforge.compatibility",
-  "packageVersion": "0.4.2",
+  "packageVersion": "0.5.0",
   "maturity": "pre_release",
   "prerequisites": [],
   "features": [
@@ -62,7 +62,7 @@
     },
     {
       "id": "unsuppressed_compiler_qualification",
-      "description": "Explicit whole native Csc response closure copied-response qualification, all source/reference/analyzer inputs retained, no cache edits",
+      "description": "Complete native Csc response qualification with bounded independent private compilers, deterministic results, unchanged inputs and default zero-warning diagnostics; no native cache edits or result skips",
       "implemented": true,
       "maturity": "pre_release",
       "provider": "none",
@@ -97,7 +97,7 @@
   "operations": [],
   "validation": {
     "unityVersion": "6000.6.3f1",
-    "scope": "Exact Core Input System field/default/callback preservation; native/host preparation parity, real Windows Player build and complete default-diagnostic compiler qualification are recorded in current Validation.json. Prior results retain their original scope.",
+    "scope": "Compiler qualification performance and concurrency safety are recorded in current Validation.json; native C# and all 26 compatibility profiles retain their source-bound 0.4.2 behavior evidence apart from the package version literal.",
     "unverified": [
       "Real native Steam/account/device/relay and distribution acceptance.",
       "Other platforms, IL2CPP, other Editors and physical input/rendering feature acceptance beyond the recorded focused checks."
