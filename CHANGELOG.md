@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.0 — 2026-11-13
+
+- Qualify every native assembly with a bounded pool of independent private compilers; retain native report order and all zero-warning acceptance.
+- Observe shared inputs once per invocation and revalidate every unique path afterward; add explicit worker selection and phase durations.
+
 ## 0.4.2
 
 - Preserve the Core rendering debugger multiplier field and callbacks in Input System Player variants, with its original default and a borrowed diagnostic accessor.

@@ -2,9 +2,76 @@
 from pathlib import Path
 import tempfile
 import unittest
+from unittest import mock
+from types import SimpleNamespace
+import subprocess
+import threading
 import qualify_compilers as qualifier
 
 class CompilerQualificationTests(unittest.TestCase):
+    def compiler_fixture(self, root):
+        project=root/'Project';responses=project/'Library/Bee/artifacts/graph';responses.mkdir(parents=True)
+        for number in range(4):
+            (project/f'Source{number}.cs').write_text(f'class Source{number} {{}}')
+            (responses/f'Assembly{number}.rsp').write_text(f'-target:library\n-out:Assembly{number}.dll\n"Source{number}.cs"\n-warn:0\n')
+        editor=root/'Editor/Unity.exe';editor.parent.mkdir();editor.write_bytes(b'fixture')
+        sdk=editor.parent/'Data/DotNetSdk';sdk.mkdir(parents=True);(sdk/'dotnet.exe').write_bytes(b'fixture')
+        compiler=sdk/'sdk/fixture/Roslyn/bincore/csc.dll';compiler.parent.mkdir(parents=True);compiler.write_bytes(b'fixture')
+        return project,editor
+
+    def test_parallel_complete_coverage_is_bounded_ordered_and_private(self):
+        with tempfile.TemporaryDirectory(prefix='gqc-') as folder:
+            root=Path(folder);project,editor=self.compiler_fixture(root)
+            barrier=threading.Barrier(2);lock=threading.Lock();active=0;maximum=0;copies=[]
+            def compile(command,**options):
+                nonlocal active,maximum
+                copied=Path(command[-1][1:]);lines=copied.read_text().splitlines()
+                self.assertEqual(lines[-2:],['-warn:4','-warnaserror+'])
+                self.assertFalse(copied.is_relative_to(project))
+                self.assertIn('/noconfig',command);self.assertIn('/nostdlib+',command)
+                with lock:active+=1;maximum=max(maximum,active);copies.append(copied)
+                barrier.wait(timeout=10)
+                with lock:active-=1
+                return SimpleNamespace(stdout='',stderr='',returncode=0)
+            with mock.patch.object(qualifier.subprocess,'run',side_effect=compile):
+                report=qualifier.qualify(project,editor,root/'Private',workers=2)
+            self.assertTrue(report['passed']);self.assertEqual(maximum,2)
+            self.assertEqual(len(set(copies)),4)
+            self.assertEqual([item['assembly'] for item in report['assemblies']],[f'Assembly{i}' for i in range(4)])
+            self.assertEqual(report['nativeResponseCount'],4);self.assertEqual(report['parallelWorkers'],2)
+
+    def test_parallel_warning_and_timeout_remain_failures_with_complete_results(self):
+        with tempfile.TemporaryDirectory(prefix='gqc-') as folder:
+            root=Path(folder);project,editor=self.compiler_fixture(root)
+            def compile(command,**options):
+                copied=Path(command[-1][1:])
+                if 'Assembly1' in str(copied):raise subprocess.TimeoutExpired(command,options['timeout'])
+                return SimpleNamespace(stdout='warning CS1030: deliberate control\n' if 'Assembly0' in str(copied) else '',stderr='',returncode=0)
+            with mock.patch.object(qualifier.subprocess,'run',side_effect=compile):
+                report=qualifier.qualify(project,editor,root/'Private',workers=2)
+            self.assertFalse(report['passed']);self.assertEqual(len(report['assemblies']),4)
+            self.assertEqual(report['assemblies'][0]['diagnosticCount'],1)
+            self.assertEqual(report['assemblies'][1]['exitCode'],-1)
+            self.assertTrue(report['inputsUnchanged'])
+
+    def test_parallel_input_race_and_worker_exception_never_produce_pass(self):
+        for failure in ('input_race','exception'):
+            with self.subTest(failure=failure),tempfile.TemporaryDirectory(prefix='gqc-') as folder:
+                root=Path(folder);project,editor=self.compiler_fixture(root);output=root/'Private'
+                def compile(command,**options):
+                    if 'Assembly0' in command[-1]:
+                        if failure=='exception':raise OSError('deliberate compiler launch failure')
+                        (project/'Source0.cs').write_text('class ChangedDuringCompilerRun {}')
+                    return SimpleNamespace(stdout='',stderr='',returncode=0)
+                with mock.patch.object(qualifier.subprocess,'run',side_effect=compile):
+                    if failure=='exception':
+                        with self.assertRaisesRegex(OSError,'launch failure'):qualifier.qualify(project,editor,output,workers=2)
+                    else:
+                        report=qualifier.qualify(project,editor,output,workers=2)
+                        self.assertFalse(report['passed']);self.assertFalse(report['inputsUnchanged'])
+                import json
+                self.assertFalse(json.loads((output/'qualification.json').read_text())['passed'])
+
     def test_removes_every_warning_exception_preserves_compilation_inputs(self):
         original=['-target:library','-define:KEEP_ALL','-r:"Vendor.dll"','-analyzer:"Analyzer.dll"','-additionalfile:"Info.txt"','"Source.cs"','-warn:0','-nowarn:0169,0649','-warnaserror-:CS1701','-out:"Library/Bee/output.dll"','-refout:"Library/Bee/output.ref.dll"','-generatedfilesout:"Library/Bee/generated"']
         lines,removed=qualifier.copied_lines(dict(lines=original),Path('C:/Private/strict'))

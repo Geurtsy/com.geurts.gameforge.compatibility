@@ -1,6 +1,6 @@
 # Geurts Game Forge Compatibility
 
-Version **0.4.2** automatically applies reviewed local compatibility fixes when Unity opens and packages change. No Python, executable picker or source-folder selection is needed in the normal flow. Minimum Unity: 6000.6.3f1; automatic repairs are reviewed for Unity 6000.6.3f1 and 6000.6.8f1.
+Version **0.5.0** automatically applies reviewed local compatibility fixes when Unity opens and packages change. No Python, executable picker or source-folder selection is needed in the normal flow. Minimum Unity: 6000.6.3f1; automatic repairs are reviewed for Unity 6000.6.3f1 and 6000.6.8f1.
 
 Open **Tools > Geurts Game Forge > Compatibility** to see progress, reasons for blocked repairs, or pause automation for this project. Work waits for idle Edit Mode. Repeated events are coalesced and interrupted adoption is journaled instead of blindly repeated. Retry is an exceptional recovery action after resolving a block.
 
