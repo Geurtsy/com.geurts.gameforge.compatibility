@@ -1,34 +1,768 @@
 {
   "schemaVersion": "1.0.0",
   "packageId": "com.geurts.gameforge.compatibility",
-  "packageVersion": "0.4.1",
+  "packageVersion": "0.4.2",
   "publicationReady": true,
-  "recordedUtc": "2026-11-11T16:37:21.308784+00:00",
-  "documentationAuthorityCommit": "5bdc0abf3a881a97edd0981a7868ad6e8082f2ae",
-  "unityVersion": "6000.6.8f1",
-  "testedSourceCommit": "2351f29e74dacd87a18c4bfb54472139d8b1b64d",
-  "scope": "Optional Pipeline field guard and version constant; existing compiler/menu adapters. No new API, diagnostic filter or feature removal.",
-  "passed": 1,
+  "recordedUtc": "2026-11-13T07:02:42.807062+00:00",
+  "documentationAuthorityCommit": "90bac9560af5d9b3f5773c4bb291d93192c64309",
+  "unityVersion": "6000.6.3f1",
+  "testedSourceCommit": "de317cf15ab3c3750e4ae9d2d922bac900592b28",
+  "scope": "Core Input System multiplier field preservation, exact native/host preparation and complete compiler closure in the unified Multiplayer Windows fixture. Historical profile acceptance retains its original scope.",
+  "passed": 4,
   "failed": 0,
   "skipped": 0,
   "passedTests": [
-    "Existing MainMenuVerification.Run navigation/settings/persistence assertions"
+    "Host preparation, original/metadata preservation and three refusal controls",
+    "Native public Prepare / host raw parity across all 3107 members",
+    "Real Windows x64 Development Mono High-stripping build: zero warnings/errors",
+    "Complete actual 144-assembly default-diagnostic compiler closure: zero diagnostics"
   ],
   "examplesCompiled": false,
   "integrationRecipes": [],
   "compilerQualification": {
     "diagnosticPolicyVersion": "native-default-diagnostics-v1",
-    "assemblies": 106,
-    "diagnostics": 0,
+    "scope": "Every discovered source-bearing native Csc response, default compiler/analyzer diagnostic severity restored only in private copies; actual native flags/policy inputs remain unchanged",
+    "inputObservation": "file-size-and-mtime; no content-hash validation",
+    "nativeResponseCount": 144,
+    "passed": true,
     "inputsUnchanged": true,
-    "diagnosticPolicyCopiesUnchanged": true
+    "diagnosticPolicyCopiesUnchanged": true,
+    "startedUtc": "2026-11-13T06:56:56.401032+00:00",
+    "finishedUtc": "2026-11-13T07:02:33.235440+00:00",
+    "assemblies": 144,
+    "inputs": 5369,
+    "diagnostics": 0,
+    "privateFullReport": "Task-owned compiler-final/qualification.json; private vendor source/reference inventories are not distributed.",
+    "results": [
+      {
+        "assembly": "Assembly-CSharp-Editor",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "Assembly-CSharp",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "com.rlabrecque.steamworks.net.editor",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "com.rlabrecque.steamworks.net",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "FishNet.Codegen.Cecil",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "FishNet.Demos",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "FishNet.Runtime",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "FishySteamworks",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "GameKit.Dependencies",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "Geurts.GameForge.Compatibility.Editor",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "Geurts.GameForge.Examples.Editor",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "Geurts.GameForge.God.Editor",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "Geurts.GameForge.God",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "Geurts.GameForge.Multiplayer.Editor",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "Geurts.GameForge.Multiplayer.Editor.Tests",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "Geurts.GameForge.Multiplayer.FishNet",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "Geurts.GameForge.Multiplayer.PlayMode.Tests",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "Geurts.GameForge.Multiplayer.Recipe",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "Geurts.GameForge.Multiplayer",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "QFSW.QC.Demo",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "QFSW.QC.Editor",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "QFSW.QC.Editor.Tools",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "QFSW.QC.Extras",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "QFSW.QC.Grammar",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "QFSW.QC.Parsers",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "QFSW.QC.QGUI",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "QFSW.QC",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "QFSW.QC.ScanRules",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "QFSW.QC.Serializers",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "QFSW.QC.Suggestors",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "QFSW.QC.UI",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "SynapseSocket",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "Unity.Burst",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "Unity.Collections.CodeGen",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "Unity.Collections.Editor",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "Unity.Collections",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "Unity.Collections.Tests.CoreCLR.InternalJobNestedPrivate",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "Unity.Collections.Tests.CoreCLR.PrivateJobNested",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "Unity.Collections.Tests.CoreCLR.ProtectedJobNested",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "Unity.Collections.Tests.CoreCLR.PublicJobPrivateGeneric",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "Unity.FishNet.Codegen",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "Unity.GraphAuthoring.Editor",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "Unity.InputSystem.DocCodeSamples",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "Unity.InputSystem.ForUI.Editor",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "Unity.InputSystem.ForUI",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "Unity.InputSystem",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "Unity.InputSystem.TestFramework",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "Unity.InternalAPIEditorBridge.ShaderGraph.Editor",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "Unity.InternalAPIEngineBridge.004",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "Unity.InternalAPIEngineBridge.ObjectDispatcher.Runtime",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "Unity.InternalAPIEngineBridge.RenderPipelines.Core.Editor",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "Unity.InternalAPIEngineBridge.RenderPipelines.Core.Runtime.Shared",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "Unity.PathTracing.Editor",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "Unity.PathTracing.Runtime",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "Unity.PerformanceTesting.Editor",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "Unity.PerformanceTesting",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "Unity.Profiling.Core",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "Unity.Rendering.LightTransport.Editor",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "Unity.RenderPipeline.Universal.ShaderLibrary",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "Unity.RenderPipelines.Core.Editor",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "Unity.RenderPipelines.Core.Editor.Shared",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "Unity.RenderPipelines.Core.Runtime",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "Unity.RenderPipelines.Core.Runtime.Shared",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "Unity.RenderPipelines.Core.ShaderLibrary",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "Unity.RenderPipelines.GPUDriven.Runtime",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "Unity.RenderPipelines.ShaderGraph.ShaderGraphLibrary",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "Unity.RenderPipelines.Universal.2D.Editor.Overrides",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "Unity.RenderPipelines.Universal.2D.Runtime",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "Unity.RenderPipelines.Universal.Config.Runtime",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "Unity.RenderPipelines.Universal.Editor",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "Unity.RenderPipelines.Universal.Runtime",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "Unity.RenderPipelines.Universal.Shaders",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "Unity.Searcher.Editor",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "Unity.ShaderGraph.Editor",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "Unity.ShaderGraph.Utilities",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "Unity.SurfaceCache.Runtime",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "Unity.TextMeshPro.Editor",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "Unity.TextMeshPro",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "Unity.UnifiedRayTracing.Runtime",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "UnityEditor.TestRunner",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "UnityEditor.UI.Analytics",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "UnityEditor.UI",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "UnityEngine.TestRunner",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "UnityEngine.UI",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "Assembly-CSharp",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "com.rlabrecque.steamworks.net",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "FishNet.Demos",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "FishNet.Runtime",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "FishySteamworks",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "GameKit.Dependencies",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "Geurts.GameForge.God",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "Geurts.GameForge.Multiplayer.FishNet",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "Geurts.GameForge.Multiplayer.Recipe",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "Geurts.GameForge.Multiplayer",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "QFSW.QC.Demo",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "QFSW.QC.Extras",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "QFSW.QC.Grammar",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "QFSW.QC.Parsers",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "QFSW.QC",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "QFSW.QC.ScanRules",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "QFSW.QC.Serializers",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "QFSW.QC.Suggestors",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "QFSW.QC.UI",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "SynapseSocket",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "Unity.Burst",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "Unity.Collections",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "Unity.Collections.Tests.CoreCLR.InternalJobNestedPrivate",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "Unity.Collections.Tests.CoreCLR.PrivateJobNested",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "Unity.Collections.Tests.CoreCLR.ProtectedJobNested",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "Unity.Collections.Tests.CoreCLR.PublicJobPrivateGeneric",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "Unity.InputSystem.ForUI",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "Unity.InputSystem",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "Unity.InternalAPIEngineBridge.004",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "Unity.InternalAPIEngineBridge.ObjectDispatcher.Runtime",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "Unity.InternalAPIEngineBridge.RenderPipelines.Core.Runtime.Shared",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "Unity.PathTracing.Runtime",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "Unity.Profiling.Core",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "Unity.RenderPipeline.Universal.ShaderLibrary",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "Unity.RenderPipelines.Core.Runtime",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "Unity.RenderPipelines.Core.Runtime.Shared",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "Unity.RenderPipelines.Core.ShaderLibrary",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "Unity.RenderPipelines.GPUDriven.Runtime",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "Unity.RenderPipelines.ShaderGraph.ShaderGraphLibrary",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "Unity.RenderPipelines.Universal.2D.Runtime",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "Unity.RenderPipelines.Universal.Config.Runtime",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "Unity.RenderPipelines.Universal.Runtime",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "Unity.RenderPipelines.Universal.Shaders",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "Unity.SurfaceCache.Runtime",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "Unity.TextMeshPro",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "Unity.UnifiedRayTracing.Runtime",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "UnityEngine.UI",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "FishNet.Codegen.Cecil",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "FishNet.Runtime",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "GameKit.Dependencies",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "Unity.Burst",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "Unity.Collections.CodeGen",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "Unity.Collections",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "Unity.FishNet.Codegen",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "Unity.InternalAPIEngineBridge.004",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "Unity.TextMeshPro",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "UnityEditor.TestRunner",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "UnityEditor.UI",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "UnityEngine.TestRunner",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      },
+      {
+        "assembly": "UnityEngine.UI",
+        "exitCode": 0,
+        "diagnosticCount": 0
+      }
+    ]
   },
   "sourcePreparation": {
-    "members": 778,
-    "changedFiles": 2,
+    "members": 3107,
     "metadataPreserved": true,
+    "nativeHostParity": true,
     "negativeCasesRejected": 3,
-    "playerBranchCompilerRecipes": 2
+    "sourceVersion": "17.6.0",
+    "outputVersion": "17.6.3-geurts.1"
   },
   "visualChecks": {
     "required": false,
@@ -36,21 +770,20 @@
   },
   "evidence": [
     {
-      "path": "Documentation~/Evidence/Pipeline041/HostGolden.json"
+      "path": "Documentation~/Validation/MultiplayerInputSystem/Host.json"
     },
     {
-      "path": "Documentation~/Evidence/Pipeline041/Compiler.json"
+      "path": "Documentation~/Validation/MultiplayerInputSystem/NativeParity.json"
     },
     {
-      "path": "Documentation~/Evidence/Pipeline041/CompilerQualification.json"
+      "path": "Documentation~/Validation/MultiplayerInputSystem/Compiler.json"
     },
     {
-      "path": "Documentation~/Evidence/Pipeline041/MenuFunctional.json"
+      "path": "Documentation~/Validation/MultiplayerInputSystem/WindowsBuild.json"
     }
   ],
   "unverified": [
-    "New custom native C# preparation helper was not executed: automatic review blocked its launch. No native Prepare parity pass is claimed.",
-    "Player branch response probes are not native Player builds or push/network/security behavior acceptance.",
-    "Earlier release receipts retain their original platform/API/feature scope; no new whole-rendering or physical-input acceptance."
+    "Real native Steam/account/AppID/device/overlay/relay/lobby-service and customer distribution behavior.",
+    "IL2CPP, other Editors/platforms, physical input and rendering feature acceptance beyond the recorded focused scope."
   ]
 }

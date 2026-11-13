@@ -2,7 +2,7 @@
 
 ## Input System Player 0.4.2
 
-Core 17.6.0 prepares as 17.6.3-geurts.1. The exact multiplier InputAction field keeps its name, type, location and null default; all registration/use callbacks remain. An internal borrowed diagnostic getter keeps the field meaningful when rendering-debugger UI is compiled out. No feature, warning or dependency input is excluded. Native/host preparation and the actual Windows Player/default-diagnostic compiler closure must pass before release. Prior results below retain their original inputs and scope.
+Core 17.6.0 prepares as 17.6.3-geurts.1. The exact multiplier InputAction field keeps its name, type, location and null default; all registration/use callbacks remain. An internal borrowed diagnostic getter keeps the field meaningful when rendering-debugger UI is compiled out. No feature, warning or dependency input is excluded. Host preparation and three malformed-source controls pass; native public Prepare matches all 3107 raw host output members with retained metadata. The real Windows x64 Development Mono High-stripping build has zero warnings/errors, and all 144 actual source-bearing compiler responses pass default-diagnostic qualification with unchanged inputs and zero diagnostics. Prior results below retain their original inputs and scope.
 
 ## Unity Pipeline 0.4.1
 

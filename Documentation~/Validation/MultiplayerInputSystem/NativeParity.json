@@ -1,0 +1,13 @@
+{
+  "result": "passed",
+  "members": 3107,
+  "allRawNativeHostMembersMatch": true,
+  "allMetadataPreserved": true,
+  "originalSourceRoot": "C:\\gfmp-sdk\\original\\core",
+  "nativeOutputRoot": "C:\\gf-mpu-core-native",
+  "sourceVersion": "17.6.0",
+  "outputVersion": "17.6.3-geurts.1",
+  "compatibilityCandidate": "de317cf15ab3c3750e4ae9d2d922bac900592b28",
+  "nativeSessionStarted": false,
+  "scope": "Native C# public Prepare and host preparation parity; no native Steam or rendering acceptance inferred."
+}

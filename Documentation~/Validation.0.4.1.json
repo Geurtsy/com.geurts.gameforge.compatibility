@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "1.0.0",
+  "packageId": "com.geurts.gameforge.compatibility",
+  "packageVersion": "0.4.1",
+  "publicationReady": true,
+  "recordedUtc": "2026-11-11T16:37:21.308784+00:00",
+  "documentationAuthorityCommit": "5bdc0abf3a881a97edd0981a7868ad6e8082f2ae",
+  "unityVersion": "6000.6.8f1",
+  "testedSourceCommit": "2351f29e74dacd87a18c4bfb54472139d8b1b64d",
+  "scope": "Optional Pipeline field guard and version constant; existing compiler/menu adapters. No new API, diagnostic filter or feature removal.",
+  "passed": 1,
+  "failed": 0,
+  "skipped": 0,
+  "passedTests": [
+    "Existing MainMenuVerification.Run navigation/settings/persistence assertions"
+  ],
+  "examplesCompiled": false,
+  "integrationRecipes": [],
+  "compilerQualification": {
+    "diagnosticPolicyVersion": "native-default-diagnostics-v1",
+    "assemblies": 106,
+    "diagnostics": 0,
+    "inputsUnchanged": true,
+    "diagnosticPolicyCopiesUnchanged": true
+  },
+  "sourcePreparation": {
+    "members": 778,
+    "changedFiles": 2,
+    "metadataPreserved": true,
+    "negativeCasesRejected": 3,
+    "playerBranchCompilerRecipes": 2
+  },
+  "visualChecks": {
+    "required": false,
+    "performed": false
+  },
+  "evidence": [
+    {
+      "path": "Documentation~/Evidence/Pipeline041/HostGolden.json"
+    },
+    {
+      "path": "Documentation~/Evidence/Pipeline041/Compiler.json"
+    },
+    {
+      "path": "Documentation~/Evidence/Pipeline041/CompilerQualification.json"
+    },
+    {
+      "path": "Documentation~/Evidence/Pipeline041/MenuFunctional.json"
+    }
+  ],
+  "unverified": [
+    "New custom native C# preparation helper was not executed: automatic review blocked its launch. No native Prepare parity pass is claimed.",
+    "Player branch response probes are not native Player builds or push/network/security behavior acceptance.",
+    "Earlier release receipts retain their original platform/API/feature scope; no new whole-rendering or physical-input acceptance."
+  ]
+}
