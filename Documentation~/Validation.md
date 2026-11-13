@@ -1,5 +1,9 @@
 # Validation status
 
+## Input System Player 0.4.2
+
+Core 17.6.0 prepares as 17.6.3-geurts.1. The exact multiplier InputAction field keeps its name, type, location and null default; all registration/use callbacks remain. An internal borrowed diagnostic getter keeps the field meaningful when rendering-debugger UI is compiled out. No feature, warning or dependency input is excluded. Native/host preparation and the actual Windows Player/default-diagnostic compiler closure must pass before release. Prior results below retain their original inputs and scope.
+
 ## Unity Pipeline 0.4.1
 
 The optional Unity Pipeline 1.0.0-pre.1 profile changes only its Player-only verifier declaration and package version. All 778 source members and Unity metadata are preserved, with exactly those two changed files. Missing/duplicate declaration and wrong-version cases are refused; prepared output is readmitted. Both original and prepared Player conditional branches compile with the assigned Unity SDK and default diagnostics. This is not a native Player build or push/network behavior test.

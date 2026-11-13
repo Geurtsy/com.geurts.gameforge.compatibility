@@ -7,7 +7,7 @@ capabilities=json.loads((root/'ForgeCapabilities.json').read_text(encoding='utf-
 release=json.loads((root/'ReleaseDocumentation.json').read_text(encoding='utf-8'))
 assert package['name']==capabilities['packageId']==release['packageId']=='com.geurts.gameforge.compatibility'
 assert package['displayName']=='Geurts Game Forge Compatibility'
-assert package['version']==capabilities['packageVersion']==release['packageVersion']=='0.4.1'
+assert package['version']==capabilities['packageVersion']==release['packageVersion']=='0.4.2'
 assert not any('geurts' in name for name in package.get('dependencies',{})), 'Prerequisite cannot depend on God/peer bricks'
 asmdef=json.loads((root/'Editor/Geurts.GameForge.Compatibility.Editor.asmdef').read_text())
 assert asmdef['references']==[] and asmdef['precompiledReferences']==[] and asmdef['includePlatforms']==['Editor']
@@ -36,7 +36,7 @@ for path in root.rglob('*'):
             if '://' not in target and not target.startswith('#'):assert (path.parent/target.split('#')[0]).exists(),str(relative)+': '+target
 catalogue=json.loads((root/'Profiles/CompatibilityProfiles.json').read_text())
 assert len(catalogue['profiles'])==26
-assert sum(len(item['files']) for item in catalogue['profiles'])==309
+assert sum(len(item['files']) for item in catalogue['profiles'])==310
 for profile in catalogue['profiles']:
     assert profile.get('requiredNativeTarget','') in ('','windows_x64'), 'Unknown native target metadata'
     if profile.get('optionalInstalledPackageIdentity'):assert re.fullmatch(r'[a-z0-9]+(?:[._-][a-z0-9]+)*',profile['optionalInstalledPackageIdentity'])
@@ -47,4 +47,4 @@ for item in validation['evidence']:
     assert (root/item['path']).is_file(),item['path']+': evidence missing'
 for item in json.loads((root/'Documentation~/Evidence/OwnSourceCompile0.3.0.json').read_text())['sourceFiles']:
     assert (root/item['path']).is_file(),item['path']+': compiled source missing'
-print(json.dumps(dict(package=package['name'],version=package['version'],profiles=26,exactFiles=309,sourceChecks='passed')))
+print(json.dumps(dict(package=package['name'],version=package['version'],profiles=26,exactFiles=310,sourceChecks='passed')))

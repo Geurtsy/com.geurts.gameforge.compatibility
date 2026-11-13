@@ -17,7 +17,7 @@ Standalone and Editor .NET Framework 4.8 form the exact Unity 6000.6.3f1 referen
 
 Input System Git-tag and registry manifest metadata may differ; preparation changes only the declared version and retains unrelated authored metadata. Native UPM `_fingerprint` metadata is not a source-admission or download-integrity gate. A registered package is identified by native package name/version and its declared patch contexts, not a cache directory digest. Complete original/output inventories record paths, file sizes and modification times for concurrent-change observations; these do not prove byte integrity. Run compiler and behavior acceptance after preparation.
 
-Current inventory:25profiles/307file records. Reviewed rendering Core/URP17.6.0 prepare as17.6.2-geurts.1; Shader Graph prepares as17.6.1-geurts.1. Player-variant repairs use explicit existing defaults and borrowed read-only diagnostic views, preserving field identity/layout/resources and effective pipeline behavior. New-source qualification remains scoped to the recorded nonvisual checks.
+Current inventory:25profiles/307file records. Reviewed rendering Core/URP17.6.0 prepare as17.6.3-geurts.1; Shader Graph prepares as17.6.1-geurts.1. Player-variant repairs use explicit existing defaults and borrowed read-only diagnostic views, preserving field identity/layout/resources and effective pipeline behavior. New-source qualification remains scoped to the recorded nonvisual checks.
 
 ## Multiplayer dependency preparation
 

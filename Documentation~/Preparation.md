@@ -1,6 +1,6 @@
 # Private source preparation
 
-## Normal automatic flow in 0.4.1
+## Normal automatic flow in 0.4.2
 
 Compatibility checks installed dependencies when Unity opens and packages change. Leave automatic repairs enabled; no executable selection, Python invocation, folder browsing or Apply button is needed. It runs only in idle Edit Mode on the exact reviewed Editor cohort. The Compatibility window shows status, pause and exceptional Retry.
 

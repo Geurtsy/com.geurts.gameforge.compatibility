@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.2
+
+- Preserve the Core rendering debugger multiplier field and callbacks in Input System Player variants, with its original default and a borrowed diagnostic accessor.
+- Prepare exact Core 17.6.0 as 17.6.3-geurts.1; retain original sources, notices and metadata. Reprepare from retained original inputs.
+
+
 ## 0.4.1 — 2026-11-12
 
 - Add the optional exact Unity Pipeline 1.0.0-pre.1 profile. Guard the Player-only push-verifier field with the same Editor condition as its construction and use. Preserve all Player behavior, sources and metadata; no diagnostic suppression.

@@ -1,6 +1,6 @@
 {
   "formatVersion": 1,
-  "packageVersion": "0.4.1",
+  "packageVersion": "0.4.2",
   "normalization": "Strict UTF-8; optional BOM stripped only for normalized hashes; CRLF/LF/CR to LF, no trimming; retain source BOM and consistent newline convention in private outputs.",
   "profiles": [
     {
@@ -1887,10 +1887,10 @@
       "identifier": "unity_render_pipelines_core_17_6_0_unity66",
       "name": "com.unity.render-pipelines.core 17.6.0 / optional Unity6.6 source preparation",
       "sourceVersion": "17.6.0",
-      "outputVersion": "17.6.2-geurts.1",
+      "outputVersion": "17.6.3-geurts.1",
       "versionMarker": "package.json",
       "versionMarkerContains": "\"com.unity.render-pipelines.core\"",
-      "notice": "Conditional SOURCE preparation for an actually selected/installed optional package; no automatic install or feature exclusion. Exact reviewed private owner7ded5204ebb2f99e5bf779299389f5019affd02b. Component compiler/schema/default contracts pass; fresh combined native compiler/shader/serialization/runtime and affected job/render acceptance remain REQUIRED, not certified. Preserve all upstream/custom third-party licenses, notices, metadata and source members. Current player-variant repairs preserve existing field types/order/defaults, resources and behavior; explicit default initialization and borrowed diagnostic accessors add no feature exclusions. Qualification is nonvisual under current Commandments.",
+      "notice": "Conditional SOURCE preparation for an actually selected/installed optional package; no automatic install or feature exclusion. Exact reviewed private owner7ded5204ebb2f99e5bf779299389f5019affd02b. Component compiler/schema/default contracts pass; fresh combined native compiler/shader/serialization/runtime and affected job/render acceptance remain REQUIRED, not certified. Preserve all upstream/custom third-party licenses, notices, metadata and source members. Current player-variant repairs preserve existing field types/order/defaults, resources and behavior; explicit default initialization and borrowed diagnostic accessors add no feature exclusions. Qualification is nonvisual under current Commandments. Input System Player follow-up retains the multiplier InputAction field and all original callbacks, explicitly initializes its original null default and exposes a borrowed internal diagnostic getter when debugger UI is compiled out. Reprepare from retained exact 17.6.0 originals; old prepared sources are preserved and are not falsely readmitted as the new output.",
       "privateLicensedSource": false,
       "optionalInstalledPackageIdentity": "com.unity.render-pipelines.core",
       "requiredNativeTarget": "",
@@ -1978,7 +1978,7 @@
             {
               "kind": "replace",
               "before": "  \"name\": \"com.unity.render-pipelines.core\",\n  \"description\": \"SRP Core makes it easier to create or customize a Scriptable Render Pipeline (SRP). SRP Core contains reusable code, including boilerplate code for working with platform-specific graphics APIs, utility functions for common rendering operations, and  shader libraries. The code in SRP Core is use by the High Definition Render Pipeline (HDRP) and Universal Render Pipeline (URP). If you are creating a custom SRP from scratch or customizing a prebuilt SRP, using SRP Core will save you time.\",\n  \"version\": \"17.6.0\",\n  \"displayName\": \"Scriptable Render Pipeline Core\",\n  \"dependencies\": {\n",
-              "after": "  \"name\": \"com.unity.render-pipelines.core\",\n  \"description\": \"SRP Core makes it easier to create or customize a Scriptable Render Pipeline (SRP). SRP Core contains reusable code, including boilerplate code for working with platform-specific graphics APIs, utility functions for common rendering operations, and  shader libraries. The code in SRP Core is use by the High Definition Render Pipeline (HDRP) and Universal Render Pipeline (URP). If you are creating a custom SRP from scratch or customizing a prebuilt SRP, using SRP Core will save you time.\",\n  \"version\": \"17.6.2-geurts.1\",\n  \"displayName\": \"Scriptable Render Pipeline Core\",\n  \"dependencies\": {\n",
+              "after": "  \"name\": \"com.unity.render-pipelines.core\",\n  \"description\": \"SRP Core makes it easier to create or customize a Scriptable Render Pipeline (SRP). SRP Core contains reusable code, including boilerplate code for working with platform-specific graphics APIs, utility functions for common rendering operations, and  shader libraries. The code in SRP Core is use by the High Definition Render Pipeline (HDRP) and Universal Render Pipeline (URP). If you are creating a custom SRP from scratch or customizing a prebuilt SRP, using SRP Core will save you time.\",\n  \"version\": \"17.6.3-geurts.1\",\n  \"displayName\": \"Scriptable Render Pipeline Core\",\n  \"dependencies\": {\n",
               "expectedMatches": 1
             }
           ]
@@ -2041,6 +2041,17 @@
               "kind": "replace",
               "before": "[SerializeField] TextAsset m_Asset;",
               "after": "[SerializeField] TextAsset m_Asset = default;",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Runtime/Debugging/DebugManager.Input.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "        InputAction m_MultiplierAction;\n",
+              "after": "        InputAction m_MultiplierAction = default;\n        // Borrowed diagnostic observation preserves the field and its callbacks in every Player variant.\n        internal InputAction diagnosticMultiplierAction => m_MultiplierAction;\n",
               "expectedMatches": 1
             }
           ]

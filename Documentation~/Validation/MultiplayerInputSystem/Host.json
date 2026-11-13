@@ -1,0 +1,39 @@
+{
+  "result": "passed",
+  "profile": "unity_render_pipelines_core_17_6_0_unity66",
+  "packageVersion": "0.4.2",
+  "sourceVersion": "17.6.0",
+  "outputVersion": "17.6.3-geurts.1",
+  "members": 3107,
+  "changedFiles": [
+    "package.json",
+    "Runtime/Debugging/DebugManager.cs",
+    "Runtime/Debugging/DebugManager.Input.cs",
+    "Runtime/RenderGraph/RenderGraph.cs",
+    "Runtime/Sampling/SamplingResources.cs",
+    "Runtime/Utilities/MeshGizmo.cs",
+    "Runtime/Lighting/ProbeVolume/ProbeReferenceVolume.Debug.cs",
+    "Runtime/Lighting/ProbeVolume/ProbeVolumeStreamableAsset.cs",
+    "Runtime/Lighting/SurfaceCache/SurfaceCache.cs",
+    "Runtime/GPUDriven/CoreDataSystems/InstanceDataSystem.cs",
+    "Runtime/GPUDriven/Culling/OcclusionCullingCommon.cs",
+    "Editor/RenderGraph/RenderGraphViewer.cs",
+    "Editor/Settings/DefaultVolumeProfileEditor.cs"
+  ],
+  "allMetadataPreserved": true,
+  "negativeCases": [
+    {
+      "case": "missing",
+      "refused": true
+    },
+    {
+      "case": "duplicate",
+      "refused": true
+    },
+    {
+      "case": "wrong_version",
+      "refused": true
+    }
+  ],
+  "scope": "Host exact-context preparation and complete raw member preservation only. Native preparation and compiler/build acceptance pending."
+}

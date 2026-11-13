@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "packageId": "com.geurts.gameforge.compatibility",
-  "packageVersion": "0.4.1",
+  "packageVersion": "0.4.2",
   "maturity": "pre_release",
   "prerequisites": [],
   "features": [
@@ -97,7 +97,7 @@
   "operations": [],
   "validation": {
     "unityVersion": "6000.6.8f1",
-    "scope": "Pipeline 0.4.1: 778 members preserved, 3 context refusal cases, 2 original/prepared Player-branch compiler recipes, actual project 106-assembly default-diagnostic closure and existing native menu assertions passed. No rendered checks.",
+    "scope": "Input System Player rendering follow-up: exact Core field/default/callback preservation; required native/host preparation parity and default-diagnostic Windows qualification recorded in current validation.",
     "unverified": [
       "Custom native preparation helper launch blocked by automatic review; no native Prepare parity claim.",
       "Player build, push/network and physical interaction remain unverified."
