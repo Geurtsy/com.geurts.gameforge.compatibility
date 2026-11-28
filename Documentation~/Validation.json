@@ -1,6 +1,6 @@
 {
-  "packageVersion": "0.5.0",
-  "scope": "Host compiler-qualification performance only. Complete native response coverage and default diagnostics retained. Native C#/profile evidence reused only for unchanged implementation apart from version literal; prior behavior keeps its original source scope.",
+  "packageVersion": "0.6.0",
+  "scope": "Exact Unity 6000.6.10f1 admission for the existing automatic repair and reference profile. Current native qualification is pending; retained receipts below keep their original scope.",
   "evidence": [
     {
       "path": "Documentation~/Validation/CompilerPerformance/SpeedComparison.json"

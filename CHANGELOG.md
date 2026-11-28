@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.0 — 2026-11-29
+
+- Support Unity 6000.6.10f1 for the existing automatic local repairs and Standalone/Editor .NET Framework 4.8 profile.
+- Share exact Editor admission and its explanation across preflight and automatic repairs. Keep dependency-version and patch-context checks.
+
 ## 0.5.0 — 2026-11-13
 
 - Qualify every native assembly with a bounded pool of independent private compilers; retain native report order and all zero-warning acceptance.

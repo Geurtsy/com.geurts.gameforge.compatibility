@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "packageId": "com.geurts.gameforge.compatibility",
-  "packageVersion": "0.5.0",
+  "packageVersion": "0.6.0",
   "maturity": "pre_release",
   "prerequisites": [],
   "features": [
@@ -96,8 +96,8 @@
   ],
   "operations": [],
   "validation": {
-    "unityVersion": "6000.6.3f1",
-    "scope": "Compiler qualification performance and concurrency safety are recorded in current Validation.json; native C# and all 26 compatibility profiles retain their source-bound 0.4.2 behavior evidence apart from the package version literal.",
+    "unityVersion": "6000.6.10f1",
+    "scope": "Exact Unity 6000.6.10f1 Editor admission and native reference profile. Validation.json records the tested dependency cohort and compiler coverage. Existing source transformations retain their separate source-matched evidence.",
     "unverified": [
       "Real native Steam/account/device/relay and distribution acceptance.",
       "Other platforms, IL2CPP, other Editors and physical input/rendering feature acceptance beyond the recorded focused checks."

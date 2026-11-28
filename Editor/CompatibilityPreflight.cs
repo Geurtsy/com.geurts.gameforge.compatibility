@@ -16,7 +16,14 @@ namespace Geurts.GameForge.Compatibility.Editor
     public static partial class CompatibilityPreflight
     {
         public const string PackageIdentity = "com.geurts.gameforge.compatibility";
-        public const string PackageVersion = "0.5.0";
+        public const string PackageVersion = "0.6.0";
+        private static readonly string[] ReviewedEditorVersions =
+        {
+            "6000.6.3f1",
+            "6000.6.8f1",
+            "6000.6.10f1"
+        };
+
         private static readonly UTF8Encoding StrictEncoding = new UTF8Encoding(false, true);
 
         /// <summary>Reads the package-owned compatibility catalogue without source/project changes.</summary>
@@ -245,13 +252,15 @@ namespace Geurts.GameForge.Compatibility.Editor
         {
             string current = PlayerSettings.GetApiCompatibilityLevel(NamedBuildTarget.Standalone).ToString();
             string editor = PlayerSettings.GetEditorAssembliesCompatibilityLevel().ToString();
-            bool supported = Application.unityVersion == "6000.6.3f1" || Application.unityVersion == "6000.6.8f1";
+            string editorVersion = Application.unityVersion;
+            bool supported = ReviewedEditorVersions.Contains(editorVersion, StringComparer.Ordinal);
             return new CompatibilityProjectReport { SupportedEditor = supported, CurrentProfile = current, RequiredProfile = ApiCompatibilityLevel.NET_Unity_4_8.ToString(),
                 CurrentEditorProfile = editor, RequiredEditorProfile = EditorAssembliesCompatibilityLevel.NET_Unity_4_8.ToString(),
                 RequiresChange = PlayerSettings.GetApiCompatibilityLevel(NamedBuildTarget.Standalone) != ApiCompatibilityLevel.NET_Unity_4_8 || PlayerSettings.GetEditorAssembliesCompatibilityLevel() != EditorAssembliesCompatibilityLevel.NET_Unity_4_8,
                 SuppressCommonWarnings = PlayerSettings.suppressCommonWarnings,
-                Reason = supported ? "Reviewed Unity 6000.6.3f1/6000.6.8f1 reference profile. Both standalone and Editor references must be coherent; source admission is not compilation proof. Verify actual compiler responses and full dependency diagnostics after changes."
-                    : "Editor may be eligible for the package, but this exact reference-graph profile is unverified here. No automatic profile migration is permitted." };
+                Reason = supported
+                    ? $"Reviewed Unity {editorVersion} reference profile. Verify the Standalone and Editor reference assemblies and compiler diagnostics after changes."
+                    : $"Automatic repairs are not reviewed for Unity {editorVersion}. Reviewed Editors: {string.Join(", ", ReviewedEditorVersions)}. Existing sources and settings retained." };
         }
 
         /// <summary>Applies only the explicitly confirmed standalone/editor API profile through native Unity APIs; no unrelated assets or settings are saved.</summary>
