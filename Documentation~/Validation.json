@@ -1,6 +1,6 @@
 {
-  "packageVersion": "0.6.0",
-  "scope": "Unity 6000.6.10f1 native Editor admission, automatic local Input System upgrade and strict compilation of the final independent fixture. Prior evidence retains its original scope.",
+  "packageVersion": "0.6.1",
+  "scope": "Unity Version Control, Unity Pipeline and uGUI/TextMeshPro repair profiles. Current full-project qualification in progress. The captured Unity 6000.6.10f1 Editor-admission evidence is retained from 0.6.0.",
   "evidence": [
     {
       "path": "Documentation~/Validation/CompilerPerformance/SpeedComparison.json"
