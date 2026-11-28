@@ -41,6 +41,22 @@ class PreparationSafetyTests(unittest.TestCase):
         self.assertEqual(core.transform('OLD',entry),'NEW')
         self.assertEqual(core.transform('NEW',entry),'NEW')
 
+    def test_manifest_admits_only_declared_upstream_and_previous_prepared_versions(self):
+        versions = ('1.0.0', '1.0.1-prepared.1')
+        output = '1.0.2-prepared.1'
+        entry = dict(path='package.json', operations=[
+            dict(kind='replace', before=f'"version": "{version}"',
+                 after=f'"version": "{output}"', expectedMatches=1)
+            for version in versions
+        ])
+        def manifest(version):
+            return f'{{"name": "example", "version": "{version}", "author": "Retained"}}'
+
+        for version in (*versions, output):
+            self.assertEqual(core.transform(manifest(version), entry), manifest(output))
+        with self.assertRaisesRegex(ValueError, 'Package version differs'):
+            core.transform(manifest('1.0.1'), entry)
+
     def setUp(self):
         self.temp=tempfile.TemporaryDirectory(prefix='ggfc-')
         self.root=Path(self.temp.name); self.source=self.root/'source';self.source.mkdir()

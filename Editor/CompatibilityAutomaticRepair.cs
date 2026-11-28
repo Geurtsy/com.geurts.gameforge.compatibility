@@ -186,13 +186,19 @@ namespace Geurts.GameForge.Compatibility.Editor
                 ForgetAttempt(_state.pendingAttemptKey);
                 _state.pendingIdentity = ""; _state.pendingRoot = ""; Save();
             }
-            if (!CompatibilityPreflight.InspectStandaloneApiProfile().SupportedEditor) { _state.blocked = true; Publish("Automatic repairs are not reviewed for Unity " + Application.unityVersion + ". Reviewed Editors: 6000.6.3f1 and 6000.6.8f1. Existing sources and settings retained."); return; }
+            var native = CompatibilityPreflight.InspectStandaloneApiProfile();
+            if (!native.SupportedEditor)
+            {
+                _state.blocked = true;
+                Publish(native.Reason);
+                return;
+            }
             var profiles = CompatibilityPreflight.Profiles();
             foreach (var package in packages)
             {
                 var matching = profiles.Where(profile => !profile.privateLicensedSource && CompatibilityPreflight.PackageIdentityFromProfile(profile) == package.name).ToArray();
                 if (matching.Length == 0) continue;
-                var exact = matching.Where(profile => package.version == profile.sourceVersion || package.version == profile.outputVersion).ToArray();
+                var exact = matching.Where(profile => CompatibilityPreflight.MatchesSourceVersion(profile, package.version) || package.version == profile.outputVersion).ToArray();
                 if (exact.Length != 1) { _state.blocked = true; Findings.Add(package.name + ": no unique reviewed profile for version " + package.version + "; unchanged."); continue; }
                 if (!CompatibilityPreflight.InspectNativeRequirements(exact[0].identifier).Satisfied) { _state.blocked = true; Findings.Add(package.name + ": native requirement not satisfied; unchanged."); continue; }
                 // A previously prepared Git cache may contain authenticated UPM metadata; validate it on the native thread without exporting it.
@@ -212,7 +218,6 @@ namespace Geurts.GameForge.Compatibility.Editor
             if (roots.Count == 1) Candidates.Enqueue(new AutomaticCandidate { Profile = profiles.Single(item => item.identifier == "qc_2_6_7_unity66"), Root = roots.Single(), Identity = "", Label = "Quantum Console" });
             else if (roots.Count > 1) { _state.blocked = true; Findings.Add("Quantum Console: multiple roots found; unchanged. Resolve duplicate imports before Retry."); }
             else Findings.Add("Quantum Console: not discovered; no licensed source acquired.");
-            var native = CompatibilityPreflight.InspectStandaloneApiProfile();
             try
             {
                 if (native.RequiresChange) { CompatibilityPreflight.ApplyStandaloneApiProfile(true); Findings.Add("Reviewed Standalone and Editor API profiles applied."); }

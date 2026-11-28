@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.0 — 2026-11-29
+
+- Support Unity 6000.6.10f1 for the existing automatic local repairs and Standalone/Editor .NET Framework 4.8 profile.
+- Share exact Editor admission and its explanation across preflight and automatic repairs. Keep dependency-version and patch-context checks.
+- Prepare Input System 1.20.1 or the prior 1.20.2-geurts.1 as 1.20.3-geurts.1. Scope the unused UI label field to the same condition as its uses.
+
 ## 0.5.0 — 2026-11-13
 
 - Qualify every native assembly with a bounded pool of independent private compilers; retain native report order and all zero-warning acceptance.

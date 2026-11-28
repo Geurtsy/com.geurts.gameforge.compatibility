@@ -40,6 +40,7 @@ namespace Geurts.GameForge.Compatibility.Editor
         public string identifier;
         public string name;
         public string sourceVersion;
+        public string priorPreparedVersion;
         public string outputVersion;
         public string versionMarker;
         public string versionMarkerContains;

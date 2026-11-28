@@ -1,8 +1,8 @@
 # Private source preparation
 
-## Normal automatic flow in 0.5.0
+## Normal automatic flow
 
-Compatibility checks installed dependencies when Unity opens and packages change. Leave automatic repairs enabled; no executable selection, Python invocation, folder browsing or Apply button is needed. It runs only in idle Edit Mode on the exact reviewed Editor cohort. The Compatibility window shows status, pause and exceptional Retry.
+Compatibility checks installed dependencies when Unity opens and packages change. Leave automatic repairs enabled; no executable selection, Python invocation, folder browsing or Apply button is needed. It runs only in idle Edit Mode on Unity 6000.6.3f1, 6000.6.8f1 or 6000.6.10f1. Each dependency must still match its reviewed source version and edit contexts. The Compatibility window shows status, pause and exceptional Retry.
 
 Exact known package sources are exported and prepared privately, preserving notices and unmodified members. Native UPM selects a relative local package below `Packages/GeurtsCompatibility/`, so repaired dependencies travel with the project. Private originals and preparation proofs stay under local application-data `GeurtsCompatibility`. Cache files are never patched. Exact known licensed Quantum Console C# fixes are applied to its discovered Assets root, retaining private originals and existing metadata. Missing or ambiguous patch contexts, duplicate licensed roots, source races and unsatisfied native targets fail visibly. Automatic behavior neither acquires absent packages nor updates Forge releases. Exact reviewed rendering core, URP and required Shader Graph profiles use the same private source-preserving preparation and native local UPM adoption. No unreviewed fork, cache write, warning suppression, feature exclusion or pipeline migration is authorized.
 

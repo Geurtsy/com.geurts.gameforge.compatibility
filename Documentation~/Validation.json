@@ -1,6 +1,6 @@
 {
-  "packageVersion": "0.5.0",
-  "scope": "Host compiler-qualification performance only. Complete native response coverage and default diagnostics retained. Native C#/profile evidence reused only for unchanged implementation apart from version literal; prior behavior keeps its original source scope.",
+  "packageVersion": "0.6.0",
+  "scope": "Unity 6000.6.10f1 native Editor admission, automatic local Input System upgrade and strict compilation of the final independent fixture. Prior evidence retains its original scope.",
   "evidence": [
     {
       "path": "Documentation~/Validation/CompilerPerformance/SpeedComparison.json"
@@ -14,5 +14,45 @@
     {
       "path": "Documentation~/Validation.0.4.2.json"
     }
-  ]
+  ],
+  "editorPatchQualification": {
+    "testedImplementationCommit": "c6024e4d1e1318acf41bdef37b724ed6bdd704f1",
+    "unity": "6000.6.10f1",
+    "target": "Windows x64 Editor with StandaloneWindows64 selected",
+    "automaticRepair": {
+      "nativeReferenceProfileApplied": true,
+      "compilerWarningsVisible": true,
+      "explicitCancellationPreservedSettings": true,
+      "previousPreparedInput": "1.20.2-geurts.1",
+      "registeredLocalInput": "1.20.3-geurts.1",
+      "measuredSourceMembers": 2067,
+      "changedMembers": [
+        "InputSystem/Editor/Plugins/PlayerInput/PlayerInputEditor.cs",
+        "package.json"
+      ],
+      "metadataChanged": false
+    },
+    "stockHostPreparation": {
+      "input": "1.20.1",
+      "output": "1.20.3-geurts.1",
+      "measuredSourceMembers": 2067,
+      "changedMembers": 17,
+      "originalBytesAndMetadataUnchanged": true
+    },
+    "nativeColdCompile": {
+      "exitCode": 0,
+      "compilerDiagnostics": 0
+    },
+    "finalCompilerQualification": {
+      "sourceBearingAssemblies": 6,
+      "diagnostics": 0,
+      "inputsAndPolicyCopiesUnchanged": true,
+      "policy": "native-default-diagnostics-v1"
+    },
+    "scopeLimits": [
+      "The independent fixture exercised Input System without Unity UI. A legacy Input System field warning was observed before native adoption.",
+      "The fixture does not qualify an entire game dependency graph, a Windows player, or native services.",
+      "Unlisted Editor patches and dependency versions remain unreviewed."
+    ]
+  }
 }

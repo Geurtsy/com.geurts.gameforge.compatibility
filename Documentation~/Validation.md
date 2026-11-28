@@ -1,5 +1,13 @@
 # Validation status
 
+## Unity 6000.6.10f1 admission in 0.6.0
+
+The exact Git candidate passed a Windows Unity 6000.6.10f1 native fixture with StandaloneWindows64 selected. The normal automatic flow established the Standalone and Editor reference profiles, enabled visible warnings and changed the prior prepared Input System 1.20.2-geurts.1 to the local 1.20.3-geurts.1. Native cancellation retained the observed settings. The old source produced one unused-field diagnostic before adoption. The new source keeps the UI label under the same compile condition as its existing uses.
+
+The native upgrade retained all 2,067 members. Only the expected declaration and package manifest changed, with no metadata changes. Host preparation also validated exact stock 1.20.1, preserved the original bytes and metadata, and prepared all 17 declared files. A cold rebuild after adoption completed without compiler warnings or errors. The strict default-diagnostic qualifier compiled all six actual source-bearing responses with zero diagnostics and unchanged inputs and policy copies. See [Validation.json](Validation.json) for the implementation commit and scope.
+
+This fixture covers the independent core and Input System without Unity UI. Whole-game dependencies, player compilation and native services require their owning evidence.
+
 ## Compiler qualification 0.5.0
 
 Bounded concurrent qualification retains all native source/reference/analyzer inputs, default diagnostic severity, warning4/warnings-as-errors, private output identity and final input observations. New host failure/race cases and a matched real compiler closure comparison are recorded in Validation/CompilerPerformance. Prior C# and compatibility-profile behavior remains bound to its original evidence; only the package version literal changes in Editor code.
