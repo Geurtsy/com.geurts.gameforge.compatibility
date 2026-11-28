@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.1 — 2026-11-29
+
+- Prepare exact Unity Version Control 2.14.0 and Unity Pipeline 1.0.1 for the Unity 6000.6.10f1 compiler gate.
+- Scope the exact TextMeshPro fields to their existing usage condition. Upgrade reviewed uGUI 2.6.0 and prepared 2.6.2-geurts.1 as 2.6.3-geurts.1.
+
 ## 0.6.0 — 2026-11-29
 
 - Support Unity 6000.6.10f1 for the existing automatic local repairs and Standalone/Editor .NET Framework 4.8 profile.

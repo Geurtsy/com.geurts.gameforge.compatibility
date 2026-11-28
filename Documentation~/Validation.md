@@ -1,5 +1,11 @@
 # Validation status
 
+## Unity dependency diagnostics in 0.6.1
+
+An isolated ComeSwimWithMe snapshot used Unity 6000.6.10f1 with Windows x64 selected and the reviewed native reference settings. The native probe verified that Unity registered and admitted local Unity Version Control 2.14.1-geurts.1, Unity Pipeline 1.0.2-geurts.1 and uGUI 2.6.3-geurts.1. Host preparation preserved all members, original bytes and metadata, including the upgrade from prior prepared uGUI 2.6.2-geurts.1.
+
+Native compilation completed with zero compiler diagnostics. The strict qualifier covered the same 115 source-bearing assembly identities as the baseline and reported zero diagnostics with unchanged inputs and diagnostic policies. The baseline recorded eleven Unity Version Control, one Unity Pipeline and three TextMeshPro Editor diagnostics. See [Validation.json](Validation.json) for exact implementation and preservation evidence. This fixture does not exercise a Windows player or a live project installation.
+
 ## Unity 6000.6.10f1 admission in 0.6.0
 
 The exact Git candidate passed a Windows Unity 6000.6.10f1 native fixture with StandaloneWindows64 selected. The normal automatic flow established the Standalone and Editor reference profiles, enabled visible warnings and changed the prior prepared Input System 1.20.2-geurts.1 to the local 1.20.3-geurts.1. Native cancellation retained the observed settings. The old source produced one unused-field diagnostic before adoption. The new source keeps the UI label under the same compile condition as its existing uses.

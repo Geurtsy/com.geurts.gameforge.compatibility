@@ -1,6 +1,6 @@
 {
   "formatVersion": 1,
-  "packageVersion": "0.6.0",
+  "packageVersion": "0.6.1",
   "normalization": "Strict UTF-8; optional BOM stripped only for normalized hashes; CRLF/LF/CR to LF, no trimming; retain source BOM and consistent newline convention in private outputs.",
   "profiles": [
     {
@@ -147,7 +147,7 @@
       "identifier": "ugui_2_6_0_unity66",
       "name": "uGUI 2.6.0 / Unity 6.6 Editor and player legacy-data repair",
       "sourceVersion": "2.6.0",
-      "outputVersion": "2.6.2-geurts.1",
+      "outputVersion": "2.6.3-geurts.1",
       "versionMarker": "package.json",
       "versionMarkerContains": "\"name\": \"com.unity.ugui\"",
       "notice": "Unity Companion License derivative; preserve LICENSE/copyright/notices. Not an official Unity release. Three inactive Editor fields and the serialized legacy font fallback field are repaired without deleting its identity or changing active fallback behavior. Read-only legacy inspection remains useful in players and is used by the real Editor migration; compiler and renderer proof remain scoped separately.",
@@ -157,9 +157,9 @@
           "path": "Editor/TMP/TMPro_ContextMenus.cs",
           "operations": [
             {
-              "kind": "guard_legacy_fields",
-              "before": "m_copiedTexture",
-              "after": "m_copiedAtlasProperties",
+              "kind": "replace",
+              "before": "        private static Texture m_copiedTexture;\n\n        private static Material m_copiedProperties;\n        private static Material m_copiedAtlasProperties;\n",
+              "after": "        #if !TEXTCORE_1_0_OR_NEWER\n        private static Texture m_copiedTexture;\n\n        private static Material m_copiedProperties;\n        private static Material m_copiedAtlasProperties;\n        #endif\n",
               "expectedMatches": 1
             }
           ]
@@ -209,7 +209,13 @@
             {
               "kind": "replace",
               "before": "\"version\": \"2.6.0\"",
-              "after": "\"version\": \"2.6.2-geurts.1\"",
+              "after": "\"version\": \"2.6.3-geurts.1\"",
+              "expectedMatches": 1
+            },
+            {
+              "kind": "replace",
+              "before": "\"version\": \"2.6.2-geurts.1\"",
+              "after": "\"version\": \"2.6.3-geurts.1\"",
               "expectedMatches": 1
             },
             {
@@ -220,7 +226,8 @@
             }
           ]
         }
-      ]
+      ],
+      "priorPreparedVersion": "2.6.2-geurts.1"
     },
     {
       "identifier": "input_1_20_1_unity66",
@@ -1265,6 +1272,109 @@
               "kind": "replace",
               "before": "  \"name\": \"com.unity.collab-proxy\",\n  \"displayName\": \"Unity Version Control\",\n  \"version\": \"2.13.6\",\n  \"unity\": \"6000.0\",\n  \"description\": \"The package gives you the ability to use Unity Version Control in the Unity editor. To use Unity Version Control, a subscription is required. Learn more about how you can get started for free by visiting https://unity.com/solutions/version-control\",\n",
               "after": "  \"name\": \"com.unity.collab-proxy\",\n  \"displayName\": \"Unity Version Control\",\n  \"version\": \"2.13.7-geurts.1\",\n  \"unity\": \"6000.0\",\n  \"description\": \"The package gives you the ability to use Unity Version Control in the Unity editor. To use Unity Version Control, a subscription is required. Learn more about how you can get started for free by visiting https://unity.com/solutions/version-control\",\n",
+              "expectedMatches": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identifier": "unity_collab_proxy_2_14_0_unity66",
+      "name": "Unity Version Control 2.14.0 / exact Editor diagnostics",
+      "sourceVersion": "2.14.0",
+      "outputVersion": "2.14.1-geurts.1",
+      "versionMarker": "package.json",
+      "versionMarkerContains": "\"com.unity.collab-proxy\"",
+      "notice": "Conditional SOURCE preparation for an actually selected/installed optional package; no automatic install or feature exclusion. Exact reviewed private owner1a8805e868df5e7cf7207fd0c4412444dcd6f9c0. Component compiler/schema/default contracts pass; fresh combined native compiler/shader/serialization/runtime and affected job/render acceptance remain REQUIRED, not certified. Preserve all upstream/custom third-party licenses, notices, metadata and source members.",
+      "privateLicensedSource": false,
+      "optionalInstalledPackageIdentity": "com.unity.collab-proxy",
+      "requiredNativeTarget": "",
+      "files": [
+        {
+          "path": "Editor/CodeEditor/Editing/LineNumberMargin.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "    internal class LineNumberMargin : AbstractMargin\n    {\n        private AnchorSegment _selectionStart;\n        private bool _selecting;\n\n        internal float LeftHorizontalMargin { get; set; } = 5;\n",
+              "after": "    internal class LineNumberMargin : AbstractMargin\n    {\n\n        internal float LeftHorizontalMargin { get; set; } = 5;\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Editor/CodeEditor/Platform/PathFigure.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "        private PathSegments? _segments;\n\n        private IDisposable? _segmentsDisposable;\n\n        private IDisposable? _segmentsPropertiesDisposable;\n\n        /// <summary>\n",
+              "after": "        private PathSegments? _segments;\n\n        private IDisposable? _segmentsDisposable = default;\n\n        private IDisposable? _segmentsPropertiesDisposable = default;\n\n        /// <summary>\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Editor/CodeEditor/Rendering/TextView.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "    {\n        bool _isMeasureValid;\n        private EventHandler _scrollInvalidated;\n\n        private readonly CurrentLineHighlightRenderer _currentLineHighlightRenderer;\n",
+              "after": "    {\n        bool _isMeasureValid;\n\n        private readonly CurrentLineHighlightRenderer _currentLineHighlightRenderer;\n",
+              "expectedMatches": 1
+            },
+            {
+              "kind": "replace",
+              "before": "        private float _wideSpaceWidth; // Width of an 'x'. Used as basis for the tab width, and for scrolling.\n        private float _defaultLineHeight; // Height of a line containing 'x'. Used for scrolling.\n        private float _defaultBaseline; // Baseline of a line containing 'x'. Used for TextTop/TextBottom calculation.\n        private List<VisualLine> _allVisualLines = new List<VisualLine>();\n        private ReadOnlyCollection<VisualLine> _visibleVisualLines;\n",
+              "after": "        private float _wideSpaceWidth; // Width of an 'x'. Used as basis for the tab width, and for scrolling.\n        private float _defaultLineHeight; // Height of a line containing 'x'. Used for scrolling.\n        private float _defaultBaseline = default; // Baseline of a line containing 'x'. Used for TextTop/TextBottom calculation.\n        private List<VisualLine> _allVisualLines = new List<VisualLine>();\n        private ReadOnlyCollection<VisualLine> _visibleVisualLines;\n",
+              "expectedMatches": 1
+            },
+            {
+              "kind": "replace",
+              "before": "        private LinkElementGenerator _linkElementGenerator;\n        private MailLinkElementGenerator _mailLinkElementGenerator;\n        TextFormatter mFormatter;\n\n        private void UpdateBuiltinElementGeneratorsFromOptions()\n",
+              "after": "        private LinkElementGenerator _linkElementGenerator;\n        private MailLinkElementGenerator _mailLinkElementGenerator;\n\n        private void UpdateBuiltinElementGeneratorsFromOptions()\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Editor/Diff/Image/Views/ImageViewer/ImageView.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "        UnityEngine.Texture mTexture;\n        ColorWriteMask mChannelMode = ColorWriteMask.All;\n        Texture2D mFilteredTexture;\n    }\n}\n",
+              "after": "        UnityEngine.Texture mTexture;\n        ColorWriteMask mChannelMode = ColorWriteMask.All;\n    }\n}\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Editor/Diff/Image/Views/Swipe/SwipeImageView.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "        Texture2D mLeftTexture;\n        Texture2D mRightTexture;\n        Texture2D mLeftFilteredTexture;\n        Texture2D mRightFilteredTexture;\n        ColorWriteMask mChannelMode = ColorWriteMask.All;\n        ScrollView mScrollView;\n",
+              "after": "        Texture2D mLeftTexture;\n        Texture2D mRightTexture;\n        ColorWriteMask mChannelMode = ColorWriteMask.All;\n        ScrollView mScrollView;\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Editor/Views/BranchExplorer/BranchExplorerViewer.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "        // set to true to enable a label showing the number\n        // of currently realized shapes in the canvas\n        bool mDebugRealizedShapes;\n\n        AsyncTaskLoader mTaskLoader;\n",
+              "after": "        // set to true to enable a label showing the number\n        // of currently realized shapes in the canvas\n        bool mDebugRealizedShapes = default;\n\n        AsyncTaskLoader mTaskLoader;\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "package.json",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "\"version\": \"2.14.0\"",
+              "after": "\"version\": \"2.14.1-geurts.1\"",
               "expectedMatches": 1
             }
           ]
@@ -4236,6 +4346,41 @@
               "kind": "replace",
               "before": "\"version\": \"1.0.0-pre.1\"",
               "after": "\"version\": \"1.0.0-pre.1-geurts.1\"",
+              "expectedMatches": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identifier": "unity_pipeline_1_0_1_editor_field",
+      "name": "Unity Pipeline 1.0.1 / Editor conditional verifier declaration",
+      "sourceVersion": "1.0.1",
+      "outputVersion": "1.0.2-geurts.1",
+      "versionMarker": "package.json",
+      "versionMarkerContains": "\"com.unity.pipeline\"",
+      "optionalInstalledPackageIdentity": "com.unity.pipeline",
+      "notice": "Preserve all source and notices. The push verifier exists only in the Player branch where it is constructed and consumed; Editor push behavior remains unchanged. No warning suppression or feature removal.",
+      "privateLicensedSource": false,
+      "files": [
+        {
+          "path": "Runtime/PlayerSupport/RuntimePipelineDriver.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "        private PushVerifier m_PushVerifier;\n",
+              "after": "#if !UNITY_EDITOR\n        private PushVerifier m_PushVerifier;\n#endif\n",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "package.json",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "\"version\": \"1.0.1\"",
+              "after": "\"version\": \"1.0.2-geurts.1\"",
               "expectedMatches": 1
             }
           ]

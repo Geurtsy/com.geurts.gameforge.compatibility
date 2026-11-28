@@ -1,6 +1,6 @@
 {
-  "packageVersion": "0.6.0",
-  "scope": "Unity 6000.6.10f1 native Editor admission, automatic local Input System upgrade and strict compilation of the final independent fixture. Prior evidence retains its original scope.",
+  "packageVersion": "0.6.1",
+  "scope": "Source-matched Unity 6000.6.10f1 native package admission and full unsuppressed C# compilation of an isolated ComeSwimWithMe snapshot. Prior Editor-admission evidence retains its separate scope.",
   "evidence": [
     {
       "path": "Documentation~/Validation/CompilerPerformance/SpeedComparison.json"
@@ -53,6 +53,73 @@
       "The independent fixture exercised Input System without Unity UI. A legacy Input System field warning was observed before native adoption.",
       "The fixture does not qualify an entire game dependency graph, a Windows player, or native services.",
       "Unlisted Editor patches and dependency versions remain unreviewed."
+    ]
+  },
+  "remainingDependencyDiagnostics": {
+    "testedImplementationCommit": "dfc22ae45c4091c69dc5b5a7308506bc46dcf98c",
+    "unity": "6000.6.10f1",
+    "target": "Windows x64 selected for the Editor compilation",
+    "nativeCompilerDiagnostics": 0,
+    "nativePackageAdmissionPassed": true,
+    "firstPartyInputs": "The preserved game snapshot includes its separately verified serialized-reference warning patch.",
+    "beforeByAssembly": {
+      "Unity.Pipeline": 1,
+      "Unity.PlasticSCM.Editor": 11,
+      "Unity.TextMeshPro.Editor": 3
+    },
+    "assembliesAfter": 115,
+    "diagnosticsAfter": 0,
+    "inputsAndDiagnosticPoliciesUnchanged": true,
+    "diagnosticPolicy": "native-default-diagnostics-v1",
+    "hostPreparation": [
+      {
+        "case": "collab",
+        "files": 3003,
+        "changed": [
+          "Editor/CodeEditor/Editing/LineNumberMargin.cs",
+          "Editor/CodeEditor/Platform/PathFigure.cs",
+          "Editor/CodeEditor/Rendering/TextView.cs",
+          "Editor/Diff/Image/Views/ImageViewer/ImageView.cs",
+          "Editor/Diff/Image/Views/Swipe/SwipeImageView.cs",
+          "Editor/Views/BranchExplorer/BranchExplorerViewer.cs",
+          "package.json"
+        ],
+        "output": "2.14.1-geurts.1"
+      },
+      {
+        "case": "pipeline",
+        "files": 778,
+        "changed": [
+          "Runtime/PlayerSupport/RuntimePipelineDriver.cs",
+          "package.json"
+        ],
+        "output": "1.0.2-geurts.1"
+      },
+      {
+        "case": "ugui-prior",
+        "files": 1421,
+        "changed": [
+          "Editor/TMP/TMPro_ContextMenus.cs",
+          "package.json"
+        ],
+        "output": "2.6.3-geurts.1"
+      },
+      {
+        "case": "ugui-stock",
+        "files": 1421,
+        "changed": [
+          "Editor/TMP/TMP_PackageUtilities.cs",
+          "Editor/TMP/TMP_SubMeshUI_Editor.cs",
+          "Editor/TMP/TMPro_ContextMenus.cs",
+          "Runtime/TMP/TMP_FontAsset.cs",
+          "package.json"
+        ],
+        "output": "2.6.3-geurts.1"
+      }
+    ],
+    "limits": [
+      "This fixture verifies source preparation, native local-package resolution, and C# compiler diagnostics.",
+      "A Windows player, native services, live game checkout installation, and queue publication were outside the fixture."
     ]
   }
 }
