@@ -132,14 +132,25 @@ def is_applied(text,op):
 
 def transform(text,profile_file,expected=None):
     if profile_file['path']=='package.json':
-        declaration=next((op for op in profile_file['operations'] if op['kind']=='replace' and manifest_value(op.get('after',''),'version')),None)
-        if declaration:
-            name=manifest_value(text,'name');version=manifest_value(text,'version')
-            if manifest_value(declaration['after'],'name') and name!=manifest_value(declaration['after'],'name'):raise ValueError('Package identity differs from declared patch context')
-            if version==manifest_value(declaration['after'],'version'):return text
-            if version!=manifest_value(declaration['before'],'version'):raise ValueError('Package version differs from declared patch context')
-            replacement=manifest_value(declaration['after'],'version')
-            return re.sub(r'("version"\s*:\s*")[^"]*(")',lambda m:m[1]+replacement+m[2],text,count=1)
+        declarations = [op for op in profile_file['operations']
+                        if op['kind'] == 'replace' and manifest_value(op.get('after', ''), 'version')]
+        if declarations:
+            name = manifest_value(text, 'name')
+            version = manifest_value(text, 'version')
+            prepared = declarations[0]['after']
+            if manifest_value(prepared, 'name') and name != manifest_value(prepared, 'name'):
+                raise ValueError('Package identity differs from declared patch context')
+            if version == manifest_value(prepared, 'version'):
+                return text
+            matching = [op for op in declarations if version and version == manifest_value(op['before'], 'version')]
+            if len(matching) != 1:
+                raise ValueError('Package version differs from declared patch context')
+            declaration = matching[0]
+            original_name = manifest_value(declaration['before'], 'name')
+            if original_name and name != original_name:
+                raise ValueError('Package identity differs from declared patch context')
+            replacement = manifest_value(declaration['after'], 'version')
+            return re.sub(r'("version"\s*:\s*")[^"]*(")', lambda m: m[1] + replacement + m[2], text, count=1)
     # Normalize declared prepared stages in memory before replaying the bounded sequence.
     for op in reversed(profile_file['operations']):
         if op['kind']=='replace' and op.get('after') and is_applied(text,op):

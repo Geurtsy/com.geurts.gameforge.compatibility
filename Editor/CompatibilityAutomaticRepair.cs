@@ -198,7 +198,7 @@ namespace Geurts.GameForge.Compatibility.Editor
             {
                 var matching = profiles.Where(profile => !profile.privateLicensedSource && CompatibilityPreflight.PackageIdentityFromProfile(profile) == package.name).ToArray();
                 if (matching.Length == 0) continue;
-                var exact = matching.Where(profile => package.version == profile.sourceVersion || package.version == profile.outputVersion).ToArray();
+                var exact = matching.Where(profile => CompatibilityPreflight.MatchesSourceVersion(profile, package.version) || package.version == profile.outputVersion).ToArray();
                 if (exact.Length != 1) { _state.blocked = true; Findings.Add(package.name + ": no unique reviewed profile for version " + package.version + "; unchanged."); continue; }
                 if (!CompatibilityPreflight.InspectNativeRequirements(exact[0].identifier).Satisfied) { _state.blocked = true; Findings.Add(package.name + ": native requirement not satisfied; unchanged."); continue; }
                 // A previously prepared Git cache may contain authenticated UPM metadata; validate it on the native thread without exporting it.

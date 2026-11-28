@@ -1,6 +1,6 @@
 {
   "formatVersion": 1,
-  "packageVersion": "0.4.2",
+  "packageVersion": "0.6.0",
   "normalization": "Strict UTF-8; optional BOM stripped only for normalized hashes; CRLF/LF/CR to LF, no trimming; retain source BOM and consistent newline convention in private outputs.",
   "profiles": [
     {
@@ -226,7 +226,8 @@
       "identifier": "input_1_20_1_unity66",
       "name": "Input System 1.20.1 / strict Unity 6.6 source preparation",
       "sourceVersion": "1.20.1",
-      "outputVersion": "1.20.2-geurts.1",
+      "priorPreparedVersion": "1.20.2-geurts.1",
+      "outputVersion": "1.20.3-geurts.1",
       "versionMarker": "package.json",
       "versionMarkerContains": "\"name\": \"com.unity.inputsystem\"",
       "notice": "Unity Companion License derivative. Preserve original license/copyright/notices; not an official Unity release. Scope: exact declared source files and version metadata only; all compilation and native behavior remain separately required.",
@@ -415,7 +416,24 @@
             {
               "kind": "replace",
               "before": "\"version\": \"1.20.1\"",
-              "after": "\"version\": \"1.20.2-geurts.1\"",
+              "after": "\"version\": \"1.20.3-geurts.1\"",
+              "expectedMatches": 1
+            },
+            {
+              "kind": "replace",
+              "before": "\"version\": \"1.20.2-geurts.1\"",
+              "after": "\"version\": \"1.20.3-geurts.1\"",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "InputSystem/Editor/Plugins/PlayerInput/PlayerInputEditor.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "        [NonSerialized] private GUIContent m_UIPropertyText;\n",
+              "after": "        #if UNITY_INPUT_SYSTEM_ENABLE_UI\n        [NonSerialized] private GUIContent m_UIPropertyText;\n        #endif\n",
               "expectedMatches": 1
             }
           ]

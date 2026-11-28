@@ -36,7 +36,7 @@ for path in root.rglob('*'):
             if '://' not in target and not target.startswith('#'):assert (path.parent/target.split('#')[0]).exists(),str(relative)+': '+target
 catalogue=json.loads((root/'Profiles/CompatibilityProfiles.json').read_text())
 assert len(catalogue['profiles'])==26
-assert sum(len(item['files']) for item in catalogue['profiles'])==310
+assert sum(len(item['files']) for item in catalogue['profiles'])==311
 for profile in catalogue['profiles']:
     assert profile.get('requiredNativeTarget','') in ('','windows_x64'), 'Unknown native target metadata'
     if profile.get('optionalInstalledPackageIdentity'):assert re.fullmatch(r'[a-z0-9]+(?:[._-][a-z0-9]+)*',profile['optionalInstalledPackageIdentity'])
@@ -47,4 +47,4 @@ for item in validation['evidence']:
     assert (root/item['path']).is_file(),item['path']+': evidence missing'
 for item in json.loads((root/'Documentation~/Evidence/OwnSourceCompile0.3.0.json').read_text())['sourceFiles']:
     assert (root/item['path']).is_file(),item['path']+': compiled source missing'
-print(json.dumps(dict(package=package['name'],version=package['version'],profiles=26,exactFiles=310,sourceChecks='passed')))
+print(json.dumps(dict(package=package['name'],version=package['version'],profiles=26,exactFiles=311,sourceChecks='passed')))

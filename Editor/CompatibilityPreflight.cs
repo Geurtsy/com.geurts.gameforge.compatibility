@@ -67,7 +67,7 @@ namespace Geurts.GameForge.Compatibility.Editor
                 {
                     var package = packages.FirstOrDefault(item => item.name == group.Key);
                     if (package == null) continue;
-                    var candidates = group.Where(item => package.version == item.sourceVersion || package.version == item.outputVersion).ToArray();
+                    var candidates = group.Where(item => MatchesSourceVersion(item, package.version) || package.version == item.outputVersion).ToArray();
                     if (candidates.Length != 1) { admitted = false; findings.Add("Installed optional source has no unique reviewed version profile: " + package.name + " " + package.version + ". No source is changed."); continue; }
                     var profile = candidates[0];
                     var requirement = ObserveNativeRequirement(profile);
@@ -315,8 +315,12 @@ namespace Geurts.GameForge.Compatibility.Editor
         {
             output = text;
             if (AdmitPreparedManifest(file, text)) return true;
-            var declaration = file.operations?.FirstOrDefault(operation => operation.kind == "replace" && ManifestValue(operation.before ?? "", "version").Length > 0);
-            if (declaration == null || (ManifestValue(declaration.before, "name").Length > 0 && ManifestValue(text, "name") != ManifestValue(declaration.before, "name")) || ManifestValue(text, "version") != ManifestValue(declaration.before, "version")) return false;
+            string currentVersion = ManifestValue(text, "version");
+            if (currentVersion.Length == 0) return false;
+
+            var declaration = file.operations?.SingleOrDefault(operation =>
+                operation.kind == "replace" && ManifestValue(operation.before ?? "", "version") == currentVersion);
+            if (declaration == null || (ManifestValue(declaration.before, "name").Length > 0 && ManifestValue(text, "name") != ManifestValue(declaration.before, "name"))) return false;
             string replacement = ManifestValue(declaration.after, "version");
             output = Regex.Replace(text, "(\"version\"[ \t\r\n]*:[ \t\r\n]*\")[^\"]*(\")", match => match.Groups[1].Value + replacement + match.Groups[2].Value, RegexOptions.CultureInvariant);
             return true;
@@ -326,11 +330,15 @@ namespace Geurts.GameForge.Compatibility.Editor
         internal static AutomaticManifestSnapshot CaptureAutomaticManifest(CompatibilityProfile profile, PackageInfo package)
         {
             var file = profile.files.SingleOrDefault(item => item.path == "package.json");
-            if (file == null || package.version != profile.sourceVersion || package.name != PackageIdentityFromProfile(profile)) return null;
+            if (file == null || !MatchesSourceVersion(profile, package.version) || package.name != PackageIdentityFromProfile(profile)) return null;
             string text = Decode(File.ReadAllBytes(SourcePath(package.resolvedPath, file.path)), out _, out _);
             string authored = Regex.Replace(text, ",[ \t\r\n]*\"_fingerprint\"[ \t\r\n]*:[ \t\r\n]*\"[^\"]*\"(?=[ \t\r\n]*}[ \t\r\n]*$)", "");
             return TryPrepareManifest(file, authored, out _) ? new AutomaticManifestSnapshot { RawText = text, AuthoredText = authored } : null;
         }
+
+        /// <summary>Accepts the exact upstream source or the declared previous prepared release.</summary>
+        internal static bool MatchesSourceVersion(CompatibilityProfile profile, string version) =>
+            !string.IsNullOrEmpty(version) && (version == profile.sourceVersion || version == profile.priorPreparedVersion);
 
         /// <summary>Reads only the exact package identity declared by a reviewed profile.</summary>
         internal static string PackageIdentityFromProfile(CompatibilityProfile profile)
