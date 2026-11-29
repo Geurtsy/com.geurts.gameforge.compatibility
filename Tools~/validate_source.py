@@ -7,7 +7,7 @@ capabilities=json.loads((root/'ForgeCapabilities.json').read_text(encoding='utf-
 release=json.loads((root/'ReleaseDocumentation.json').read_text(encoding='utf-8'))
 assert package['name']==capabilities['packageId']==release['packageId']=='com.geurts.gameforge.compatibility'
 assert package['displayName']=='Geurts Game Forge Compatibility'
-assert package['version']==capabilities['packageVersion']==release['packageVersion']=='0.6.2'
+assert package['version']==capabilities['packageVersion']==release['packageVersion']=='0.6.3'
 assert not any('geurts' in name for name in package.get('dependencies',{})), 'Prerequisite cannot depend on God/peer bricks'
 asmdef=json.loads((root/'Editor/Geurts.GameForge.Compatibility.Editor.asmdef').read_text())
 assert asmdef['references']==[] and asmdef['precompiledReferences']==[] and asmdef['includePlatforms']==['Editor']

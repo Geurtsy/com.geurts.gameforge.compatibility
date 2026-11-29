@@ -16,7 +16,7 @@ namespace Geurts.GameForge.Compatibility.Editor
     public static partial class CompatibilityPreflight
     {
         public const string PackageIdentity = "com.geurts.gameforge.compatibility";
-        public const string PackageVersion = "0.6.2";
+        public const string PackageVersion = "0.6.3";
         private static readonly string[] ReviewedEditorVersions =
         {
             "6000.6.3f1",
@@ -105,7 +105,12 @@ namespace Geurts.GameForge.Compatibility.Editor
         }
 
         /// <summary>Reuses one operation's resolved profile snapshot without repeatedly parsing the full catalogue on the Editor thread.</summary>
-        private static CompatibilityValidationReport ValidateSource(CompatibilityProfile profile, string sourceRoot, bool nativeManifest = true, AutomaticManifestSnapshot manifestSnapshot = null)
+        /// <param name="profile">The exact profile selected from the operation's validated catalogue.</param>
+        /// <param name="sourceRoot">The source folder to admit and inspect.</param>
+        /// <param name="nativeManifest">Whether the caller can consult registered Unity packages on the Editor thread.</param>
+        /// <param name="manifestSnapshot">Optional authored manifest metadata captured before background preparation.</param>
+        /// <returns>The bounded source-admission result.</returns>
+        internal static CompatibilityValidationReport ValidateSource(CompatibilityProfile profile, string sourceRoot, bool nativeManifest = true, AutomaticManifestSnapshot manifestSnapshot = null)
         {
             var report = new CompatibilityValidationReport { ProfileId = profile.identifier };
             try
@@ -217,7 +222,9 @@ namespace Geurts.GameForge.Compatibility.Editor
         }
 
         /// <summary>Refreshes actual native observations while reusing only this operation's already-resolved profile metadata.</summary>
-        private static CompatibilityNativeRequirementReport ObserveNativeRequirement(CompatibilityProfile profile)
+        /// <param name="profile">The exact profile selected for the current operation.</param>
+        /// <returns>The current platform, architecture and build-target observation.</returns>
+        internal static CompatibilityNativeRequirementReport ObserveNativeRequirement(CompatibilityProfile profile)
         {
             return EvaluateNativeRequirement(profile.requiredNativeTarget, Application.platform, IntPtr.Size == 8, System.Runtime.InteropServices.RuntimeInformation.ProcessArchitecture.ToString(), EditorUserBuildSettings.activeBuildTarget);
         }
@@ -250,13 +257,13 @@ namespace Geurts.GameForge.Compatibility.Editor
         /// <summary>Reports the verified exact-Editor standalone/editor reference profile and visible-warning setting without changes.</summary>
         public static CompatibilityProjectReport InspectStandaloneApiProfile()
         {
-            string current = PlayerSettings.GetApiCompatibilityLevel(NamedBuildTarget.Standalone).ToString();
-            string editor = PlayerSettings.GetEditorAssembliesCompatibilityLevel().ToString();
+            var current = PlayerSettings.GetApiCompatibilityLevel(NamedBuildTarget.Standalone);
+            var editor = PlayerSettings.GetEditorAssembliesCompatibilityLevel();
             string editorVersion = Application.unityVersion;
             bool supported = ReviewedEditorVersions.Contains(editorVersion, StringComparer.Ordinal);
-            return new CompatibilityProjectReport { SupportedEditor = supported, CurrentProfile = current, RequiredProfile = ApiCompatibilityLevel.NET_Unity_4_8.ToString(),
-                CurrentEditorProfile = editor, RequiredEditorProfile = EditorAssembliesCompatibilityLevel.NET_Unity_4_8.ToString(),
-                RequiresChange = PlayerSettings.GetApiCompatibilityLevel(NamedBuildTarget.Standalone) != ApiCompatibilityLevel.NET_Unity_4_8 || PlayerSettings.GetEditorAssembliesCompatibilityLevel() != EditorAssembliesCompatibilityLevel.NET_Unity_4_8,
+            return new CompatibilityProjectReport { SupportedEditor = supported, CurrentProfile = current.ToString(), RequiredProfile = ApiCompatibilityLevel.NET_Unity_4_8.ToString(),
+                CurrentEditorProfile = editor.ToString(), RequiredEditorProfile = EditorAssembliesCompatibilityLevel.NET_Unity_4_8.ToString(),
+                RequiresChange = current != ApiCompatibilityLevel.NET_Unity_4_8 || editor != EditorAssembliesCompatibilityLevel.NET_Unity_4_8,
                 SuppressCommonWarnings = PlayerSettings.suppressCommonWarnings,
                 Reason = supported
                     ? $"Reviewed Unity {editorVersion} reference profile. Verify the Standalone and Editor reference assemblies and compiler diagnostics after changes."
