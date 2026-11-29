@@ -1,4 +1,4 @@
-// IMPORTANT: This script must comply with GeurtsGameForgeCommandments/GeurtsTechniques/GeurtsTechnicalTechnique.md and folder placement rules in GeurtsGameForgeCommandments/GeurtsFolderStructureTechnique.md.
+// IMPORTANT: This script must comply with GeurtsGameForgeCommandments/GeurtsTechniques/GeurtsTechnicalTechnique.md and folder placement rules in GeurtsGameForgeCommandments/GeurtsTechniques/GeurtsFolderStructureTechnique.md.
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -138,12 +138,17 @@ namespace Geurts.GameForge.Compatibility.Editor
                 }
                 if (_preparation != null && _preparation.IsCompleted)
                 {
-                    var completed = _preparation; _preparation = null; UnlockReload();
+                    var completed = _preparation;
+                    UnlockReload();
                     var result = completed.GetAwaiter().GetResult();
+                    // Ready source waits on the same completed task until Unity can adopt it.
+                    if (_state.enabled && string.IsNullOrEmpty(result.Error) && !result.AlreadyCompatible && !Idle())
+                        return;
+
+                    _preparation = null;
                     if (!_state.enabled) { Publish("Paused. Any prepared private copy was retained; no source adoption was started."); Candidates.Clear(); }
                     else if (!string.IsNullOrEmpty(result.Error)) Remember(result.PreviousOutcome ? result.Error : _candidate.Label + ": blocked. " + result.Error, true);
                     else if (result.AlreadyCompatible) Remember(_candidate.Label + ": reviewed source already compatible.");
-                    else if (!Idle()) { _preparation = Task.FromResult(result); Subscribe(); return; }
                     else Adopt(result);
                     if (_addition != null) return;
                 }

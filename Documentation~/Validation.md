@@ -1,5 +1,11 @@
 # Validation status
 
+## Completed preparation while the Editor is busy in 0.6.2
+
+The exact completed-preparation branch retained one task across 10,000 busy updates in a .NET 8.0.21 fixture. It previously allocated 720,000 bytes replacing that task. The updated branch allocated zero bytes. Idle adoption, pause, errors and the already-compatible result matched the previous behavior. The reload lock released once in each case.
+
+Unity 6000.6.10f1 compiled the isolated package and its test dependencies. Strict qualification passed all four source-bearing assemblies with zero diagnostics and unchanged inputs. The fixture exercised the repair decision with Editor-state doubles. It did not dispatch native package adoption or update a game project. See [Validation.json](Validation.json) for the tested implementation.
+
 ## Unity dependency diagnostics in 0.6.1
 
 An isolated ComeSwimWithMe snapshot used Unity 6000.6.10f1 with Windows x64 selected and the reviewed native reference settings. The native probe verified that Unity registered and admitted local Unity Version Control 2.14.1-geurts.1, Unity Pipeline 1.0.2-geurts.1 and uGUI 2.6.3-geurts.1. Host preparation preserved all members, original bytes and metadata, including the upgrade from prior prepared uGUI 2.6.2-geurts.1.

@@ -1,6 +1,31 @@
 {
-  "packageVersion": "0.6.1",
-  "scope": "Source-matched Unity 6000.6.10f1 native package admission and full unsuppressed C# compilation of an isolated ComeSwimWithMe snapshot. Prior Editor-admission evidence retains its separate scope.",
+  "packageVersion": "0.6.2",
+  "scope": "Deferred repair-result lifecycle and complete isolated Unity 6000.6.10f1 compilation. Previous source-admission and compiler records retain their original inputs and scope.",
+  "completedPreparationWait": {
+    "testedImplementationCommit": "5d0bfabaf9296569247bd2f65ddc7e1e73b1e998",
+    "unity": "6000.6.10f1",
+    "nativeCompilerExitCode": 0,
+    "diagnosticPolicy": "native-default-diagnostics-v1",
+    "sourceBearingAssemblies": 4,
+    "compilerDiagnostics": 0,
+    "inputsUnchanged": true,
+    "hostLifecycle": {
+      "runtime": ".NET 8.0.21",
+      "busyTicks": 10000,
+      "taskReplacementsBefore": 10000,
+      "taskReplacementsAfter": 0,
+      "allocatedBytesBefore": 720000,
+      "allocatedBytesAfter": 0,
+      "matchingCases": [
+        "One adoption on return to idle Edit Mode",
+        "Pause before adoption",
+        "New preparation error",
+        "Retained previous error",
+        "Already compatible source"
+      ],
+      "nativeAdoptionExercised": false
+    }
+  },
   "evidence": [
     {
       "path": "Documentation~/Validation/CompilerPerformance/SpeedComparison.json"
