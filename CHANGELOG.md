@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.2 — 2026-11-29
+
+- Keep the completed preparation task while Unity is busy. Adopt the prepared source once idle Edit Mode resumes.
+- Correct the capability description to match source identity, version and patch-context admission.
+
 ## 0.6.1 — 2026-11-29
 
 - Prepare exact Unity Version Control 2.14.0 and Unity Pipeline 1.0.1 for the Unity 6000.6.10f1 compiler gate.

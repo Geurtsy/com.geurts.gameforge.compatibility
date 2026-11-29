@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "packageId": "com.geurts.gameforge.compatibility",
-  "packageVersion": "0.6.1",
+  "packageVersion": "0.6.2",
   "maturity": "pre_release",
   "prerequisites": [],
   "features": [
@@ -18,7 +18,7 @@
     },
     {
       "id": "source_admission",
-      "description": "Exact declared source/hash admission and dry-run transformation",
+      "description": "Exact source identity, version and patch-context admission with a dry-run transformation",
       "implemented": true,
       "maturity": "pre_release",
       "provider": "editor",

@@ -1,6 +1,6 @@
 {
   "name": "com.geurts.gameforge.compatibility",
-  "version": "0.6.1",
+  "version": "0.6.2",
   "displayName": "Geurts Game Forge Compatibility",
   "description": "Independent automatic local compatibility repairs on Editor startup and package changes, exact source admission and private preparation. No God or licensed assembly dependency.",
   "unity": "6000.6",
