@@ -205,16 +205,17 @@ namespace Geurts.GameForge.Compatibility.Editor
                 if (matching.Length == 0) continue;
                 var exact = matching.Where(profile => CompatibilityPreflight.MatchesSourceVersion(profile, package.version) || package.version == profile.outputVersion).ToArray();
                 if (exact.Length != 1) { _state.blocked = true; Findings.Add(package.name + ": no unique reviewed profile for version " + package.version + "; unchanged."); continue; }
-                if (!CompatibilityPreflight.InspectNativeRequirements(exact[0].identifier).Satisfied) { _state.blocked = true; Findings.Add(package.name + ": native requirement not satisfied; unchanged."); continue; }
+                var selectedProfile = exact[0];
+                if (!CompatibilityPreflight.ObserveNativeRequirement(selectedProfile).Satisfied) { _state.blocked = true; Findings.Add(package.name + ": native requirement not satisfied; unchanged."); continue; }
                 // A previously prepared Git cache may contain authenticated UPM metadata; validate it on the native thread without exporting it.
-                if (package.source == PackageSource.Git && package.version == exact[0].outputVersion)
+                if (package.source == PackageSource.Git && package.version == selectedProfile.outputVersion)
                 {
-                    var report = CompatibilityPreflight.Validate(exact[0].identifier, package.resolvedPath);
+                    var report = CompatibilityPreflight.ValidateSource(selectedProfile, package.resolvedPath);
                     _state.blocked |= !report.Admitted || !report.AlreadyCompatible;
                     Findings.Add(package.name + (report.Admitted && report.AlreadyCompatible ? ": reviewed prepared Git source retained." : ": prepared Git source not admitted. " + string.Join(" ", report.Findings)));
                     continue;
                 }
-                Candidates.Enqueue(new AutomaticCandidate { Profile = exact[0], Root = package.resolvedPath, Identity = package.name, Label = package.name, Manifest = CompatibilityPreflight.CaptureAutomaticManifest(exact[0], package) });
+                Candidates.Enqueue(new AutomaticCandidate { Profile = selectedProfile, Root = package.resolvedPath, Identity = package.name, Label = package.name, Manifest = CompatibilityPreflight.CaptureAutomaticManifest(selectedProfile, package) });
             }
             var roots = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
             foreach (var assembly in CompilationPipeline.GetAssemblies())

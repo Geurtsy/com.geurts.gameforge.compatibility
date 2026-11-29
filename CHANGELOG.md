@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.3 — 2026-11-29
+
+- Reuse resolved profiles during each automatic scan while retaining fresh native observations and source checks.
+- Read each native API compatibility setting once per report.
+
 ## 0.6.2 — 2026-11-29
 
 - Keep the completed preparation task while Unity is busy. Adopt the prepared source once idle Edit Mode resumes.
