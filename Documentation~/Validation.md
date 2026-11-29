@@ -1,5 +1,11 @@
 # Validation status
 
+## Automatic discovery profile reuse in 0.6.3
+
+The same Unity 6000.6.10f1 Windows x64 Editor admitted the same three profiles before and after the change. Nine alternating sample pairs measured a median of 110.93 ms versus 88.91 ms per discovery scan. Separate-process timings varied. The isolated 16-assembly compiler closure passed with zero diagnostics and unchanged inputs.
+
+An eight-package fixture covered prepared Git sources, a blocked native target, an ambiguous source, and an unreviewed version. It reduced catalogue loads from seven to one while retaining all four native observations and both prepared-source checks. The fixtures measured discovery without dispatching preparation or package adoption. See [Validation.json](Validation.json) for the source and limits.
+
 ## Completed preparation while the Editor is busy in 0.6.2
 
 The exact completed-preparation branch retained one task across 10,000 busy updates in a .NET 8.0.21 fixture. It previously allocated 720,000 bytes replacing that task. The updated branch allocated zero bytes. Idle adoption, pause, errors and the already-compatible result matched the previous behavior. The reload lock released once in each case.

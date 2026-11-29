@@ -1,6 +1,32 @@
 {
-  "packageVersion": "0.6.2",
-  "scope": "Deferred repair-result lifecycle and complete isolated Unity 6000.6.10f1 compilation. Previous source-admission and compiler records retain their original inputs and scope.",
+  "packageVersion": "0.6.3",
+  "scope": "Automatic discovery parity, paired Editor timing, and complete isolated Unity 6000.6.10f1 compilation. Previous source-admission and compiler records retain their original inputs and scope.",
+  "discoveryProfileReuse": {
+    "testedImplementationCommit": "873405baae8644dd26dc1fb4ee351961cdaaeea3",
+    "unity": "6000.6.10f1",
+    "target": "StandaloneWindows64",
+    "nativeCompilerExitCode": 0,
+    "diagnosticPolicy": "native-default-diagnostics-v1",
+    "sourceBearingAssemblies": 16,
+    "compilerDiagnostics": 0,
+    "inputsUnchanged": true,
+    "nativePairedMedian": {
+      "profiles": 3,
+      "samplePairs": 9,
+      "scansPerSample": 5,
+      "beforeMilliseconds": 110.93202,
+      "afterMilliseconds": 88.90562,
+      "decisionsMatched": true
+    },
+    "mixedPackageFixture": {
+      "packageCases": 8,
+      "catalogueLoadsBefore": 7,
+      "catalogueLoadsAfter": 1,
+      "nativeObservationsRetained": 4,
+      "preparedGitChecksRetained": 2
+    },
+    "limits": "The native timing used both discovery implementations in one Editor process. Separate-process timings varied. Preparation, native adoption, and game-player timing were outside this comparison."
+  },
   "completedPreparationWait": {
     "testedImplementationCommit": "5d0bfabaf9296569247bd2f65ddc7e1e73b1e998",
     "unity": "6000.6.10f1",
