@@ -1,6 +1,7 @@
 // IMPORTANT: This script must comply with GeurtsGameForgeCommandments/GeurtsTechniques/GeurtsTechnicalTechnique.md and folder placement rules in GeurtsGameForgeCommandments/GeurtsFolderStructureTechnique.md.
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Security.Cryptography;
@@ -42,6 +43,25 @@ namespace Geurts.GameForge.Compatibility.Editor.Tests
             string target = Path.GetFullPath(_root);
             if (!target.StartsWith(temporary, StringComparison.OrdinalIgnoreCase) || !Path.GetFileName(target).StartsWith("GFAT_", StringComparison.Ordinal)) throw new InvalidOperationException("Test cleanup escaped its named temporary scope.");
             if (Directory.Exists(target)) Directory.Delete(target, true);
+        }
+
+        /// <summary>Preserves normalized roots and duplicate detection while skipping unrelated or unknown layouts.</summary>
+        [Test]
+        public void QuantumRootScreeningPreservesExactLayoutAndDuplicateRoots()
+        {
+            var roots = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            CompatibilityPreflight.AddQuantumRoot(roots, Path.Combine(_source, "Source", "Scripts", "Other.cs"));
+            CompatibilityPreflight.AddQuantumRoot(roots, Path.Combine(_source, "Unknown", "Scripts", "QuantumConsole.cs"));
+            CompatibilityPreflight.AddQuantumRoot(roots, Path.Combine(_source, "Source", "Scripts", "QuantumConsole.cs.meta"));
+            Assert.That(roots, Is.Empty);
+
+            CompatibilityPreflight.AddQuantumRoot(roots, Path.Combine(_source, "Source", "Scripts", "Intermediate", "..", "quantumconsole.CS"));
+            CompatibilityPreflight.AddQuantumRoot(roots, Path.Combine(_source.Replace('\\', '/'), "Source", "Scripts", "QuantumConsole.cs"));
+            Assert.That(roots, Is.EquivalentTo(new[] { Path.GetFullPath(_source).Replace('\\', '/') }));
+
+            string other = Path.Combine(_root, "Assets", "SecondVendor");
+            CompatibilityPreflight.AddQuantumRoot(roots, Path.Combine(other, "Source", "Scripts", "QuantumConsole.cs"));
+            Assert.That(roots.Count, Is.EqualTo(2));
         }
 
         /// <summary>Runs real automatic preparation against the captured synthetic profile.</summary>

@@ -219,8 +219,9 @@ namespace Geurts.GameForge.Compatibility.Editor
             }
             var roots = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
             foreach (var assembly in CompilationPipeline.GetAssemblies())
-                foreach (string source in assembly.sourceFiles) AddQuantumRoot(roots, Path.GetFullPath(source));
-            foreach (string identity in AssetDatabase.FindAssets("QuantumConsole t:MonoScript")) AddQuantumRoot(roots, Path.GetFullPath(AssetDatabase.GUIDToAssetPath(identity)));
+                foreach (string source in assembly.sourceFiles) CompatibilityPreflight.AddQuantumRoot(roots, source);
+            foreach (string identity in AssetDatabase.FindAssets("QuantumConsole t:MonoScript"))
+                CompatibilityPreflight.AddQuantumRoot(roots, AssetDatabase.GUIDToAssetPath(identity));
             if (roots.Count == 1) Candidates.Enqueue(new AutomaticCandidate { Profile = profiles.Single(item => item.identifier == "qc_2_6_7_unity66"), Root = roots.Single(), Identity = "", Label = "Quantum Console" });
             else if (roots.Count > 1) { _state.blocked = true; Findings.Add("Quantum Console: multiple roots found; unchanged. Resolve duplicate imports before Retry."); }
             else Findings.Add("Quantum Console: not discovered; no licensed source acquired.");
@@ -231,14 +232,6 @@ namespace Geurts.GameForge.Compatibility.Editor
             }
             catch (Exception error) { _state.blocked = true; Findings.Add("Native settings unchanged: " + error.Message); }
             Publish("Checking installed compatibility profiles. No executable selection is required.");
-        }
-
-        /// <summary>Accepts only the exact known script suffix, preserving unknown folder layouts.</summary>
-        private static void AddQuantumRoot(HashSet<string> roots, string source)
-        {
-            const string suffix = "/Source/Scripts/QuantumConsole.cs";
-            string normalized = source.Replace('\\', '/');
-            if (normalized.EndsWith(suffix, StringComparison.OrdinalIgnoreCase)) roots.Add(normalized.Substring(0, normalized.Length - suffix.Length));
         }
 
         /// <summary>Records an attempt before any private writes and moves expensive filesystem work off the UI thread.</summary>

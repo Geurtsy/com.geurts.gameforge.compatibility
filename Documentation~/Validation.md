@@ -1,5 +1,11 @@
 # Validation status
 
+## Compiler-path screening in 0.6.4
+
+The paired Windows Unity 6000.6.10f1 fixture walked 1,097 native compiler paths and five synthetic root-layout controls. Both implementations found the same two distinct roots. Median processing time was 13.46 ms before and 2.42 ms after per scan. Separate allocation samples recorded 19,848 and 83 managed allocation events per scan.
+
+The automatic discovery check selected the same three prepared packages and preserved the manifest. All 31 Editor tests and 33 host checks passed. The complete 15-assembly compiler replay retained default diagnostics with zero warnings or errors. [Exact-scope evidence](Validation.json).
+
 ## Automatic discovery profile reuse in 0.6.3
 
 The same Unity 6000.6.10f1 Windows x64 Editor admitted the same three profiles before and after the change. Nine alternating sample pairs measured a median of 110.93 ms versus 88.91 ms per discovery scan. Separate-process timings varied. The isolated 16-assembly compiler closure passed with zero diagnostics and unchanged inputs.

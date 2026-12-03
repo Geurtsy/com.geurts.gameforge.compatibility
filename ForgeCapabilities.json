@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "packageId": "com.geurts.gameforge.compatibility",
-  "packageVersion": "0.6.3",
+  "packageVersion": "0.6.4",
   "maturity": "pre_release",
   "prerequisites": [],
   "features": [
@@ -97,7 +97,7 @@
   "operations": [],
   "validation": {
     "unityVersion": "6000.6.10f1",
-    "scope": "Exact Unity 6000.6.10f1 dependency repairs for Unity Version Control, Unity Pipeline and uGUI/TextMeshPro. Validation.json records the tested project inputs, compiler coverage and retained Editor-admission evidence.",
+    "scope": "Unity 6000.6.10f1 compiler-path screening, exact prepared-source discovery, package source regressions and full default-diagnostic Editor compiler replay.",
     "unverified": [
       "Real native Steam/account/device/relay and distribution acceptance.",
       "Other platforms, IL2CPP, other Editors and physical input/rendering feature acceptance beyond the recorded focused checks."
