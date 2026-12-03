@@ -1,5 +1,5 @@
 {
-  "packageVersion": "0.6.4",
+  "packageVersion": "0.6.5",
   "scope": "Compiler source-path screening, exact local discovery and prepared-source regression checks on Unity 6000.6.10f1.",
   "compilerPathScreening": {
     "testedImplementationCommit": "042e75660daae842212ebda5c87790ffa0845bdd",

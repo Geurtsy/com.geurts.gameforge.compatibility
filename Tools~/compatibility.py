@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import re
 import shutil
+import stat
 import sys
 from datetime import datetime, timezone
 
@@ -23,7 +24,12 @@ def checked(value):
     if len(str(path)) > 259:
         raise ValueError('Path exceeds 259 characters: ' + str(path))
     for entry in (path, *path.parents):
-        if entry.is_symlink() or getattr(entry, 'is_junction', lambda: False)():
+        try:
+            state = entry.lstat()
+        except (FileNotFoundError, NotADirectoryError):
+            # Validate the existing ancestors of a prospective output path.
+            continue
+        if stat.S_ISLNK(state.st_mode) or getattr(state, 'st_reparse_tag', 0) == stat.IO_REPARSE_TAG_MOUNT_POINT:
             raise ValueError('Linked path preserved: ' + str(entry))
     return path
 
