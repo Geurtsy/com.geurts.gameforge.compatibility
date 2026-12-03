@@ -1,5 +1,6 @@
 // IMPORTANT: This script must comply with GeurtsGameForgeCommandments/GeurtsTechniques/GeurtsTechnicalTechnique.md and folder placement rules in GeurtsGameForgeCommandments/GeurtsFolderStructureTechnique.md.
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -7,6 +8,7 @@ using System.Security.Cryptography;
 using System.Text;
 using NUnit.Framework;
 using UnityEngine.UIElements;
+using UnityEngine.TestTools;
 
 namespace Geurts.GameForge.Compatibility.Editor.Tests
 {
@@ -280,14 +282,14 @@ namespace Geurts.GameForge.Compatibility.Editor.Tests
         }
 
         /// <summary>The real UI toggle updates the project preference without any source folder or executable selection.</summary>
-        [Test]
-        public void WindowToggleUpdatesAutomaticPreference()
+        [UnityTest]
+        public IEnumerator WindowToggleUpdatesAutomaticPreference()
         {
             bool original = CompatibilityAutomaticRepair.Enabled;
             var window = UnityEngine.ScriptableObject.CreateInstance<CompatibilityWindow>();
             try
             {
-                window.CreateGUI();
+                window.Show(); window.CreateGUI(); yield return null;
                 var toggle = window.rootVisualElement.Query<Toggle>().ToList().Single(item => item.label == "Repair when Unity opens and packages change"); Assert.That(toggle, Is.Not.Null);
                 toggle.value = !original; Assert.That(CompatibilityAutomaticRepair.Enabled, Is.EqualTo(!original));
                 toggle.value = original; Assert.That(CompatibilityAutomaticRepair.Enabled, Is.EqualTo(original));
