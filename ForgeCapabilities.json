@@ -97,7 +97,7 @@
   "operations": [],
   "validation": {
     "unityVersion": "6000.6.10f1",
-    "scope": "Unity 6000.6.10f1 compiler-path screening, exact prepared-source discovery, package source regressions and full default-diagnostic Editor compiler replay.",
+    "scope": "Windows host path screening, source regressions, exact Git-resolved Unity 6000.6.10f1 Editor compilation and full default-diagnostic replay of the 17-brick fixture.",
     "unverified": [
       "Real native Steam/account/device/relay and distribution acceptance.",
       "Other platforms, IL2CPP, other Editors and physical input/rendering feature acceptance beyond the recorded focused checks."
