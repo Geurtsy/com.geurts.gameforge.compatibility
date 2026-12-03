@@ -1,5 +1,11 @@
 # Validation status
 
+## Host path observations in 0.6.5
+
+One no-follow metadata read identifies symbolic links and Windows directory junctions in each path component. Missing output paths still require checks of their existing ancestors. The Windows fixture refused a directory junction and both existing and missing descendants.
+
+Four alternating scan pairs over 5,484 real compiler input paths measured medians of 2.72 and 1.58 seconds. In one sequential 103-assembly Unity 6000.6.10f1 replay pair, input inventory took 6.25 and 3.48 seconds. The replays retained identical compiler inputs and private arguments with zero diagnostics. The exact Git candidate also imported and passed strict Editor compilation in a separate minimal project. [Scope and results](Validation.json).
+
 ## Compiler-path screening in 0.6.4
 
 The paired Windows Unity 6000.6.10f1 fixture walked 1,097 native compiler paths and five synthetic root-layout controls. Both implementations found the same two distinct roots. Median processing time was 13.46 ms before and 2.42 ms after per scan. Separate allocation samples recorded 19,848 and 83 managed allocation events per scan.

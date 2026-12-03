@@ -1,6 +1,79 @@
 {
-  "packageVersion": "0.6.4",
-  "scope": "Compiler source-path screening, exact local discovery and prepared-source regression checks on Unity 6000.6.10f1.",
+  "packageVersion": "0.6.5",
+  "scope": "Host path screening, exact Git-resolved Unity Editor compilation and matched full compiler replay on Unity 6000.6.10f1.",
+  "hostPathObservation": {
+    "testedImplementationCommit": "a31e539f397461b13b00beffa158e42341cb8aed",
+    "baselineCommit": "0a6cbcff1c1640ff2f5946a4aa3e670611d50664",
+    "commandmentsCommit": "cb7b623d675b6a3e102cd38f85821f994a2b9231",
+    "unity": "6000.6.10f1",
+    "hostSafetyChecks": {
+      "preparation": 16,
+      "qualification": 11
+    },
+    "nativeGitImport": {
+      "testedImplementationCommit": "a31e539f397461b13b00beffa158e42341cb8aed",
+      "testedPackageGitUrl": "https://github.com/Geurtsy/com.geurts.gameforge.compatibility.git#a31e539f397461b13b00beffa158e42341cb8aed",
+      "unity": "6000.6.10f1",
+      "packageVersion": "0.6.5",
+      "qualifiedAssemblies": [
+        "Geurts.GameForge.Compatibility.Editor"
+      ],
+      "compilerDiagnostics": 0,
+      "nativeExitCode": 0,
+      "compilerInputsPreserved": true
+    },
+    "cohortCompilerReplay": {
+      "unity": "6000.6.10f1",
+      "assemblies": 103,
+      "uniqueInputs": 5484,
+      "diagnostics": 0,
+      "identicalNativeInputsAndPrivateArguments": true,
+      "inputsAndPrivatePolicyPreserved": true,
+      "timings": {
+        "released": {
+          "durationSeconds": 89.35488280000573,
+          "inventorySeconds": 6.246576000005007,
+          "compilationSeconds": 83.10830680000072
+        },
+        "candidate": {
+          "durationSeconds": 75.0486654999986,
+          "inventorySeconds": 3.484943799994653,
+          "compilationSeconds": 71.56372170000395
+        }
+      },
+      "scope": "One sequential pair on the unchanged disposable 17-package Unity cohort. Native project import was previously completed. Host load and cache effects can affect overall replay time."
+    },
+    "pathCheckPrototype": {
+      "scope": "Four alternating paired scans of the actual cohort input path set on Windows. Candidate prototype uses the same one-lstat path checks. The two scans returned the same paths.",
+      "samplesSeconds": {
+        "baseline": [
+          2.5481716000067536,
+          2.7353412000084063,
+          2.9161544000089634,
+          2.6989437000011094
+        ],
+        "candidate": [
+          1.5976472000038484,
+          1.5574841999914497,
+          1.5637057999992976,
+          1.5997280000010505
+        ]
+      },
+      "mediansSeconds": {
+        "baseline": 2.717142450004758,
+        "candidate": 1.580676500001573
+      }
+    },
+    "windowsPathCases": [
+      "ordinary file",
+      "missing output with existing parents",
+      "real directory junction",
+      "file below junction",
+      "missing path below junction",
+      "overlong path"
+    ],
+    "limits": "The exact .NET Editor package is imported in a minimal isolated project. The 103-assembly comparison replays an existing 17-brick compiler graph and runs host tools only. No Unity player, rendering, live consumer adoption or runtime functionality is exercised."
+  },
   "compilerPathScreening": {
     "testedImplementationCommit": "042e75660daae842212ebda5c87790ffa0845bdd",
     "baselineCommit": "dae019cbc10071ccc4228791b0c1c754a0190eeb",

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.5 — 2026-12-03
+
+- Use one no-follow metadata read per path component when checking links and junctions in host preparation and compiler qualification.
+
 ## 0.6.4 — 2026-12-03
 
 - Skip full path normalization for unrelated scripts during automatic discovery and installed-prerequisite checks. Keep exact Quantum Console root detection and fresh source validation.
