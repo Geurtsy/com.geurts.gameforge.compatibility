@@ -16,7 +16,7 @@ namespace Geurts.GameForge.Compatibility.Editor
     public static partial class CompatibilityPreflight
     {
         public const string PackageIdentity = "com.geurts.gameforge.compatibility";
-        public const string PackageVersion = "0.6.3";
+        public const string PackageVersion = "0.6.4";
         private static readonly string[] ReviewedEditorVersions =
         {
             "6000.6.3f1",
@@ -79,12 +79,7 @@ namespace Geurts.GameForge.Compatibility.Editor
                 }
                 var roots = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
                 foreach (var assembly in UnityEditor.Compilation.CompilationPipeline.GetAssemblies())
-                    foreach (string source in assembly.sourceFiles)
-                    {
-                        string absolute = Path.GetFullPath(source).Replace('\\', '/');
-                        const string suffix = "/Source/Scripts/QuantumConsole.cs";
-                        if (absolute.EndsWith(suffix, StringComparison.OrdinalIgnoreCase)) roots.Add(absolute.Substring(0, absolute.Length - suffix.Length));
-                    }
+                    foreach (string source in assembly.sourceFiles) AddQuantumRoot(roots, source);
                 if (roots.Count != 1) { admitted = false; findings.Add("Quantum Console: expected one native compiler-discovered licensed root, found " + roots.Count + ". Use explicit source Validate; no source is downloaded or guessed."); }
                 else
                 {
@@ -95,6 +90,22 @@ namespace Geurts.GameForge.Compatibility.Editor
             catch (Exception error) { admitted = false; findings.Add(error.GetType().Name + ": " + error.Message); }
             findings.Add("Installed prerequisite admission is scoped to declared profiles. All actual project/compiler/shader inputs still require unsuppressed zero-warning qualification; no whole-project compatibility claim.");
             return new CompatibilityValidationReport { ProfileId = "installed_prerequisites", Admitted = admitted, AlreadyCompatible = admitted, Findings = findings.ToArray(), SourceFingerprint = string.Join("\n", fingerprints), NativeRequirementsChecked = true };
+        }
+
+        /// <summary>Resolves only potential Quantum Console scripts, then requires the exact known source layout.</summary>
+        /// <param name="roots">The deduplicated roots collected during this operation.</param>
+        /// <param name="source">A compiler- or asset-indexed native source path.</param>
+        internal static void AddQuantumRoot(HashSet<string> roots, string source)
+        {
+            // A Windows short name may expand to the reviewed filename during full path resolution.
+            if (string.IsNullOrEmpty(source) ||
+                (source.IndexOf("QuantumConsole.cs", StringComparison.OrdinalIgnoreCase) < 0 && source.IndexOf('~') < 0))
+                return;
+
+            const string suffix = "/Source/Scripts/QuantumConsole.cs";
+            string absolute = Path.GetFullPath(source).Replace('\\', '/');
+            if (absolute.EndsWith(suffix, StringComparison.OrdinalIgnoreCase))
+                roots.Add(absolute.Substring(0, absolute.Length - suffix.Length));
         }
 
         /// <summary>Checks declared identity/version and bounded patch contexts; it does not certify compilation or licensing.</summary>

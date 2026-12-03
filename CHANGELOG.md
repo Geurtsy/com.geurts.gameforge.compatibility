@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.4 — 2026-12-03
+
+- Skip full path normalization for unrelated scripts during automatic discovery and installed-prerequisite checks. Keep exact Quantum Console root detection and fresh source validation.
+
 ## 0.6.3 — 2026-11-29
 
 - Reuse resolved profiles during each automatic scan while retaining fresh native observations and source checks.
