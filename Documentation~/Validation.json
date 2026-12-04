@@ -1,52 +1,129 @@
 {
   "packageId": "com.geurts.gameforge.compatibility",
-  "packageVersion": "0.6.6",
+  "packageVersion": "0.6.7",
   "publicationReady": true,
-  "testedSourceCommit": "f53b0fd421ecdb8f7c9d8939359a439ab020428a",
+  "testedSourceCommit": "606b9ebdc267eaecca216ad920dd28fd187d8645",
   "testedPackage": {
-    "commit": "f53b0fd421ecdb8f7c9d8939359a439ab020428a",
-    "version": "0.6.6",
-    "gitUrl": "https://github.com/Geurtsy/com.geurts.gameforge.compatibility.git#f53b0fd421ecdb8f7c9d8939359a439ab020428a"
+    "commit": "606b9ebdc267eaecca216ad920dd28fd187d8645",
+    "version": "0.6.7",
+    "gitUrl": "https://github.com/Geurtsy/com.geurts.gameforge.compatibility.git#606b9ebdc267eaecca216ad920dd28fd187d8645"
   },
   "unityVersion": "6000.6.10f1",
-  "fixture": {
-    "project": "isolated Windows Editor project",
-    "commandmentsVersion": "0.81.163",
-    "commandmentsCommit": "737fb19fba6addc5371d68554338051da56576c4",
-    "packageGitPins": {
-      "com.geurts.gameforge.archangels": "481d4058130556b04b53ca6bd11c60ca124647be",
-      "com.geurts.gameforge.compatibility": "f53b0fd421ecdb8f7c9d8939359a439ab020428a",
-      "com.geurts.gameforge.god": "89d4a4b3a9f788e650a0e6519c9ba24cd3815126"
+  "documentationAuthorityCommit": "402a2372ab9cddefb3c789f82e3402e7bd4df599",
+  "commandmentsVersion": "0.81.175",
+  "host": {
+    "safetyTests": 16,
+    "inventory": [
+      {
+        "name": "prepared Input System",
+        "files": 2067,
+        "inventoryPathChecks": {
+          "baseline": 4240,
+          "candidate": 2173
+        },
+        "samplesMilliseconds": {
+          "baseline": [
+            1425.5038000119384,
+            1324.646000022767,
+            1274.84130000812,
+            1287.1335000090767,
+            1256.8136999907438,
+            1273.9188999985345,
+            1393.2911999872886
+          ],
+          "candidate": [
+            786.7594999843277,
+            785.5075999977998,
+            692.2644999867771,
+            722.2026000090409,
+            685.4010999959428,
+            724.8493999941275,
+            759.1182999894954
+          ]
+        },
+        "medianMilliseconds": {
+          "baseline": 1287.1335000090767,
+          "candidate": 724.8493999941275
+        }
+      },
+      {
+        "name": "prepared Rendering Core",
+        "files": 3111,
+        "inventoryPathChecks": {
+          "baseline": 6420,
+          "candidate": 3309
+        },
+        "samplesMilliseconds": {
+          "baseline": [
+            1892.318800004432,
+            1919.8028999962844,
+            1987.4049000209197,
+            1923.3236000000034,
+            1988.5980999970343,
+            1984.4719000102486,
+            2085.248900024453
+          ],
+          "candidate": [
+            1079.4568000128493,
+            1079.994200001238,
+            1154.6799000061583,
+            1078.76760000363,
+            1102.068500011228,
+            1074.699499993585,
+            1076.7313999822363
+          ]
+        },
+        "medianMilliseconds": {
+          "baseline": 1984.4719000102486,
+          "candidate": 1079.4568000128493
+        }
+      }
+    ],
+    "preparation": {
+      "files": 386,
+      "pairedSamples": 4,
+      "samplesMilliseconds": {
+        "baseline": [
+          1476.7614000011235,
+          1375.0551999837626,
+          1617.7982999943197,
+          1461.428899987368
+        ],
+        "candidate": [
+          1081.8884999898728,
+          1065.510499989614,
+          1184.7493999812286,
+          1265.6228999840096
+        ]
+      },
+      "medianMilliseconds": {
+        "baseline": 1469.0951499942457,
+        "candidate": 1133.3189499855507
+      },
+      "originalInventoryPreserved": true,
+      "exactOutputParity": true,
+      "concurrentEditRefused": true,
+      "repositoryPointerExcluded": true
     },
-    "localDependencyProfile": {
-      "com.unity.inputsystem": "1.20.3-geurts.1",
-      "com.unity.test-framework": "1.8.1-geurts.1",
-      "com.unity.ugui": "2.6.3-geurts.1"
-    },
-    "licensedTools": "Private licensed Odin Inspector and Quantum Console used only in the isolated Editor."
+    "junctionRefused": true,
+    "outsideBytesPreserved": true
   },
-  "passed": 5,
-  "failed": 0,
-  "skipped": 0,
-  "passedTests": [
-    "Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests.ConcurrentSourceChangeBlocksAdoption",
-    "Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests.LegacyCacheDigestDoesNotGatePreparation",
-    "Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests.MissingPatchContextCreatesNoPreparedCopyAndPreservesUserEdit",
-    "Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests.QuantumRootScreeningPreservesExactLayoutAndDuplicateRoots",
-    "Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests.ReviewedManifestFormattingVariantPreparesWithoutDroppingFields"
-  ],
-  "recordedUtc": "2026-12-04T00:19:22.337838+00:00",
-  "scope": "Exact Git candidate import, five focused Editor checks and strict compiler replay in the shared fixture.",
-  "compilerReport": "Documentation~/Evidence/Release0.6.6.json",
-  "previousValidation": "Documentation~/Validation.0.6.5.json",
+  "scope": "Standalone host source inventory and full private preparation performance and preservation. Exact Git Compatibility import and unsuppressed compiler qualification in the independent Unity 6000.6.10f1 fixture.",
+  "recordedUtc": "2026-12-04T03:34:36.377335+00:00",
+  "compilerReport": "Documentation~/Evidence/Release0.6.7.json",
+  "previousValidation": "Documentation~/Validation.0.6.6.json",
   "evidence": [
     {
-      "path": "Documentation~/Evidence/Release0.6.6.json",
-      "scope": "Current Editor qualification"
+      "path": "Documentation~/Evidence/Release0.6.7.json",
+      "scope": "Exact-source independent Unity Editor compiler qualification"
     },
     {
-      "path": "Documentation~/Validation.0.6.5.json",
-      "scope": "Archived release evidence and measurements"
+      "path": "Documentation~/Evidence/SourceInventory0.6.7.json",
+      "scope": "Matched Windows host inventory and preparation benchmark"
+    },
+    {
+      "path": "Documentation~/Validation.0.6.6.json",
+      "scope": "Prior release evidence"
     }
   ]
 }

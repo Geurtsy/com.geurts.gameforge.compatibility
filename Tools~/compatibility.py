@@ -185,12 +185,12 @@ def inventory(root):
     result = {}
     for folder, directories, files in os.walk(root, followlinks=False):
         directories[:] = sorted(name for name in directories if name != '.git')
-        for name in directories + files:
+        for name in directories:
             checked(Path(folder) / name)
         for name in files:
+            path = checked(Path(folder) / name)
             if name == '.git':
                 continue
-            path = checked(Path(folder) / name)
             result[path.relative_to(root).as_posix()] = stamp(path)
     return dict(sorted(result.items(), key=lambda item: item[0].encode('utf-16-be')))
 

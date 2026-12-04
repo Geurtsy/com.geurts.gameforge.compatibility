@@ -1,0 +1,16 @@
+{
+  "testedImplementationCommit": "606b9ebdc267eaecca216ad920dd28fd187d8645",
+  "testedPackageGitUrl": "https://github.com/Geurtsy/com.geurts.gameforge.compatibility.git#606b9ebdc267eaecca216ad920dd28fd187d8645",
+  "unity": "6000.6.10f1",
+  "packageVersion": "0.6.7",
+  "qualifiedAssemblies": [
+    "Geurts.GameForge.Compatibility.Editor"
+  ],
+  "compilerDiagnostics": 0,
+  "nativeExitCode": 0,
+  "compilerInputsPreserved": true,
+  "nativeResponseCount": 1,
+  "observedCompilerInputs": 313,
+  "diagnosticPolicyVersion": "native-default-diagnostics-v1",
+  "diagnosticPolicyCopiesUnchanged": true
+}

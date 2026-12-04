@@ -1,8 +1,12 @@
 # Validation status
 
+## Compatibility 0.6.7 inventory checks
+
+The standalone host inventories paths and stamps in one pass. [Current release evidence](Validation.json).
+
 ## Compatibility 0.6.6 release checks
 
-The existing Windows release job uses the shared committed Unity metadata action. Unity 6000.6.10f1 passed 5 focused Editor checks for this package. The shared fixture compiled 31 assemblies with zero default C# diagnostics. [Exact candidate evidence](Validation.json).
+The existing Windows release job uses the shared committed Unity metadata action. Unity 6000.6.10f1 passed 5 focused Editor checks for this package. The shared fixture compiled 31 assemblies with zero default C# diagnostics. [0.6.6 candidate evidence](Validation.0.6.6.json).
 
 ## Host path observations in 0.6.5
 
