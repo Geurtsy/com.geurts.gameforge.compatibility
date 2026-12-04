@@ -1,0 +1,396 @@
+{
+  "packageVersion": "0.6.5",
+  "scope": "Host path screening, exact Git-resolved Unity Editor compilation and matched full compiler replay on Unity 6000.6.10f1.",
+  "hostPathObservation": {
+    "testedImplementationCommit": "a31e539f397461b13b00beffa158e42341cb8aed",
+    "baselineCommit": "0a6cbcff1c1640ff2f5946a4aa3e670611d50664",
+    "commandmentsCommit": "cb7b623d675b6a3e102cd38f85821f994a2b9231",
+    "unity": "6000.6.10f1",
+    "hostSafetyChecks": {
+      "preparation": 16,
+      "qualification": 11
+    },
+    "nativeGitImport": {
+      "testedImplementationCommit": "a31e539f397461b13b00beffa158e42341cb8aed",
+      "testedPackageGitUrl": "https://github.com/Geurtsy/com.geurts.gameforge.compatibility.git#a31e539f397461b13b00beffa158e42341cb8aed",
+      "unity": "6000.6.10f1",
+      "packageVersion": "0.6.5",
+      "qualifiedAssemblies": [
+        "Geurts.GameForge.Compatibility.Editor"
+      ],
+      "compilerDiagnostics": 0,
+      "nativeExitCode": 0,
+      "compilerInputsPreserved": true
+    },
+    "cohortCompilerReplay": {
+      "unity": "6000.6.10f1",
+      "assemblies": 103,
+      "uniqueInputs": 5484,
+      "diagnostics": 0,
+      "identicalNativeInputsAndPrivateArguments": true,
+      "inputsAndPrivatePolicyPreserved": true,
+      "timings": {
+        "released": {
+          "durationSeconds": 89.35488280000573,
+          "inventorySeconds": 6.246576000005007,
+          "compilationSeconds": 83.10830680000072
+        },
+        "candidate": {
+          "durationSeconds": 75.0486654999986,
+          "inventorySeconds": 3.484943799994653,
+          "compilationSeconds": 71.56372170000395
+        }
+      },
+      "scope": "One sequential pair on the unchanged disposable 17-package Unity cohort. Native project import was previously completed. Host load and cache effects can affect overall replay time."
+    },
+    "pathCheckPrototype": {
+      "scope": "Four alternating paired scans of the actual cohort input path set on Windows. Candidate prototype uses the same one-lstat path checks. The two scans returned the same paths.",
+      "samplesSeconds": {
+        "baseline": [
+          2.5481716000067536,
+          2.7353412000084063,
+          2.9161544000089634,
+          2.6989437000011094
+        ],
+        "candidate": [
+          1.5976472000038484,
+          1.5574841999914497,
+          1.5637057999992976,
+          1.5997280000010505
+        ]
+      },
+      "mediansSeconds": {
+        "baseline": 2.717142450004758,
+        "candidate": 1.580676500001573
+      }
+    },
+    "windowsPathCases": [
+      "ordinary file",
+      "missing output with existing parents",
+      "real directory junction",
+      "file below junction",
+      "missing path below junction",
+      "overlong path"
+    ],
+    "limits": "The exact .NET Editor package is imported in a minimal isolated project. The 103-assembly comparison replays an existing 17-brick compiler graph and runs host tools only. No Unity player, rendering, live consumer adoption or runtime functionality is exercised."
+  },
+  "compilerPathScreening": {
+    "testedImplementationCommit": "042e75660daae842212ebda5c87790ffa0845bdd",
+    "baselineCommit": "dae019cbc10071ccc4228791b0c1c754a0190eeb",
+    "commandmentsCommit": "076a7ce40f192e34585a1687b7246ee304da1c41",
+    "unity": "6000.6.10f1",
+    "qualifiedCompilerAssemblies": 15,
+    "qualifiedCompilerDiagnostics": 0,
+    "diagnosticPolicy": "native-default-diagnostics-v1",
+    "qualifiedAssemblyNames": [
+      "Geurts.GameForge.Compatibility.Editor",
+      "Geurts.GameForge.Compatibility.Editor.Tests",
+      "Unity.InputSystem.DocCodeSamples",
+      "Unity.InputSystem.ForUI.Editor",
+      "Unity.InputSystem.ForUI",
+      "Unity.InputSystem",
+      "Unity.InputSystem.TestFramework",
+      "Unity.InternalAPIEngineBridge.004",
+      "Unity.TextMeshPro.Editor",
+      "Unity.TextMeshPro",
+      "UnityEditor.TestRunner",
+      "UnityEditor.UI.Analytics",
+      "UnityEditor.UI",
+      "UnityEngine.TestRunner",
+      "UnityEngine.UI"
+    ],
+    "compiledInputsUnchanged": true,
+    "diagnosticPoliciesUnchanged": true,
+    "testedPackageGitUrl": "https://github.com/Geurtsy/com.geurts.gameforge.compatibility.git#042e75660daae842212ebda5c87790ffa0845bdd",
+    "preparedPackages": {
+      "com.unity.ugui": "2.6.3-geurts.1",
+      "com.unity.inputsystem": "1.20.3-geurts.1",
+      "com.unity.test-framework": "1.8.1-geurts.1"
+    },
+    "passedEditorTests": [
+      "Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests.AddedUnreviewedPreparedMemberBlocksAdoption",
+      "Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests.AdditionalManifestPropertyIsPreservedDuringPreparation",
+      "Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests.AlreadyCompatibleCreatesNoWorkspace",
+      "Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests.AttemptKeyChangesWithSourceBytes",
+      "Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests.BriefStateReaderAllowsBoundedPreferenceWrite",
+      "Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests.ConcurrentSourceChangeBlocksAdoption",
+      "Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests.InterruptedReadOnlyCheckRecoversCompatibleSource",
+      "Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests.InterruptedWriteAttemptStillNeedingRepairDoesNotAutomaticallyWrite",
+      "Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests.LegacyCacheDigestDoesNotGatePreparation",
+      "Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests.LicensedAdoptionRetainsMetadataAndOriginals",
+      "Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests.MissingPatchContextCreatesNoPreparedCopyAndPreservesUserEdit",
+      "Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests.MixedPatchContextsAreRefusedBeforeWriting",
+      "Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests.ModifiedPreparedCopyBlocksAdoption",
+      "Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests.OverlappingPatchContextsRemainIdempotent(\"OLD_KEEP\",\"KEEP\")",
+      "Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests.OverlappingPatchContextsRemainIdempotent(\"KEEP\",\"NEW_KEEP\")",
+      "Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests.PreparationPreservesBomAndNewlines",
+      "Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests.PreparationPreservesInstalledSourcesAndUnrelatedBinary",
+      "Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests.QuantumRootScreeningPreservesExactLayoutAndDuplicateRoots",
+      "Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests.RenderingPackagesRejectUnreviewedExports(\"unity_render_pipelines_core_17_6_0_unity66\")",
+      "Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests.RenderingPackagesRejectUnreviewedExports(\"unity_render_pipelines_universal_17_6_0_unity66\")",
+      "Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests.RenderingPackagesRejectUnreviewedExports(\"unity_shadergraph_17_6_0_unity66\")",
+      "Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests.ReviewedManifestFormattingVariantPreparesWithoutDroppingFields",
+      "Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests.SequentialReplacementContextsRemainIdempotent",
+      "Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests.UnknownManualProfileReturnsReport",
+      "Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests.UnsafeProfileMemberIsRejected(\"../Reviewed.cs\")",
+      "Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests.UnsafeProfileMemberIsRejected(\"C:/Reviewed.cs\")",
+      "Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests.UnsafeProfileMemberIsRejected(\"CON.cs\")",
+      "Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests.WindowToggleUpdatesAutomaticPreference",
+      "Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests.WrongProjectAssetsRootBlocksAdoption",
+      "Geurts.GameForge.Validation.CompatibilityRootProbe.CompareCompilerPaths",
+      "Geurts.GameForge.Validation.CompatibilityRootProbe.DiscoveryRetainsPreparedPackages"
+    ],
+    "failedEditorTests": 0,
+    "hostChecksPassed": {
+      "preparation": 16,
+      "qualification": 11,
+      "transforms": 6
+    },
+    "compilerSourcePaths": 1097,
+    "scansPerTimingSample": 24,
+    "baselineMedianMilliseconds": 13.458741666666667,
+    "candidateMedianMilliseconds": 2.4179583333333334,
+    "baselineMedianAllocationEventsPerScan": 19848,
+    "candidateMedianAllocationEventsPerScan": 83,
+    "samples": [
+      {
+        "sourcePaths": 1097,
+        "scansPerTimingSample": 24,
+        "baselineMilliseconds": 13.538270833333334,
+        "candidateMilliseconds": 2.4098125,
+        "baselineAllocationEvents": 19848,
+        "candidateAllocationEvents": 83,
+        "equivalentRootCount": 2
+      },
+      {
+        "sourcePaths": 1097,
+        "scansPerTimingSample": 24,
+        "baselineMilliseconds": 13.458741666666667,
+        "candidateMilliseconds": 2.46385,
+        "baselineAllocationEvents": 19848,
+        "candidateAllocationEvents": 83,
+        "equivalentRootCount": 2
+      },
+      {
+        "sourcePaths": 1097,
+        "scansPerTimingSample": 24,
+        "baselineMilliseconds": 12.943062500000002,
+        "candidateMilliseconds": 2.4179583333333334,
+        "baselineAllocationEvents": 19848,
+        "candidateAllocationEvents": 83,
+        "equivalentRootCount": 2
+      },
+      {
+        "sourcePaths": 1097,
+        "scansPerTimingSample": 24,
+        "baselineMilliseconds": 13.663558333333334,
+        "candidateMilliseconds": 2.3953708333333332,
+        "baselineAllocationEvents": 19848,
+        "candidateAllocationEvents": 83,
+        "equivalentRootCount": 2
+      },
+      {
+        "sourcePaths": 1097,
+        "scansPerTimingSample": 24,
+        "baselineMilliseconds": 13.153516666666667,
+        "candidateMilliseconds": 2.409429166666667,
+        "baselineAllocationEvents": 19848,
+        "candidateAllocationEvents": 83,
+        "equivalentRootCount": 2
+      },
+      {
+        "sourcePaths": 1097,
+        "scansPerTimingSample": 24,
+        "baselineMilliseconds": 14.0569625,
+        "candidateMilliseconds": 2.460691666666667,
+        "baselineAllocationEvents": 19848,
+        "candidateAllocationEvents": 83,
+        "equivalentRootCount": 2
+      },
+      {
+        "sourcePaths": 1097,
+        "scansPerTimingSample": 24,
+        "baselineMilliseconds": 13.447195833333334,
+        "candidateMilliseconds": 2.6054416666666667,
+        "baselineAllocationEvents": 19848,
+        "candidateAllocationEvents": 83,
+        "equivalentRootCount": 2
+      }
+    ],
+    "matchedDistinctRoots": 2,
+    "scope": "Released and current logic alternated in the same disposable Unity Editor. Timed path walks use native compiler source paths plus five synthetic root-layout controls. Separate single-scan samples count current-thread GC.Alloc events.",
+    "limits": "Timings cover path screening and normalization. Automatic discovery separately checked three local prepared packages and preserved the manifest. These cases use no licensed content or dispatched native package adoption."
+  },
+  "discoveryProfileReuse": {
+    "testedImplementationCommit": "873405baae8644dd26dc1fb4ee351961cdaaeea3",
+    "unity": "6000.6.10f1",
+    "target": "StandaloneWindows64",
+    "nativeCompilerExitCode": 0,
+    "diagnosticPolicy": "native-default-diagnostics-v1",
+    "sourceBearingAssemblies": 16,
+    "compilerDiagnostics": 0,
+    "inputsUnchanged": true,
+    "nativePairedMedian": {
+      "profiles": 3,
+      "samplePairs": 9,
+      "scansPerSample": 5,
+      "beforeMilliseconds": 110.93202,
+      "afterMilliseconds": 88.90562,
+      "decisionsMatched": true
+    },
+    "mixedPackageFixture": {
+      "packageCases": 8,
+      "catalogueLoadsBefore": 7,
+      "catalogueLoadsAfter": 1,
+      "nativeObservationsRetained": 4,
+      "preparedGitChecksRetained": 2
+    },
+    "limits": "The native timing used both discovery implementations in one Editor process. Separate-process timings varied. Preparation, native adoption, and game-player timing were outside this comparison."
+  },
+  "completedPreparationWait": {
+    "testedImplementationCommit": "5d0bfabaf9296569247bd2f65ddc7e1e73b1e998",
+    "unity": "6000.6.10f1",
+    "nativeCompilerExitCode": 0,
+    "diagnosticPolicy": "native-default-diagnostics-v1",
+    "sourceBearingAssemblies": 4,
+    "compilerDiagnostics": 0,
+    "inputsUnchanged": true,
+    "hostLifecycle": {
+      "runtime": ".NET 8.0.21",
+      "busyTicks": 10000,
+      "taskReplacementsBefore": 10000,
+      "taskReplacementsAfter": 0,
+      "allocatedBytesBefore": 720000,
+      "allocatedBytesAfter": 0,
+      "matchingCases": [
+        "One adoption on return to idle Edit Mode",
+        "Pause before adoption",
+        "New preparation error",
+        "Retained previous error",
+        "Already compatible source"
+      ],
+      "nativeAdoptionExercised": false
+    }
+  },
+  "evidence": [
+    {
+      "path": "Documentation~/Validation/CompilerPerformance/SpeedComparison.json"
+    },
+    {
+      "path": "Documentation~/Validation/CompilerPerformance/NativeEvidenceReuse.json"
+    },
+    {
+      "path": "Documentation~/Validation/CompilerPerformance/HostChecks.json"
+    },
+    {
+      "path": "Documentation~/Validation.0.4.2.json"
+    }
+  ],
+  "editorPatchQualification": {
+    "testedImplementationCommit": "c6024e4d1e1318acf41bdef37b724ed6bdd704f1",
+    "unity": "6000.6.10f1",
+    "target": "Windows x64 Editor with StandaloneWindows64 selected",
+    "automaticRepair": {
+      "nativeReferenceProfileApplied": true,
+      "compilerWarningsVisible": true,
+      "explicitCancellationPreservedSettings": true,
+      "previousPreparedInput": "1.20.2-geurts.1",
+      "registeredLocalInput": "1.20.3-geurts.1",
+      "measuredSourceMembers": 2067,
+      "changedMembers": [
+        "InputSystem/Editor/Plugins/PlayerInput/PlayerInputEditor.cs",
+        "package.json"
+      ],
+      "metadataChanged": false
+    },
+    "stockHostPreparation": {
+      "input": "1.20.1",
+      "output": "1.20.3-geurts.1",
+      "measuredSourceMembers": 2067,
+      "changedMembers": 17,
+      "originalBytesAndMetadataUnchanged": true
+    },
+    "nativeColdCompile": {
+      "exitCode": 0,
+      "compilerDiagnostics": 0
+    },
+    "finalCompilerQualification": {
+      "sourceBearingAssemblies": 6,
+      "diagnostics": 0,
+      "inputsAndPolicyCopiesUnchanged": true,
+      "policy": "native-default-diagnostics-v1"
+    },
+    "scopeLimits": [
+      "The independent fixture exercised Input System without Unity UI. A legacy Input System field warning was observed before native adoption.",
+      "The fixture does not qualify an entire game dependency graph, a Windows player, or native services.",
+      "Unlisted Editor patches and dependency versions remain unreviewed."
+    ]
+  },
+  "remainingDependencyDiagnostics": {
+    "testedImplementationCommit": "dfc22ae45c4091c69dc5b5a7308506bc46dcf98c",
+    "unity": "6000.6.10f1",
+    "target": "Windows x64 selected for the Editor compilation",
+    "nativeCompilerDiagnostics": 0,
+    "nativePackageAdmissionPassed": true,
+    "firstPartyInputs": "The preserved game snapshot includes its separately verified serialized-reference warning patch.",
+    "beforeByAssembly": {
+      "Unity.Pipeline": 1,
+      "Unity.PlasticSCM.Editor": 11,
+      "Unity.TextMeshPro.Editor": 3
+    },
+    "assembliesAfter": 115,
+    "diagnosticsAfter": 0,
+    "inputsAndDiagnosticPoliciesUnchanged": true,
+    "diagnosticPolicy": "native-default-diagnostics-v1",
+    "hostPreparation": [
+      {
+        "case": "collab",
+        "files": 3003,
+        "changed": [
+          "Editor/CodeEditor/Editing/LineNumberMargin.cs",
+          "Editor/CodeEditor/Platform/PathFigure.cs",
+          "Editor/CodeEditor/Rendering/TextView.cs",
+          "Editor/Diff/Image/Views/ImageViewer/ImageView.cs",
+          "Editor/Diff/Image/Views/Swipe/SwipeImageView.cs",
+          "Editor/Views/BranchExplorer/BranchExplorerViewer.cs",
+          "package.json"
+        ],
+        "output": "2.14.1-geurts.1"
+      },
+      {
+        "case": "pipeline",
+        "files": 778,
+        "changed": [
+          "Runtime/PlayerSupport/RuntimePipelineDriver.cs",
+          "package.json"
+        ],
+        "output": "1.0.2-geurts.1"
+      },
+      {
+        "case": "ugui-prior",
+        "files": 1421,
+        "changed": [
+          "Editor/TMP/TMPro_ContextMenus.cs",
+          "package.json"
+        ],
+        "output": "2.6.3-geurts.1"
+      },
+      {
+        "case": "ugui-stock",
+        "files": 1421,
+        "changed": [
+          "Editor/TMP/TMP_PackageUtilities.cs",
+          "Editor/TMP/TMP_SubMeshUI_Editor.cs",
+          "Editor/TMP/TMPro_ContextMenus.cs",
+          "Runtime/TMP/TMP_FontAsset.cs",
+          "package.json"
+        ],
+        "output": "2.6.3-geurts.1"
+      }
+    ],
+    "limits": [
+      "This fixture verifies source preparation, native local-package resolution, and C# compiler diagnostics.",
+      "A Windows player, native services, live game checkout installation, and queue publication were outside the fixture."
+    ]
+  }
+}

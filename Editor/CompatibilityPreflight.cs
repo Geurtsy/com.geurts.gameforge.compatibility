@@ -16,7 +16,7 @@ namespace Geurts.GameForge.Compatibility.Editor
     public static partial class CompatibilityPreflight
     {
         public const string PackageIdentity = "com.geurts.gameforge.compatibility";
-        public const string PackageVersion = "0.6.5";
+        public const string PackageVersion = "0.6.6";
         private static readonly string[] ReviewedEditorVersions =
         {
             "6000.6.3f1",

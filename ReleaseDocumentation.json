@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.0.0",
   "packageId": "com.geurts.gameforge.compatibility",
-  "packageVersion": "0.6.5",
-  "previousVersion": "0.6.4",
+  "packageVersion": "0.6.6",
+  "previousVersion": "0.6.5",
   "currentDocuments": [
     "README.md",
     "Documentation~/API.md",
@@ -20,7 +20,8 @@
     "Documentation~/Validation.0.4.0.json",
     "Documentation~/Validation.0.4.1.json",
     "Documentation~/Validation.0.4.2.json",
-    "Documentation~/Validation.0.6.3.json"
+    "Documentation~/Validation.0.6.3.json",
+    "Documentation~/Validation.0.6.5.json"
   ],
   "examples": [],
   "integrationRecipes": []
