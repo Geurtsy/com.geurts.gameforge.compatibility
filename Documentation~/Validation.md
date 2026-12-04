@@ -1,40 +1,44 @@
 # Validation status
 
+## Compatibility 0.6.6 release checks
+
+The existing Windows release job uses the shared committed Unity metadata action. Unity 6000.6.10f1 passed 5 focused Editor checks for this package. The shared fixture compiled 31 assemblies with zero default C# diagnostics. [Exact candidate evidence](Validation.json).
+
 ## Host path observations in 0.6.5
 
 One no-follow metadata read identifies symbolic links and Windows directory junctions in each path component. Missing output paths still require checks of their existing ancestors. The Windows fixture refused a directory junction and both existing and missing descendants.
 
-Four alternating scan pairs over 5,484 real compiler input paths measured medians of 2.72 and 1.58 seconds. In one sequential 103-assembly Unity 6000.6.10f1 replay pair, input inventory took 6.25 and 3.48 seconds. The replays retained identical compiler inputs and private arguments with zero diagnostics. The exact Git candidate also imported and passed strict Editor compilation in a separate minimal project. [Scope and results](Validation.json).
+Four alternating scan pairs over 5,484 real compiler input paths measured medians of 2.72 and 1.58 seconds. In one sequential 103-assembly Unity 6000.6.10f1 replay pair, input inventory took 6.25 and 3.48 seconds. The replays retained identical compiler inputs and private arguments with zero diagnostics. The exact Git candidate also imported and passed strict Editor compilation in a separate minimal project. [Scope and results](Validation.0.6.5.json).
 
 ## Compiler-path screening in 0.6.4
 
 The paired Windows Unity 6000.6.10f1 fixture walked 1,097 native compiler paths and five synthetic root-layout controls. Both implementations found the same two distinct roots. Median processing time was 13.46 ms before and 2.42 ms after per scan. Separate allocation samples recorded 19,848 and 83 managed allocation events per scan.
 
-The automatic discovery check selected the same three prepared packages and preserved the manifest. All 31 Editor tests and 33 host checks passed. The complete 15-assembly compiler replay retained default diagnostics with zero warnings or errors. [Exact-scope evidence](Validation.json).
+The automatic discovery check selected the same three prepared packages and preserved the manifest. All 31 Editor tests and 33 host checks passed. The complete 15-assembly compiler replay retained default diagnostics with zero warnings or errors. [Exact-scope evidence](Validation.0.6.5.json).
 
 ## Automatic discovery profile reuse in 0.6.3
 
 The same Unity 6000.6.10f1 Windows x64 Editor admitted the same three profiles before and after the change. Nine alternating sample pairs measured a median of 110.93 ms versus 88.91 ms per discovery scan. Separate-process timings varied. The isolated 16-assembly compiler closure passed with zero diagnostics and unchanged inputs.
 
-An eight-package fixture covered prepared Git sources, a blocked native target, an ambiguous source, and an unreviewed version. It reduced catalogue loads from seven to one while retaining all four native observations and both prepared-source checks. The fixtures measured discovery without dispatching preparation or package adoption. See [Validation.json](Validation.json) for the source and limits.
+An eight-package fixture covered prepared Git sources, a blocked native target, an ambiguous source, and an unreviewed version. It reduced catalogue loads from seven to one while retaining all four native observations and both prepared-source checks. The fixtures measured discovery without dispatching preparation or package adoption. See [Validation.json](Validation.0.6.5.json) for the source and limits.
 
 ## Completed preparation while the Editor is busy in 0.6.2
 
 The exact completed-preparation branch retained one task across 10,000 busy updates in a .NET 8.0.21 fixture. It previously allocated 720,000 bytes replacing that task. The updated branch allocated zero bytes. Idle adoption, pause, errors and the already-compatible result matched the previous behavior. The reload lock released once in each case.
 
-Unity 6000.6.10f1 compiled the isolated package and its test dependencies. Strict qualification passed all four source-bearing assemblies with zero diagnostics and unchanged inputs. The fixture exercised the repair decision with Editor-state doubles. It did not dispatch native package adoption or update a game project. See [Validation.json](Validation.json) for the tested implementation.
+Unity 6000.6.10f1 compiled the isolated package and its test dependencies. Strict qualification passed all four source-bearing assemblies with zero diagnostics and unchanged inputs. The fixture exercised the repair decision with Editor-state doubles. It did not dispatch native package adoption or update a game project. See [Validation.json](Validation.0.6.5.json) for the tested implementation.
 
 ## Unity dependency diagnostics in 0.6.1
 
 An isolated ComeSwimWithMe snapshot used Unity 6000.6.10f1 with Windows x64 selected and the reviewed native reference settings. The native probe verified that Unity registered and admitted local Unity Version Control 2.14.1-geurts.1, Unity Pipeline 1.0.2-geurts.1 and uGUI 2.6.3-geurts.1. Host preparation preserved all members, original bytes and metadata, including the upgrade from prior prepared uGUI 2.6.2-geurts.1.
 
-Native compilation completed with zero compiler diagnostics. The strict qualifier covered the same 115 source-bearing assembly identities as the baseline and reported zero diagnostics with unchanged inputs and diagnostic policies. The baseline recorded eleven Unity Version Control, one Unity Pipeline and three TextMeshPro Editor diagnostics. See [Validation.json](Validation.json) for exact implementation and preservation evidence. This fixture does not exercise a Windows player or a live project installation.
+Native compilation completed with zero compiler diagnostics. The strict qualifier covered the same 115 source-bearing assembly identities as the baseline and reported zero diagnostics with unchanged inputs and diagnostic policies. The baseline recorded eleven Unity Version Control, one Unity Pipeline and three TextMeshPro Editor diagnostics. See [Validation.json](Validation.0.6.5.json) for exact implementation and preservation evidence. This fixture does not exercise a Windows player or a live project installation.
 
 ## Unity 6000.6.10f1 admission in 0.6.0
 
 The exact Git candidate passed a Windows Unity 6000.6.10f1 native fixture with StandaloneWindows64 selected. The normal automatic flow established the Standalone and Editor reference profiles, enabled visible warnings and changed the prior prepared Input System 1.20.2-geurts.1 to the local 1.20.3-geurts.1. Native cancellation retained the observed settings. The old source produced one unused-field diagnostic before adoption. The new source keeps the UI label under the same compile condition as its existing uses.
 
-The native upgrade retained all 2,067 members. Only the expected declaration and package manifest changed, with no metadata changes. Host preparation also validated exact stock 1.20.1, preserved the original bytes and metadata, and prepared all 17 declared files. A cold rebuild after adoption completed without compiler warnings or errors. The strict default-diagnostic qualifier compiled all six actual source-bearing responses with zero diagnostics and unchanged inputs and policy copies. See [Validation.json](Validation.json) for the implementation commit and scope.
+The native upgrade retained all 2,067 members. Only the expected declaration and package manifest changed, with no metadata changes. Host preparation also validated exact stock 1.20.1, preserved the original bytes and metadata, and prepared all 17 declared files. A cold rebuild after adoption completed without compiler warnings or errors. The strict default-diagnostic qualifier compiled all six actual source-bearing responses with zero diagnostics and unchanged inputs and policy copies. See [Validation.json](Validation.0.6.5.json) for the implementation commit and scope.
 
 This fixture covers the independent core and Input System without Unity UI. Whole-game dependencies, player compilation and native services require their owning evidence.
 

@@ -13,6 +13,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+      - name: Verify committed Unity metadata
+        uses: Geurtsy/GeurtsGameForge_Commandments/Tools/GitHub/ValidateBrickMetadata@737fb19fba6addc5371d68554338051da56576c4
       - name: Validate source metadata and evidence
         run: python Tools~/validate_source.py
       - name: Test private source preparation safety

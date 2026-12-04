@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.6 — 2026-12-04
+
+- Verify committed Unity metadata in the existing Windows release job.
+
 ## 0.6.5 — 2026-12-03
 
 - Use one no-follow metadata read per path component when checking links and junctions in host preparation and compiler qualification.
