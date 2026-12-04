@@ -1,0 +1,52 @@
+{
+  "packageId": "com.geurts.gameforge.compatibility",
+  "packageVersion": "0.6.6",
+  "publicationReady": true,
+  "testedSourceCommit": "f53b0fd421ecdb8f7c9d8939359a439ab020428a",
+  "testedPackage": {
+    "commit": "f53b0fd421ecdb8f7c9d8939359a439ab020428a",
+    "version": "0.6.6",
+    "gitUrl": "https://github.com/Geurtsy/com.geurts.gameforge.compatibility.git#f53b0fd421ecdb8f7c9d8939359a439ab020428a"
+  },
+  "unityVersion": "6000.6.10f1",
+  "fixture": {
+    "project": "isolated Windows Editor project",
+    "commandmentsVersion": "0.81.163",
+    "commandmentsCommit": "737fb19fba6addc5371d68554338051da56576c4",
+    "packageGitPins": {
+      "com.geurts.gameforge.archangels": "481d4058130556b04b53ca6bd11c60ca124647be",
+      "com.geurts.gameforge.compatibility": "f53b0fd421ecdb8f7c9d8939359a439ab020428a",
+      "com.geurts.gameforge.god": "89d4a4b3a9f788e650a0e6519c9ba24cd3815126"
+    },
+    "localDependencyProfile": {
+      "com.unity.inputsystem": "1.20.3-geurts.1",
+      "com.unity.test-framework": "1.8.1-geurts.1",
+      "com.unity.ugui": "2.6.3-geurts.1"
+    },
+    "licensedTools": "Private licensed Odin Inspector and Quantum Console used only in the isolated Editor."
+  },
+  "passed": 5,
+  "failed": 0,
+  "skipped": 0,
+  "passedTests": [
+    "Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests.ConcurrentSourceChangeBlocksAdoption",
+    "Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests.LegacyCacheDigestDoesNotGatePreparation",
+    "Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests.MissingPatchContextCreatesNoPreparedCopyAndPreservesUserEdit",
+    "Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests.QuantumRootScreeningPreservesExactLayoutAndDuplicateRoots",
+    "Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests.ReviewedManifestFormattingVariantPreparesWithoutDroppingFields"
+  ],
+  "recordedUtc": "2026-12-04T00:19:22.337838+00:00",
+  "scope": "Exact Git candidate import, five focused Editor checks and strict compiler replay in the shared fixture.",
+  "compilerReport": "Documentation~/Evidence/Release0.6.6.json",
+  "previousValidation": "Documentation~/Validation.0.6.5.json",
+  "evidence": [
+    {
+      "path": "Documentation~/Evidence/Release0.6.6.json",
+      "scope": "Current Editor qualification"
+    },
+    {
+      "path": "Documentation~/Validation.0.6.5.json",
+      "scope": "Archived release evidence and measurements"
+    }
+  ]
+}

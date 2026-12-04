@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.7 — 2026-12-04
+
+- Validate each file path once per standalone source inventory pass.
+
 ## 0.6.6 — 2026-12-04
 
 - Verify committed Unity metadata in the existing Windows release job.
