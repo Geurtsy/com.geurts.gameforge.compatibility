@@ -1,0 +1,85 @@
+{
+  "unity": {
+    "packageId": "com.geurts.gameforge.compatibility",
+    "packageVersion": "0.6.6",
+    "publicationReady": true,
+    "testedSourceCommit": "f53b0fd421ecdb8f7c9d8939359a439ab020428a",
+    "testedPackage": {
+      "commit": "f53b0fd421ecdb8f7c9d8939359a439ab020428a",
+      "version": "0.6.6",
+      "gitUrl": "https://github.com/Geurtsy/com.geurts.gameforge.compatibility.git#f53b0fd421ecdb8f7c9d8939359a439ab020428a"
+    },
+    "unityVersion": "6000.6.10f1",
+    "fixture": {
+      "project": "isolated Windows Editor project",
+      "commandmentsVersion": "0.81.163",
+      "commandmentsCommit": "737fb19fba6addc5371d68554338051da56576c4",
+      "packageGitPins": {
+        "com.geurts.gameforge.archangels": "481d4058130556b04b53ca6bd11c60ca124647be",
+        "com.geurts.gameforge.compatibility": "f53b0fd421ecdb8f7c9d8939359a439ab020428a",
+        "com.geurts.gameforge.god": "89d4a4b3a9f788e650a0e6519c9ba24cd3815126"
+      },
+      "localDependencyProfile": {
+        "com.unity.inputsystem": "1.20.3-geurts.1",
+        "com.unity.test-framework": "1.8.1-geurts.1",
+        "com.unity.ugui": "2.6.3-geurts.1"
+      },
+      "licensedTools": "Private licensed Odin Inspector and Quantum Console used only in the isolated Editor."
+    },
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0,
+    "passedTests": [
+      "Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests.ConcurrentSourceChangeBlocksAdoption",
+      "Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests.LegacyCacheDigestDoesNotGatePreparation",
+      "Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests.MissingPatchContextCreatesNoPreparedCopyAndPreservesUserEdit",
+      "Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests.QuantumRootScreeningPreservesExactLayoutAndDuplicateRoots",
+      "Geurts.GameForge.Compatibility.Editor.Tests.AutomaticSourceTests.ReviewedManifestFormattingVariantPreparesWithoutDroppingFields"
+    ],
+    "recordedUtc": "2026-12-04T00:19:22.337838+00:00"
+  },
+  "compiler": {
+    "testedSourceCommit": "f53b0fd421ecdb8f7c9d8939359a439ab020428a",
+    "unityVersion": "6000.6.10f1",
+    "diagnosticPolicy": "native-default-diagnostics-v1",
+    "scope": "Every discovered source-bearing native Csc response, default compiler/analyzer diagnostic severity restored only in private copies; actual native flags/policy inputs remain unchanged",
+    "assemblyCount": 31,
+    "assemblies": [
+      "Geurts.GameForge.Archangels.Editor",
+      "Geurts.GameForge.Archangels.Editor.Tests",
+      "Geurts.GameForge.Compatibility.Editor",
+      "Geurts.GameForge.Compatibility.Editor.Tests",
+      "Geurts.GameForge.God",
+      "Geurts.GameForge.God.Editor",
+      "QFSW.QC",
+      "QFSW.QC.Demo",
+      "QFSW.QC.Editor",
+      "QFSW.QC.Editor.Tools",
+      "QFSW.QC.Extras",
+      "QFSW.QC.Grammar",
+      "QFSW.QC.Parsers",
+      "QFSW.QC.QGUI",
+      "QFSW.QC.ScanRules",
+      "QFSW.QC.Serializers",
+      "QFSW.QC.Suggestors",
+      "QFSW.QC.UI",
+      "Unity.InputSystem",
+      "Unity.InputSystem.DocCodeSamples",
+      "Unity.InputSystem.ForUI",
+      "Unity.InputSystem.ForUI.Editor",
+      "Unity.InputSystem.TestFramework",
+      "Unity.InternalAPIEngineBridge.004",
+      "Unity.TextMeshPro",
+      "Unity.TextMeshPro.Editor",
+      "UnityEditor.TestRunner",
+      "UnityEditor.UI",
+      "UnityEditor.UI.Analytics",
+      "UnityEngine.TestRunner",
+      "UnityEngine.UI"
+    ],
+    "diagnostics": 0,
+    "inputsUnchanged": true,
+    "policyCopiesUnchanged": true,
+    "ownerCompiledSources": 8
+  }
+}
