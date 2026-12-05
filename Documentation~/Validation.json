@@ -1,9 +1,28 @@
 {
   "packageId": "com.geurts.gameforge.compatibility",
   "packageVersion": "0.6.8",
-  "publicationReady": false,
-  "testedSourceCommit": null,
+  "publicationReady": true,
+  "testedSourceCommit": "9115fd24fdfd449dcbeafdfbb11769f7ef271a0d",
+  "testedPackage": {
+    "commit": "9115fd24fdfd449dcbeafdfbb11769f7ef271a0d",
+    "version": "0.6.8",
+    "gitUrl": "https://github.com/Geurtsy/com.geurts.gameforge.compatibility.git#9115fd24fdfd449dcbeafdfbb11769f7ef271a0d"
+  },
+  "unityVersion": "6000.6.10f1",
   "documentationAuthorityCommit": "7eb9e8c9f7a8b808686be91b7918a12fd94ba275",
   "commandmentsVersion": "0.81.206",
-  "evidence": []
+  "host": {
+    "sourcePreparation": 16,
+    "compilerQualification": 11,
+    "steamTransform": 6
+  },
+  "scope": "Zero-warning native compilation and four Edit Mode tests including cross-volume licensed replacement and rollback after a private backup copy failed.",
+  "recordedUtc": "2026-12-05T01:49:36.889001+00:00",
+  "compilerReport": "Documentation~/Evidence/Release0.6.8.json",
+  "previousValidation": "Documentation~/Validation.0.6.7.json",
+  "evidence": [
+    {
+      "path": "Documentation~/Evidence/Release0.6.8.json"
+    }
+  ]
 }
