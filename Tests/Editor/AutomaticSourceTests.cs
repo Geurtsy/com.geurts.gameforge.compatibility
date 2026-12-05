@@ -165,7 +165,51 @@ namespace Geurts.GameForge.Compatibility.Editor.Tests
             CompatibilityPreflight.ApplyAutomaticAssetRepair(result, Path.Combine(_root, "Assets"));
             Assert.That(File.ReadAllText(Path.Combine(_source, "Reviewed.cs")), Is.EqualTo(After));
             Assert.That(File.ReadAllText(Path.Combine(result.OriginalRoot, "Reviewed.cs")), Is.EqualTo(Before));
+            Assert.That(File.ReadAllText(Path.Combine(result.OriginalRoot, "displaced", "Reviewed.cs")), Is.EqualTo(Before));
             Assert.That(File.ReadAllBytes(Path.Combine(_source, "Reviewed.cs.meta")), Is.EqualTo(metadata));
+            Assert.That(Directory.GetFiles(_source, "*.bak"), Is.Empty);
+        }
+
+        /// <summary>Adopts project-volume files while retaining the displaced original in private temporary storage.</summary>
+        [Test]
+        public void LicensedAdoptionKeepsAtomicReplacementOnProjectVolume()
+        {
+            string temp = Path.GetFullPath(Path.Combine(UnityEngine.Application.dataPath, "..", "Temp"));
+            string fixture = Path.Combine(temp, "GFAT_" + Guid.NewGuid().ToString("N"));
+            string assets = Path.Combine(fixture, "Assets"), installed = Path.Combine(assets, "Vendor");
+            Directory.CreateDirectory(installed);
+            try
+            {
+                foreach (string file in Directory.GetFiles(_source)) File.Copy(file, Path.Combine(installed, Path.GetFileName(file)));
+                var result = CompatibilityPreflight.PrepareAutomaticSource(_profile, installed, _output, Path.Combine(_root, "core"));
+                Assert.That(result.Error, Is.Null);
+                CompatibilityPreflight.ApplyAutomaticAssetRepair(result, assets);
+                Assert.That(File.ReadAllText(Path.Combine(installed, "Reviewed.cs")), Is.EqualTo(After));
+                Assert.That(File.ReadAllText(Path.Combine(result.OriginalRoot, "displaced", "Reviewed.cs")), Is.EqualTo(Before));
+                Assert.That(File.ReadAllBytes(Path.Combine(installed, "Reviewed.cs.meta")), Is.EqualTo(File.ReadAllBytes(Path.Combine(_source, "Reviewed.cs.meta"))));
+                Assert.That(Directory.GetFiles(installed, "*.bak"), Is.Empty);
+            }
+            finally
+            {
+                if (Path.GetDirectoryName(fixture) != temp || !Path.GetFileName(fixture).StartsWith("GFAT_", StringComparison.Ordinal))
+                    throw new InvalidOperationException("Test cleanup escaped the named project temporary root.");
+                Directory.Delete(fixture, true);
+            }
+        }
+
+        /// <summary>Restores the installed original when retaining the private copy fails.</summary>
+        [Test]
+        public void PrivateBackupFailureRestoresLicensedSource()
+        {
+            var result = Prepare();
+            string privateBackup = Path.Combine(result.OriginalRoot, "displaced", "Reviewed.cs");
+            Directory.CreateDirectory(Path.GetDirectoryName(privateBackup));
+            File.WriteAllText(privateBackup, "existing backup");
+
+            Assert.Throws<IOException>(() => CompatibilityPreflight.ApplyAutomaticAssetRepair(result, Path.Combine(_root, "Assets")));
+            Assert.That(File.ReadAllText(Path.Combine(_source, "Reviewed.cs")), Is.EqualTo(Before));
+            Assert.That(File.ReadAllText(privateBackup), Is.EqualTo("existing backup"));
+            Assert.That(Directory.GetFiles(_source, "*.bak"), Is.Empty);
         }
 
         /// <summary>A user edit between preparation and adoption is never overwritten.</summary>

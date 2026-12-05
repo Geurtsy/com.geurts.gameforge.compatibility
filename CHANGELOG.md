@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.8 — 2026-12-05
+
+- Keep Windows atomic replacement and rollback on the Unity project's volume while retaining exact licensed originals in private storage on either drive.
+
 ## 0.6.7 — 2026-12-04
 
 - Validate each file path once per standalone source inventory pass.

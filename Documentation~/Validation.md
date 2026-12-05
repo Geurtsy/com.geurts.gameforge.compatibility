@@ -1,8 +1,12 @@
 # Validation status
 
+## Compatibility 0.6.8 Windows source replacement
+
+The [current validation record](Validation.json) tracks the candidate's cross-volume replacement and rollback evidence.
+
 ## Compatibility 0.6.7 inventory checks
 
-The standalone host inventories paths and stamps in one pass. [Current release evidence](Validation.json).
+The standalone host inventories paths and stamps in one pass. [0.6.7 release evidence](Validation.0.6.7.json).
 
 ## Compatibility 0.6.6 release checks
 

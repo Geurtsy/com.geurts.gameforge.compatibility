@@ -101,7 +101,7 @@ namespace Geurts.GameForge.Compatibility.Editor
             string assets = CheckedPath(assetsRoot).TrimEnd(Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar;
             if (!root.StartsWith(assets, StringComparison.OrdinalIgnoreCase) || !result.Profile.privateLicensedSource) throw new InvalidOperationException("Licensed automatic repair requires a discovered source below this project's Assets.");
             CheckAutomaticSourceUnchanged(result);
-            var applied = new List<string>();
+            var replacements = new List<(string Target, string Prepared, string LocalBackup)>();
             try
             {
                 foreach (var file in result.Profile.files)
@@ -111,31 +111,44 @@ namespace Geurts.GameForge.Compatibility.Editor
                     if (!file.path.EndsWith(".cs", StringComparison.Ordinal)) throw new InvalidOperationException("Automatic licensed writes are restricted to reviewed C# files.");
                     string backup = SourcePath(result.OriginalRoot, file.path);
                     if (FileStamp(target) != FileStamp(backup)) throw new IOException("Source changed before replacement: " + file.path);
-                    string temporary = CheckedPath(target + "." + Guid.NewGuid().ToString("N") + ".tmp");
+                    string staging = target + "." + Guid.NewGuid().ToString("N");
+                    string temporary = CheckedPath(staging + ".tmp");
+                    string localBackup = CheckedPath(staging + ".bak");
                     string displaced = CheckedPath(Path.Combine(result.OriginalRoot, "displaced", file.path));
                     Directory.CreateDirectory(Path.GetDirectoryName(displaced));
                     try
                     {
                         File.Copy(prepared, temporary, false);
-                        File.Replace(temporary, target, displaced);
-                        applied.Add(file.path);
+                        replacements.Add((target, prepared, localBackup));
+                        // Windows requires the replacement, target and rollback copy on the same volume.
+                        File.Replace(temporary, target, localBackup);
+                        File.Copy(localBackup, displaced, false);
                         if (FileStamp(displaced) != FileStamp(backup)) throw new IOException("Concurrent edit retained in private displaced backup: " + file.path);
                     }
                     finally { if (File.Exists(temporary)) File.Delete(temporary); }
                 }
             }
-            catch
+            catch (Exception adoptionError)
             {
-                // Roll back only bytes still equal to our output; a newer user edit is preserved.
-                foreach (string member in applied.AsEnumerable().Reverse())
+                var rollbackErrors = new List<Exception>();
+                foreach (var item in replacements.AsEnumerable().Reverse())
                 {
-                    string target = SourcePath(root, member), prepared = SourcePath(result.PreparedRoot, member);
-                    if (FileStamp(target) != FileStamp(prepared)) continue;
-                    string displaced = CheckedPath(Path.Combine(result.OriginalRoot, "displaced", member));
-                    File.Replace(displaced, target, null);
+                    if (!File.Exists(item.LocalBackup)) continue;
+                    try
+                    {
+                        if (!File.Exists(item.Target)) File.Move(item.LocalBackup, item.Target);
+                        else if (FileStamp(item.Target) == FileStamp(item.Prepared)) File.Replace(item.LocalBackup, item.Target, null);
+                    }
+                    catch (Exception rollbackError)
+                    {
+                        rollbackErrors.Add(new IOException("Original retained beside the source: " + item.LocalBackup, rollbackError));
+                    }
                 }
+                if (rollbackErrors.Count > 0)
+                    throw new AggregateException("Licensed source adoption and rollback encountered errors.", new[] { adoptionError }.Concat(rollbackErrors));
                 throw;
             }
+            foreach (var item in replacements) File.Delete(item.LocalBackup);
         }
     }
 
