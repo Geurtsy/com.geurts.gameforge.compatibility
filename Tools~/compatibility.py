@@ -19,18 +19,28 @@ def sha(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def checked(value):
+def absolute_path(value):
     path = Path(os.path.abspath(value))
     if len(str(path)) > 259:
         raise ValueError('Path exceeds 259 characters: ' + str(path))
+    return path
+
+
+def no_follow_stat(entry):
+    state = os.lstat(entry)
+    if stat.S_ISLNK(state.st_mode) or getattr(state, 'st_reparse_tag', 0) == stat.IO_REPARSE_TAG_MOUNT_POINT:
+        raise ValueError('Linked path preserved: ' + str(entry))
+    return state
+
+
+def checked(value):
+    path = absolute_path(value)
     for entry in (path, *path.parents):
         try:
-            state = entry.lstat()
+            no_follow_stat(entry)
         except (FileNotFoundError, NotADirectoryError):
             # Validate the existing ancestors of a prospective output path.
             continue
-        if stat.S_ISLNK(state.st_mode) or getattr(state, 'st_reparse_tag', 0) == stat.IO_REPARSE_TAG_MOUNT_POINT:
-            raise ValueError('Linked path preserved: ' + str(entry))
     return path
 
 
@@ -195,8 +205,12 @@ def inventory(root):
     return dict(sorted(result.items(), key=lambda item: item[0].encode('utf-16-be')))
 
 
+def metadata_stamp(state):
+    return f'{state.st_size}:{state.st_mtime_ns}'
+
+
 def stamp(path):
-    state=path.stat();return str(state.st_size)+':'+str(state.st_mtime_ns)
+    return metadata_stamp(path.stat())
 
 
 def fingerprint(items):

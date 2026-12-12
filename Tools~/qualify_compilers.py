@@ -7,6 +7,7 @@ import json
 import os
 from pathlib import Path
 import re
+import stat
 import subprocess
 import sys
 import time
@@ -145,6 +146,38 @@ def copied_lines(record, destination):
     return result,removed
 
 
+def directory_identity(path):
+    observed = core.no_follow_stat(path)
+    if not stat.S_ISDIR(observed.st_mode):
+        raise NotADirectoryError(path)
+    return observed.st_dev, observed.st_ino
+
+
+def observe_inputs(paths):
+    """Check each input and recheck the identities of all parent directories in this pass."""
+    directories = {}
+
+    def observe_directory(path):
+        if path in directories:
+            return
+        parent = os.path.dirname(path)
+        if parent != path:
+            observe_directory(parent)
+        directories[path] = directory_identity(path)
+
+    observed = {}
+    for path in paths:
+        observe_directory(os.path.dirname(path))
+        metadata = core.no_follow_stat(path)
+        if not stat.S_ISREG(metadata.st_mode):
+            raise FileNotFoundError(path)
+        observed[path] = core.metadata_stamp(metadata)
+    for path, identity in directories.items():
+        if directory_identity(path) != identity:
+            raise ValueError('Native input directory changed during observation: ' + path)
+    return observed
+
+
 def qualify(project_root, unity_editor, destination, timeout_seconds=1200, workers=None):
     """Compile the complete observed closure in independent private output folders."""
     if workers is not None and (type(workers) is not int or workers < 1):
@@ -157,16 +190,11 @@ def qualify(project_root, unity_editor, destination, timeout_seconds=1200, worke
     if not editor.is_file() or editor.name.lower()!='unity.exe':raise ValueError('Select the exact assigned installed Unity.exe; no Editor is launched or installed')
     data=editor.parent/'Data';dotnet=data/'DotNetSdk/dotnet.exe';compilers=list((data/'DotNetSdk/sdk').glob('*/Roslyn/bincore/csc.dll'))
     if not dotnet.is_file() or len(compilers)!=1:raise ValueError('Expected one assigned Unity SDK/C# compiler; unsupported SDK layout, no global compiler fallback')
-    compiler=compilers[0];records=discover(project);inputs={};results=[]
+    compiler=compilers[0];records=discover(project);paths={};results=[]
     def add(path):
-        path=Path(os.path.abspath(path if Path(path).is_absolute() else project/path))
-        # References recur across many assemblies. Observe each unique input
-        # before work starts, then validate every unique path again after work.
-        if str(path) in inputs:return str(path)
-        path=core.checked(path)
-        if not path.is_file():raise ValueError('Native input missing: '+str(path))
-        if str(path) not in inputs:inputs[str(path)]=core.stamp(path)
-        return str(path)
+        name = str(core.absolute_path(path if Path(path).is_absolute() else project/path))
+        paths[name] = None
+        return name
     add(dotnet);add(compiler)
     for record in records:
         record['inputPaths']=[add(path) for path in record['responseFiles']]
@@ -175,6 +203,10 @@ def qualify(project_root, unity_editor, destination, timeout_seconds=1200, worke
             option=line.strip();match=INPUT.match(option)
             if match:record['inputPaths'].append(add(argument_path(option[match.end():])))
         for path in policy_inputs(record):record['inputPaths'].append(add(path))
+    try:
+        inputs = observe_inputs(paths)
+    except (FileNotFoundError, NotADirectoryError) as error:
+        raise ValueError('Native input missing: ' + str(error.filename or error)) from error
     worker_count=min(len(records), workers if workers is not None else max(1,min(4,(os.cpu_count() or 1)//2)))
     inventory_seconds=time.monotonic()-started
     output.mkdir(parents=True,exist_ok=False)
@@ -197,7 +229,10 @@ def qualify(project_root, unity_editor, destination, timeout_seconds=1200, worke
         # consumes another job's private outputs. map retains native record order.
         with ThreadPoolExecutor(max_workers=worker_count,thread_name_prefix='qualification') as executor:
             results.extend(executor.map(compile_record,enumerate(records)))
-        report['inputsUnchanged']=all(core.checked(path).is_file() and core.stamp(Path(path))==observed for path,observed in inputs.items())
+        try:
+            report['inputsUnchanged'] = observe_inputs(inputs) == inputs
+        except (FileNotFoundError, NotADirectoryError):
+            report['inputsUnchanged'] = False
         report['diagnosticPolicyCopiesUnchanged']=all(Path(policy['copiedPath']).is_file() and core.stamp(Path(policy['copiedPath']))==policy['copiedStamp'] for record in results for policy in record['diagnosticPolicy'] if 'copiedPath' in policy)
         report['passed']=report['inputsUnchanged'] and report['diagnosticPolicyCopiesUnchanged'] and len(results)==len(records) and all(item['exitCode']==0 and item['diagnosticCount']==0 for item in results)
     finally:

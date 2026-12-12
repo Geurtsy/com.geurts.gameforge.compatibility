@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.9 — 2026-12-12
+
+- Inspect each shared parent directory once per compiler input scan and confirm its identity before accepting the observations. The qualifier still checks every compiler input before and after a complete run.
+
 ## 0.6.8 — 2026-12-05
 
 - Keep Windows atomic replacement and rollback on the Unity project's volume while retaining exact licensed originals in private storage on either drive.
