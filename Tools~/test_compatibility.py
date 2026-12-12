@@ -57,6 +57,43 @@ class PreparationSafetyTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'Package version differs'):
             core.transform(manifest('1.0.1'), entry)
 
+    def test_reviewed_optional_field_removals_replay_with_other_blank_lines(self):
+        profiles = {profile['identifier']: profile for profile in self.original()}
+        members = (
+            ('2d_psdimporter_15_0_1_unity66', 'Editor/PSDPlugin/PsdFile/PsdFile.cs', 'ELoadFlag m_LoadFlag'),
+            ('2d_tilemap_1_0_0_unity66', 'Editor/GridEditorUtility.cs', 'private static Material s_Material'),
+            ('2d_tilemap_1_0_0_unity66', 'Editor/TileSet/TileSetImporterEditor.cs', 'private Editor m_SpriteAtlasEditor'),
+            ('2d_tilemap_1_0_0_unity66', 'Editor/UI/SceneViewTilemapFocusOverlay.cs', 'readonly TextElement m_Label'),
+            ('2d_tilemap_1_0_0_unity66', 'Editor/UI/TilePaletteBrushInspectorPopup.cs', 'private BaseField<bool> trigger'),
+        )
+        for identity, path, field in members:
+            with self.subTest(path=path):
+                entry = next(member for member in profiles[identity]['files'] if member['path'] == path)
+                operation = next(item for item in entry['operations'] if field in item['before'])
+                recipe = dict(path=path, operations=[operation])
+                extras = 'Unrelated code.\n\nMore unrelated code.\n\n'
+                original = extras + operation['before']
+                prepared = extras + operation['after']
+                self.assertEqual(core.transform(original, recipe), prepared)
+                self.assertEqual(core.transform(prepared, recipe), prepared)
+                with self.assertRaisesRegex(ValueError, 'expected 1'):
+                    core.transform(extras, recipe)
+
+    def test_maintained_fishnet_identity_requires_retained_code_contexts(self):
+        profile = next(item for item in self.original() if item['identifier'] == 'fishnet_5_0_1_dreadvault_1')
+        self.assertEqual(profile['sourceVersion'], profile['outputVersion'])
+        for entry in profile['files']:
+            with self.subTest(path=entry['path']):
+                context = entry['operations'][0]['after']
+                if entry['path'] == 'package.json':
+                    self.assertEqual(core.transform(context, entry), context)
+                    with self.assertRaisesRegex(ValueError, 'Package version differs'):
+                        core.transform(context.replace('5.0.1-dreadvault.1', '5.0.2-dreadvault.1'), entry)
+                else:
+                    self.assertEqual(core.transform(context, entry), context)
+                    with self.assertRaisesRegex(ValueError, 'expected 1'):
+                        core.transform('Different source context', entry)
+
     def setUp(self):
         self.temp=tempfile.TemporaryDirectory(prefix='ggfc-')
         self.root=Path(self.temp.name); self.source=self.root/'source';self.source.mkdir()

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.10 — 2026-12-13
+
+- Recognize the reviewed Dreadvault-maintained FishNet package without changing its source.
+- Use adjacent declarations to distinguish the prepared PSD Importer and Tilemap field removals from unrelated blank lines.
+
 ## 0.6.8 — 2026-12-05
 
 - Keep Windows atomic replacement and rollback on the Unity project's volume while retaining exact licensed originals in private storage on either drive.

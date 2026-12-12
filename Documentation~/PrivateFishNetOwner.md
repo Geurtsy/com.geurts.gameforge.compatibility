@@ -1,6 +1,6 @@
 # Private maintained FishNet owner record
 
-This historical private dependency record is not an automatic profile for that maintained fork. Compatibility 0.4.0 separately adds an exact profile for official FishNet tag 4.7.3 (whose UPM manifest says 4.7.2), using bounded reviewed transforms. Custom/private forks are preserved. No complete FishNet source or paid library is distributed by Core.
+Compatibility 0.6.10 recognizes the reviewed Dreadvault-maintained 5.0.1-dreadvault.1 package through exact version and source contexts on Windows x64. Automatic repair retains this source and its package reference. The separate official FishNet profile covers tag 4.7.3, which declares UPM version 4.7.2. Core bundles no FishNet source or paid library.
 
 | Identity | Verified value |
 |---|---|
@@ -14,7 +14,7 @@ This historical private dependency record is not an automatic profile for that m
 
 This is the game's maintained fork; a similarly numbered stock FishNet release is not a substitute. The reviewed complete private export retains all 2,022 members, 1,122 legal/metadata members and two original hydrated LFS objects. The 65-site repair preserves original history, source/default/serialization intent and asset identities without warning filters or dummy uses. FishNet has custom licence terms and retained third-party notices; it is not being relicensed as MIT.
 
-Preparation/adoption is explicit through the game owner's existing private dependency flow: obtain the complete reviewed private source export and matching receipt/inventory; verify the maintained identities, raw members, legal/meta files and hydrated LFS objects; select/import it through the project's authorized dependency path while retaining original GUIDs/custom code; then run the full combined native/compiler/shader/network/runtime gates. Do not reconstruct it from a guessed public URL, replace the maintained fork with stock source, strip package-cache metadata, patch installed files or call a nonexistent Core FishNet profile. Missing private owner access is a concrete delivery dependency.
+Preparation/adoption is explicit through the game owner's existing private dependency flow: obtain the complete reviewed private source export and matching receipt/inventory; verify the maintained identities, raw members, legal/meta files and hydrated LFS objects; select/import it through the project's authorized dependency path while retaining original GUIDs/custom code; then run the full combined native/compiler/shader/network/runtime gates. Do not reconstruct it from a guessed public URL, replace the maintained fork with stock source, strip package-cache metadata, patch installed files or use the official FishNet profile on the maintained fork. Missing private owner access is a concrete delivery dependency.
 
 The later complete 192-assembly compiler replay contains zero diagnostics for FishNet.Codegen.Cecil, FishNet.Demos, FishNet.Runtime, Unity.FishNet.Codegen, FishySteamworks and the Forge FishNet adapter. That overall run failed other dependency assemblies, so it is component evidence only. The original receipt was written before this later compiler observation and correctly retains its historical pending status. Full fresh native import/networking/player and broader game acceptance remain separate.
 

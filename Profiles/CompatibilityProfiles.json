@@ -618,8 +618,8 @@
           "operations": [
             {
               "kind": "replace",
-              "before": "\n        ELoadFlag m_LoadFlag;\n\n",
-              "after": "\n\n",
+              "before": "\n        ELoadFlag m_LoadFlag;\n\n        public PsdFile(PsdFileVersion version = PsdFileVersion.Psd)\n",
+              "after": "\n\n        public PsdFile(PsdFileVersion version = PsdFileVersion.Psd)\n",
               "expectedMatches": 1
             }
           ]
@@ -795,8 +795,8 @@
           "operations": [
             {
               "kind": "replace",
-              "before": "\n        private static Material s_Material;\n        private static Texture2D s_DefaultIcon;\n\n",
-              "after": "\n\n",
+              "before": "\n        private static Material s_Material;\n        private static Texture2D s_DefaultIcon;\n\n        public static Color backgroundColor = EditorGUIUtility.isProSkin\n",
+              "after": "\n\n        public static Color backgroundColor = EditorGUIUtility.isProSkin\n",
               "expectedMatches": 1
             }
           ]
@@ -872,8 +872,8 @@
           "operations": [
             {
               "kind": "replace",
-              "before": "\n        private Editor m_SpriteAtlasEditor;\n\n",
-              "after": "\n\n",
+              "before": "\n        private Editor m_SpriteAtlasEditor;\n\n        private SerializedObject serializedTileSetObject\n",
+              "after": "\n\n        private SerializedObject serializedTileSetObject\n",
               "expectedMatches": 1
             }
           ]
@@ -883,8 +883,8 @@
           "operations": [
             {
               "kind": "replace",
-              "before": "\n        readonly TextElement m_Label;\n        readonly VisualElement m_Icon;\n\n",
-              "after": "\n\n",
+              "before": "\n        readonly TextElement m_Label;\n        readonly VisualElement m_Icon;\n\n        readonly GUIContent m_None;\n",
+              "after": "\n\n        readonly GUIContent m_None;\n",
               "expectedMatches": 1
             }
           ]
@@ -894,8 +894,8 @@
           "operations": [
             {
               "kind": "replace",
-              "before": "\n        private BaseField<bool> trigger;\n        private bool isLocked;\n        private Rect screenRect;\n        private Vector2 size;\n\n",
-              "after": "\n\n",
+              "before": "\n        private BaseField<bool> trigger;\n        private bool isLocked;\n        private Rect screenRect;\n        private Vector2 size;\n\n        public void CreateGUI()\n",
+              "after": "\n\n        public void CreateGUI()\n",
               "expectedMatches": 1
             }
           ]
@@ -4201,6 +4201,64 @@
               "kind": "replace",
               "before": "\"version\": \"4.7.2\"",
               "after": "\"version\": \"4.7.3-geurts.1\"",
+              "expectedMatches": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identifier": "fishnet_5_0_1_dreadvault_1",
+      "name": "Dreadvault maintained FishNet 5.0.1-dreadvault.1",
+      "sourceVersion": "5.0.1-dreadvault.1",
+      "outputVersion": "5.0.1-dreadvault.1",
+      "versionMarker": "package.json",
+      "versionMarkerContains": "\"com.firstgeargames.fishnet\"",
+      "notice": "Read-only recognition of the reviewed Dreadvault-maintained FishNet 5.0.1-dreadvault.1 source from owner revision 4b4df4232b2e969a30a28ec5cb1a775a990a1ade. Retain the existing package, metadata and notices. No vendor source is bundled or transformed.",
+      "privateLicensedSource": false,
+      "optionalInstalledPackageIdentity": "com.firstgeargames.fishnet",
+      "requiredNativeTarget": "windows_x64",
+      "files": [
+        {
+          "path": "package.json",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "  \"name\": \"com.firstgeargames.fishnet\",\n  \"version\": \"5.0.1-dreadvault.1\",",
+              "after": "  \"name\": \"com.firstgeargames.fishnet\",\n  \"version\": \"5.0.1-dreadvault.1\",",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Runtime/Managing/NetworkManager.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "public const string FISHNET_VERSION = \"5.0.1-dreadvault.1\";",
+              "after": "public const string FISHNET_VERSION = \"5.0.1-dreadvault.1\";",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Demos/Benchmarks/NetworkTransform/Scripts/MoveRandomlyNonPhysics.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "public GoalData(Vector3 position, Vector3 eulers)",
+              "after": "public GoalData(Vector3 position, Vector3 eulers)",
+              "expectedMatches": 1
+            }
+          ]
+        },
+        {
+          "path": "Runtime/Managing/Scened/SceneManager.cs",
+          "operations": [
+            {
+              "kind": "replace",
+              "before": "private Scene _movedObjectsScene = default;",
+              "after": "private Scene _movedObjectsScene = default;",
               "expectedMatches": 1
             }
           ]

@@ -1,8 +1,12 @@
 # Validation status
 
+## Compatibility 0.6.10 dependency source admission
+
+See the [current validation record](Validation.json) for the maintained FishNet and Unity package profile checks.
+
 ## Compatibility 0.6.8 Windows source replacement
 
-The [current validation record](Validation.json) tracks the candidate's cross-volume replacement and rollback evidence.
+The [0.6.8 validation record](Validation.0.6.8.json) tracks cross-volume replacement and rollback evidence.
 
 ## Compatibility 0.6.7 inventory checks
 
