@@ -1,0 +1,80 @@
+{
+  "candidate": "272e3efdef5415c5863c356d33c4f9139cb0b0b9",
+  "unity": "6000.6.10f1",
+  "native_assemblies": 115,
+  "native_zero_warnings": true,
+  "native_zero_errors": true,
+  "full_script_rebuild": true,
+  "isolated_tests": 1,
+  "passed_tests": [
+    "Geurts.GameForge.Validation.InstalledBrickVersionProbe.AllRegisteredVersionsMatchUnityPackages"
+  ],
+  "fixture_restored": true,
+  "unchanged_private_policy": true,
+  "complete_closure_comparison": {
+    "candidate": {
+      "duration_seconds": 218.39036560000386,
+      "inventory_seconds": 4.156057900021551
+    },
+    "incumbent": "6b6d66a786b30d803c4e1782e2a3ce201711695d",
+    "assemblies": 119,
+    "inputs": 7771,
+    "workers": 12,
+    "diagnostics": 0,
+    "identical_inputs_and_responses": true,
+    "diagnostic_policy": "native-default-diagnostics-v1",
+    "baseline": {
+      "duration_seconds": 277.8402582000126,
+      "inventory_seconds": 6.53383759999997
+    },
+    "testedSourceCommit": "272e3efdef5415c5863c356d33c4f9139cb0b0b9"
+  },
+  "matched_metadata_scan": {
+    "samples": [
+      {
+        "variant": "legacy",
+        "seconds": 3.461852699983865
+      },
+      {
+        "variant": "single_read",
+        "seconds": 3.0995539000141434
+      },
+      {
+        "variant": "grouped",
+        "seconds": 0.46334879999631085
+      },
+      {
+        "variant": "grouped",
+        "seconds": 0.4528248999849893
+      },
+      {
+        "variant": "single_read",
+        "seconds": 3.2322875000245403
+      },
+      {
+        "variant": "legacy",
+        "seconds": 3.7032945999817457
+      },
+      {
+        "variant": "single_read",
+        "seconds": 3.285283499979414
+      },
+      {
+        "variant": "legacy",
+        "seconds": 3.5856995999929495
+      },
+      {
+        "variant": "grouped",
+        "seconds": 0.47570089998771437
+      }
+    ],
+    "input_count": 7771,
+    "identical": true,
+    "median_seconds": {
+      "legacy": 3.5856995999929495,
+      "single_read": 3.2322875000245403,
+      "grouped": 0.46334879999631085
+    }
+  },
+  "scope": "A matched metadata benchmark on the prior qualifier and grouped observation algorithm. Full compiler comparison qualified 119 assemblies with identical inputs, diagnostic settings and responses. Background workloads were present during the full runs."
+}
