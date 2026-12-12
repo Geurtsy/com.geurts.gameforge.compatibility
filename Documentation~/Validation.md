@@ -1,5 +1,9 @@
 # Validation status
 
+## Compatibility 0.6.9 compiler input inventory
+
+The qualifier reads each unique file's metadata before and after all compiler invocations. Each pass checks its ancestor directories and confirms their identities after collecting file metadata. Same-path directory replacement fails validation. A matched metadata benchmark on 7,771 game compiler inputs returned identical observations. The median was 3.59 seconds for the earlier scan and 0.46 seconds for the revised scan. See the [release evidence](Validation.json) for the complete compiler check.
+
 ## Compatibility 0.6.8 Windows source replacement
 
 The [current validation record](Validation.json) tracks the candidate's cross-volume replacement and rollback evidence.

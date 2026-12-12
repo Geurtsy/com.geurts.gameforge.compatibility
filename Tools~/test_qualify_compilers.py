@@ -9,6 +9,30 @@ import threading
 import qualify_compilers as qualifier
 
 class CompilerQualificationTests(unittest.TestCase):
+    def test_input_observation_detects_a_parent_replaced_between_files(self):
+        with tempfile.TemporaryDirectory(prefix='gqc-inventory-') as folder:
+            root = Path(folder)
+            directory = root / 'Inputs'
+            directory.mkdir()
+            first = directory / 'First.cs'
+            second = directory / 'Second.cs'
+            for path in (first, second):
+                path.write_bytes(b'fixture')
+            names = (str(first), str(second))
+            self.assertEqual(qualifier.observe_inputs(names), {str(path): qualifier.core.stamp(path) for path in (first, second)})
+            read = qualifier.core.no_follow_stat
+
+            def replace_parent(path):
+                if path == str(second):
+                    directory.rename(root / 'Original')
+                    directory.mkdir()
+                    second.write_bytes(b'fixture')
+                return read(path)
+
+            with mock.patch.object(qualifier.core, 'no_follow_stat', side_effect=replace_parent):
+                with self.assertRaisesRegex(ValueError, 'directory changed during observation'):
+                    qualifier.observe_inputs(names)
+
     def compiler_fixture(self, root):
         project=root/'Project';responses=project/'Library/Bee/artifacts/graph';responses.mkdir(parents=True)
         for number in range(4):
