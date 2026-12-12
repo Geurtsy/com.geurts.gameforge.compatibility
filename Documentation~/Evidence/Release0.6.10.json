@@ -1,0 +1,32 @@
+{
+  "formatVersion": 1,
+  "testedSourceCommit": "db8e0e6354be6df98caf606b630a0bdd97379015",
+  "packageVersion": "0.6.10",
+  "unityVersion": "6000.6.8f1",
+  "windowsEditorTarget": "StandaloneWindows64",
+  "nativePrerequisiteAdmission": {
+    "passed": true,
+    "gameSourceBaseline": "54b182764cacf06611631749500499ec58f5bac4",
+    "scope": "Isolated native fixture with the Dreadvault package graph, prepared sources and licensed Editor prerequisites.",
+    "checkedSources": {
+      "com.firstgeargames.fishnet": "5.0.1-dreadvault.1",
+      "com.unity.2d.psdimporter": "15.0.2-geurts.1",
+      "com.unity.2d.tilemap": "1.0.1-geurts.1"
+    },
+    "additionalPreparedVersions": {
+      "inputSystem": "1.20.3-geurts.1",
+      "ugui": "2.6.3-geurts.1"
+    },
+    "csharpDiagnostics": 0
+  },
+  "independentCompiler": {
+    "policy": "native-default-diagnostics-v1",
+    "assemblies": 1,
+    "diagnostics": 0,
+    "inputsUnchanged": true
+  },
+  "unverified": [
+    "Full Dreadvault asset import and gameplay.",
+    "Native Steam, Windows player and distribution."
+  ]
+}

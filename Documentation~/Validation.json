@@ -1,7 +1,7 @@
 {
   "packageId": "com.geurts.gameforge.compatibility",
   "packageVersion": "0.6.10",
-  "publicationReady": false,
+  "publicationReady": true,
   "documentationAuthorityCommit": "b3edd8f48238c0c843d77d625a3e4af52acb6c2e",
   "commandmentsVersion": "0.81.259",
   "host": {
@@ -9,7 +9,19 @@
     "compilerQualification": 11,
     "steamTransform": 6
   },
-  "scope": "Host tests passed. The Unity source-admission and compiler checks are pending.",
+  "scope": "Exact candidate passed native prerequisite admission using the Dreadvault package graph. Independent default-policy compiler qualification passed with unchanged inputs and zero diagnostics.",
   "previousValidation": "Documentation~/Validation.0.6.8.json",
-  "evidence": []
+  "evidence": [
+    {
+      "path": "Documentation~/Evidence/Release0.6.10.json"
+    }
+  ],
+  "testedSourceCommit": "db8e0e6354be6df98caf606b630a0bdd97379015",
+  "unityVersion": "6000.6.8f1",
+  "testedPackage": {
+    "commit": "db8e0e6354be6df98caf606b630a0bdd97379015",
+    "version": "0.6.10",
+    "gitUrl": "https://github.com/Geurtsy/com.geurts.gameforge.compatibility.git#db8e0e6354be6df98caf606b630a0bdd97379015"
+  },
+  "compilerReport": "Documentation~/Evidence/Release0.6.10.json"
 }
